@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Savoirs</title>
 <meta name="description" content="Apprends quelque chose à chaque partie : quiz et faits surprenants en français, anglais et espagnol.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
@@ -29,7 +29,7 @@ body {
   padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px)); min-height: 100vh;
 }
-#app { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+#app { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; min-height: calc(100vh - 60px); }
 h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
 p { margin: 0; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -43,19 +43,20 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .label.acc { color: var(--accent); }
 .learn-cta { display: flex; flex-direction: column; gap: 6px; text-align: left; width: 100%; background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 14px; padding: 18px; }
-.learn-cta h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+.learn-cta h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.learn-cta h2::after { content: "→"; flex: none; }
 .learn-cta span { opacity: 0.88; font-size: 0.95rem; }
 .stats { display: flex; flex-direction: column; gap: 8px; }
 .stats-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
 .stats-row b { font-family: var(--font-display); font-size: 1.15rem; }
-.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--muted) 28%, transparent); overflow: hidden; }
 .bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
 .cats { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .cat-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 14px 4px; }
 .cat-row:hover { background: var(--surface); }
 .cat-row h3 { font-size: 1.15rem; font-weight: 500; }
 .cat-row .n { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-.cat-row .bar { grid-column: 1 / -1; height: 5px; }
+.cat-row .bar { grid-column: 1 / -1; height: 8px; }
 .cat-row.mix h3 { color: var(--accent); font-weight: 700; }
 .cat-row.mine h3::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: 8px; vertical-align: middle; }
 .linkbtn { background: transparent; border: 0; color: var(--accent); font-weight: 600; padding: 6px 0; text-align: left; align-self: flex-start; }
@@ -65,7 +66,10 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .qhead .bar { flex: 1; }
 .qcount { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; flex: none; }
 .qtext { font-size: 1.6rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
-.opts { display: flex; flex-direction: column; gap: 10px; }
+.opts { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: center; }
+.optw { display: flex; flex-direction: column; }
+.optw .linkbtn { padding: 8px 14px 0; font-size: 0.92rem; }
+.optw .why-note { padding: 6px 14px 0; font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
 .opt { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; min-height: 56px; width: 100%; }
 .opt .k { font-family: var(--font-display); font-weight: 700; color: var(--muted); }
 .opt .ot { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -77,12 +81,20 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .opt.ok .note { color: var(--fg); }
 .opt.ko { border-color: var(--bad); background: var(--bad-bg); }
 .opt.ko .note { color: var(--fg); }
-.fb { border-radius: 12px; padding: 12px 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.fb { border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .fb.ok { background: var(--good-bg); } .fb.ko { background: var(--bad-bg); }
-.fb h3 { font-size: 1.15rem; } .fb.ok h3 { color: var(--good); } .fb.ko h3 { color: var(--bad); }
+.fb h3 { font-size: 1rem; }
+.fb.ok h3::before { content: "✓ "; } .fb.ko h3::before { content: "✕ "; } .fb.ok h3 { color: var(--good); } .fb.ko h3 { color: var(--bad); }
 .fb span { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--good); }
-.nextbar { position: sticky; bottom: 0; background: var(--bg); padding-block: 12px; }
+.nextbar { position: sticky; bottom: 0; background: var(--bg); padding-block: 12px; margin-top: auto; }
 .btn { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 12px; padding: 14px 18px; font-weight: 600; font-size: 1rem; width: 100%; }
+.tbar { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--muted) 28%, transparent); overflow: hidden; }
+.tbar > i { display: block; height: 100%; width: 100%; background: var(--amber); border-radius: 99px; transform-origin: left; animation: tshrink linear forwards; }
+@keyframes tshrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.lvls { display: flex; flex-direction: column; gap: 8px; }
+.lv { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
+.lv[aria-pressed="true"] { border-color: var(--accent); }
+.lv b { font-family: var(--font-display); font-size: 1.05rem; } .lv small { display: block; color: var(--muted); font-size: 0.85rem; } .lv em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--amber); font-weight: 600; }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .btn.ghost { background: transparent; color: var(--fg); border: 1.5px solid var(--line); }
 .result { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
@@ -98,18 +110,17 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .facts article { display: flex; flex-direction: column; gap: 8px; padding: 18px 2px; border-bottom: 1px solid var(--line); }
 .facts p { font-size: 1.08rem; line-height: 1.5; max-width: 60ch; }
 .doms { display: flex; flex-direction: column; gap: 10px; }
-.dom { display: grid; grid-template-columns: 1fr 26px; gap: 2px 12px; align-items: center; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; width: 100%; }
+.dom { display: grid; grid-template-columns: 1fr 30px; gap: 2px 12px; align-items: center; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; width: 100%; }
 .dom h3 { font-size: 1.15rem; font-weight: 600; }
 .dom span.h { grid-column: 1; color: var(--muted); font-size: 0.9rem; }
-.dom .tick { grid-column: 2; grid-row: 1 / span 2; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; font-size: 0.85rem; color: var(--accent-fg); }
+.dom .tick { grid-column: 2; grid-row: 1 / span 2; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; font-size: 0.85rem; color: var(--accent-fg); }
 .dom[aria-pressed="true"] { border-color: var(--accent); }
 .dom[aria-pressed="true"] .tick { background: var(--accent); border-color: var(--accent); }
 .auto { display: flex; flex-direction: column; gap: 8px; }
 .small { font-size: 0.85rem; color: var(--muted); max-width: 60ch; }
 @media (prefers-reduced-motion: no-preference) { .bar > i { transition: width .35s ease; } }
 </style>
-</head>
-<body>
+
 <div id="app"></div>
 
 <script>
@@ -119,128 +130,128 @@ var SAVOIRS_SLUG = "savoir";
 // ==================================================================================
 var GEN_URL = SAVOIRS_SLUG ? SUPABASE_URL + "/functions/v1/" + SAVOIRS_SLUG : "";
 var BASE_Q = [
- {id:"h1",c:"hist",
+ {id:"h1",l:2,c:"hist",
   fr:{q:"En quelle année la Révolution française a-t-elle commencé ?",o:["1789","1776","1799","1804"],e:"La prise de la Bastille, le 14 juillet 1789, est devenue le symbole du début de la Révolution française.",w:["1776 est l'année de la Déclaration d'indépendance des États-Unis.","1799 est l'année du coup d'État de Bonaparte, qui met fin à la Révolution.","1804 est l'année du sacre de Napoléon Ier comme empereur."]},
   en:{q:"In what year did the French Revolution begin?",o:["1789","1776","1799","1804"],e:"The storming of the Bastille on 14 July 1789 became the symbol of the start of the French Revolution.",w:["1776 is the year of the American Declaration of Independence.","1799 is the year of Bonaparte's coup, which ended the Revolution.","1804 is the year Napoleon was crowned emperor."]},
   es:{q:"¿En qué año comenzó la Revolución francesa?",o:["1789","1776","1799","1804"],e:"La toma de la Bastilla, el 14 de julio de 1789, se convirtió en el símbolo del inicio de la Revolución francesa.",w:["1776 es el año de la Declaración de Independencia de Estados Unidos.","1799 es el año del golpe de Estado de Bonaparte, que puso fin a la Revolución.","1804 es el año en que Napoleón fue coronado emperador."]}},
- {id:"h2",c:"hist",
+ {id:"h2",l:2,c:"hist",
   fr:{q:"Qui fut le premier empereur de Rome ?",o:["Auguste","Jules César","Néron","Trajan"],e:"Octave devient Auguste en 27 av. J.-C. et fonde l'Empire romain.",w:["Jules César fut dictateur à vie, mais jamais empereur : il est assassiné en 44 av. J.-C., avant la naissance de l'Empire.","Néron est le cinquième empereur, au pouvoir de 54 à 68.","Trajan règne de 98 à 117 et mène l'Empire à sa plus grande extension."]},
   en:{q:"Who was the first emperor of Rome?",o:["Augustus","Julius Caesar","Nero","Trajan"],e:"Octavian became Augustus in 27 BC and founded the Roman Empire.",w:["Julius Caesar was dictator for life but never emperor: he was assassinated in 44 BC, before the Empire began.","Nero was the fifth emperor, in power from AD 54 to 68.","Trajan ruled from AD 98 to 117 and took the Empire to its greatest extent."]},
   es:{q:"¿Quién fue el primer emperador de Roma?",o:["Augusto","Julio César","Nerón","Trajano"],e:"Octavio se convirtió en Augusto en el 27 a. C. y fundó el Imperio romano.",w:["Julio César fue dictador vitalicio, pero nunca emperador: lo asesinaron en el 44 a. C., antes del Imperio.","Nerón fue el quinto emperador, en el poder del 54 al 68.","Trajano gobernó del 98 al 117 y llevó el Imperio a su mayor extensión."]}},
- {id:"h3",c:"hist",
+ {id:"h3",l:3,c:"hist",
   fr:{q:"Laquelle des sept merveilles du monde antique existe encore ?",o:["La grande pyramide de Gizeh","Le Colosse de Rhodes","Le phare d'Alexandrie","Les jardins suspendus de Babylone"],e:"Bâtie il y a environ 4 500 ans, la grande pyramide de Gizeh est la seule des sept merveilles antiques encore debout.",w:["Le Colosse de Rhodes, statue du dieu Hélios, s'est effondré lors d'un séisme vers 226 av. J.-C.","Le phare d'Alexandrie a été ruiné par des séismes au Moyen Âge.","On connaît si mal les jardins suspendus de Babylone que l'on débat encore de leur existence."]},
   en:{q:"Which of the seven wonders of the ancient world still exists?",o:["The Great Pyramid of Giza","The Colossus of Rhodes","The Lighthouse of Alexandria","The Hanging Gardens of Babylon"],e:"Built about 4,500 years ago, the Great Pyramid of Giza is the only ancient wonder still standing.",w:["The Colossus of Rhodes, a statue of the god Helios, collapsed in an earthquake around 226 BC.","The Lighthouse of Alexandria was ruined by earthquakes in the Middle Ages.","The Hanging Gardens of Babylon are so poorly documented that historians still debate whether they existed."]},
   es:{q:"¿Cuál de las siete maravillas del mundo antiguo sigue en pie?",o:["La Gran Pirámide de Guiza","El Coloso de Rodas","El Faro de Alejandría","Los Jardines Colgantes de Babilonia"],e:"Construida hace unos 4 500 años, la Gran Pirámide de Guiza es la única maravilla antigua que sigue en pie.",w:["El Coloso de Rodas, estatua del dios Helios, se derrumbó en un terremoto hacia el 226 a. C.","El Faro de Alejandría quedó en ruinas por terremotos en la Edad Media.","Los Jardines Colgantes de Babilonia están tan mal documentados que aún se discute si existieron."]}},
- {id:"h4",c:"hist",
+ {id:"h4",l:3,c:"hist",
   fr:{q:"En quelle année Haïti a-t-il proclamé son indépendance ?",o:["1804","1791","1815","1848"],e:"Le 1er janvier 1804, Haïti proclame son indépendance après une révolution d'esclaves victorieuse : c'est la première république noire de l'histoire.",w:["1791 est le début de la révolte d'esclaves de Saint-Domingue, qui mènera à l'indépendance.","1815 est l'année de la défaite de Napoléon à Waterloo.","1848 est l'année de l'abolition définitive de l'esclavage dans les colonies françaises."]},
   en:{q:"In what year did Haiti declare independence?",o:["1804","1791","1815","1848"],e:"On 1 January 1804 Haiti declared independence after a victorious revolt of enslaved people, becoming the first Black republic in history.",w:["1791 is when the enslaved uprising began in Saint-Domingue, leading to independence.","1815 is the year of Napoleon's defeat at Waterloo.","1848 is the year slavery was definitively abolished in the French colonies."]},
   es:{q:"¿En qué año proclamó Haití su independencia?",o:["1804","1791","1815","1848"],e:"El 1 de enero de 1804 Haití proclamó su independencia tras una revolución de esclavizados victoriosa, y se convirtió en la primera república negra de la historia.",w:["1791 es el comienzo del levantamiento de esclavizados en Saint-Domingue, que llevaría a la independencia.","1815 es el año de la derrota de Napoleón en Waterloo.","1848 es el año de la abolición definitiva de la esclavitud en las colonias francesas."]}},
- {id:"h5",c:"hist",
+ {id:"h5",l:3,c:"hist",
   fr:{q:"En quelle année le mur de Berlin est-il tombé ?",o:["1989","1991","1985","1979"],e:"Le mur de Berlin, érigé en 1961, s'ouvre le 9 novembre 1989, moins d'un an avant la réunification de l'Allemagne.",w:["1991 est l'année de la dissolution de l'URSS.","1985 est l'année où Mikhaïl Gorbatchev arrive au pouvoir en URSS.","1979 est l'année de la révolution iranienne."]},
   en:{q:"In what year did the Berlin Wall fall?",o:["1989","1991","1985","1979"],e:"The Berlin Wall, built in 1961, opened on 9 November 1989, less than a year before German reunification.",w:["1991 is the year the USSR dissolved.","1985 is the year Mikhail Gorbachev came to power in the USSR.","1979 is the year of the Iranian revolution."]},
   es:{q:"¿En qué año cayó el Muro de Berlín?",o:["1989","1991","1985","1979"],e:"El Muro de Berlín, levantado en 1961, se abrió el 9 de noviembre de 1989, menos de un año antes de la reunificación alemana.",w:["1991 es el año de la disolución de la URSS.","1985 es el año en que Mijaíl Gorbachov llegó al poder en la URSS.","1979 es el año de la revolución iraní."]}},
 
- {id:"g1",c:"geo",
+ {id:"g1",l:1,c:"geo",
   fr:{q:"Quel est le plus grand pays du monde par sa superficie ?",o:["La Russie","Le Canada","La Chine","Les États-Unis"],e:"La Russie couvre environ 17 millions de km², soit plus de 11 % des terres émergées.",w:["Le Canada est deuxième, avec environ 10 millions de km².","La Chine couvre environ 9,6 millions de km² : immense, mais loin derrière la Russie.","Les États-Unis couvrent environ 9,8 millions de km², à peu près autant que la Chine."]},
   en:{q:"Which is the largest country in the world by area?",o:["Russia","Canada","China","United States"],e:"Russia covers about 17 million km², more than 11% of the world's land area.",w:["Canada is second, with about 10 million km².","China covers about 9.6 million km²: huge, but far behind Russia.","The United States covers about 9.8 million km², roughly the same as China."]},
   es:{q:"¿Cuál es el país más grande del mundo por superficie?",o:["Rusia","Canadá","China","Estados Unidos"],e:"Rusia cubre unos 17 millones de km², más del 11 % de las tierras emergidas.",w:["Canadá es el segundo, con unos 10 millones de km².","China cubre unos 9,6 millones de km²: enorme, pero muy por detrás de Rusia.","Estados Unidos cubre unos 9,8 millones de km², casi lo mismo que China."]}},
- {id:"g2",c:"geo",
+ {id:"g2",l:2,c:"geo",
   fr:{q:"Quelle est la capitale de l'Australie ?",o:["Canberra","Sydney","Melbourne","Perth"],e:"Canberra a été créée au début du XXe siècle comme compromis entre les villes rivales de Sydney et Melbourne.",w:["Sydney est la plus grande ville d'Australie, mais pas sa capitale.","Melbourne a été le siège provisoire du gouvernement de 1901 à 1927.","Perth est la grande ville isolée de la côte ouest, capitale de l'Australie-Occidentale."]},
   en:{q:"What is the capital of Australia?",o:["Canberra","Sydney","Melbourne","Perth"],e:"Canberra was created in the early 20th century as a compromise between rivals Sydney and Melbourne.",w:["Sydney is Australia's largest city, but not its capital.","Melbourne was the temporary seat of government from 1901 to 1927.","Perth is the big, isolated city of the west coast, capital of Western Australia."]},
   es:{q:"¿Cuál es la capital de Australia?",o:["Canberra","Sídney","Melbourne","Perth"],e:"Canberra se creó a principios del siglo XX como solución de compromiso entre las rivales Sídney y Melbourne.",w:["Sídney es la mayor ciudad de Australia, pero no su capital.","Melbourne fue la sede provisional del gobierno de 1901 a 1927.","Perth es la gran ciudad aislada de la costa oeste, capital de Australia Occidental."]}},
- {id:"g3",c:"geo",
+ {id:"g3",l:1,c:"geo",
   fr:{q:"Quel est le plus grand océan du monde ?",o:["Le Pacifique","L'Atlantique","L'océan Indien","L'Arctique"],e:"Le Pacifique couvre environ un tiers de la surface de la Terre, plus que toutes les terres émergées réunies.",w:["L'Atlantique est le deuxième océan, nettement plus petit que le Pacifique.","L'océan Indien est le troisième plus grand océan.","L'Arctique est le plus petit et le moins profond des océans."]},
   en:{q:"Which is the largest ocean?",o:["The Pacific","The Atlantic","The Indian Ocean","The Arctic"],e:"The Pacific covers about a third of Earth's surface, more than all the land combined.",w:["The Atlantic is the second-largest ocean, clearly smaller than the Pacific.","The Indian Ocean is the third-largest ocean.","The Arctic is the smallest and shallowest of the oceans."]},
   es:{q:"¿Cuál es el océano más grande del mundo?",o:["El Pacífico","El Atlántico","El Índico","El Ártico"],e:"El Pacífico cubre cerca de un tercio de la superficie terrestre, más que todas las tierras emergidas juntas.",w:["El Atlántico es el segundo océano, claramente más pequeño que el Pacífico.","El Índico es el tercer océano más grande.","El Ártico es el más pequeño y menos profundo de los océanos."]}},
- {id:"g4",c:"geo",
+ {id:"g4",l:2,c:"geo",
   fr:{q:"Quelle est la plus haute montagne du monde au-dessus du niveau de la mer ?",o:["L'Everest","Le K2","Le Kilimandjaro","Le mont Blanc"],e:"L'Everest culmine à 8 849 m, mesure officielle fixée conjointement par le Népal et la Chine en 2020.",w:["Le K2 (8 611 m) est le deuxième plus haut sommet du monde.","Le Kilimandjaro (5 895 m) est le plus haut sommet d'Afrique.","Le mont Blanc (environ 4 800 m) est le plus haut sommet des Alpes."]},
   en:{q:"What is the highest mountain above sea level?",o:["Mount Everest","K2","Kilimanjaro","Mont Blanc"],e:"Everest rises to 8,849 m, the official figure set jointly by Nepal and China in 2020.",w:["K2 (8,611 m) is the world's second-highest peak.","Kilimanjaro (5,895 m) is the highest peak in Africa.","Mont Blanc (about 4,800 m) is the highest peak in the Alps."]},
   es:{q:"¿Cuál es la montaña más alta del mundo sobre el nivel del mar?",o:["El Everest","El K2","El Kilimanjaro","El Mont Blanc"],e:"El Everest alcanza los 8 849 m, la cifra oficial fijada conjuntamente por Nepal y China en 2020.",w:["El K2 (8 611 m) es la segunda cumbre más alta del mundo.","El Kilimanjaro (5 895 m) es la cumbre más alta de África.","El Mont Blanc (unos 4 800 m) es la cumbre más alta de los Alpes."]}},
- {id:"g5",c:"geo",
+ {id:"g5",l:3,c:"geo",
   fr:{q:"Quel pays possède le plus de fuseaux horaires, outre-mer compris ?",o:["La France","La Russie","Les États-Unis","La Chine"],e:"Grâce à ses territoires d'outre-mer, la France compte 12 ou 13 fuseaux horaires selon la manière de compter.",w:["La Russie en compte 11 : c'est le record pour un territoire d'un seul bloc.","Les États-Unis en comptent 11 avec leurs territoires, un de moins que la France au minimum.","La Chine, pourtant immense, n'utilise qu'un seul fuseau horaire officiel."]},
   en:{q:"Which country has the most time zones, overseas territories included?",o:["France","Russia","United States","China"],e:"Thanks to its overseas territories, France has 12 or 13 time zones depending on how you count.",w:["Russia has 11, the record for a single contiguous territory.","The United States has 11 with its territories, at least one fewer than France.","China, despite its size, uses only one official time zone."]},
   es:{q:"¿Qué país tiene más husos horarios, incluidos los territorios de ultramar?",o:["Francia","Rusia","Estados Unidos","China"],e:"Gracias a sus territorios de ultramar, Francia tiene 12 o 13 husos horarios según cómo se cuenten.",w:["Rusia tiene 11, el récord para un territorio de una sola pieza.","Estados Unidos tiene 11 con sus territorios, al menos uno menos que Francia.","China, pese a su tamaño, usa un solo huso horario oficial."]}},
 
- {id:"s1",c:"sci",
+ {id:"s1",l:2,c:"sci",
   fr:{q:"Quel est le symbole chimique de l'or ?",o:["Au","Ag","Or","Gd"],e:"Au vient du latin aurum.",w:["Ag est le symbole de l'argent, du latin argentum.","« Or » est le nom français du métal, pas son symbole chimique.","Gd est le symbole du gadolinium, un métal rare."]},
   en:{q:"What is the chemical symbol for gold?",o:["Au","Ag","Go","Gd"],e:"Au comes from the Latin aurum.",w:["Ag is the symbol for silver, from the Latin argentum.","“Go” is not a chemical symbol: gold's symbol comes from Latin, not English.","Gd is the symbol for gadolinium, a rare metal."]},
   es:{q:"¿Cuál es el símbolo químico del oro?",o:["Au","Ag","Go","Gd"],e:"Au viene del latín aurum.",w:["Ag es el símbolo de la plata, del latín argentum.","«Go» no es un símbolo químico: el del oro viene del latín, no del inglés.","Gd es el símbolo del gadolinio, un metal raro."]}},
- {id:"s2",c:"sci",
+ {id:"s2",l:1,c:"sci",
   fr:{q:"Quelle planète est la plus proche du Soleil ?",o:["Mercure","Vénus","Mars","La Terre"],e:"Mercure orbite à environ 58 millions de km du Soleil et en fait le tour en 88 jours.",w:["Vénus est la deuxième planète, mais la plus chaude du système solaire (environ 465 °C).","Mars est la quatrième planète, la « planète rouge ».","La Terre est la troisième planète en partant du Soleil."]},
   en:{q:"Which planet is closest to the Sun?",o:["Mercury","Venus","Mars","Earth"],e:"Mercury orbits about 58 million km from the Sun and completes a lap in 88 days.",w:["Venus is the second planet, but the hottest in the solar system (about 465 °C).","Mars is the fourth planet, the “red planet”.","Earth is the third planet from the Sun."]},
   es:{q:"¿Qué planeta está más cerca del Sol?",o:["Mercurio","Venus","Marte","La Tierra"],e:"Mercurio orbita a unos 58 millones de km del Sol y da una vuelta en 88 días.",w:["Venus es el segundo planeta, pero el más caliente del sistema solar (unos 465 °C).","Marte es el cuarto planeta, el «planeta rojo».","La Tierra es el tercer planeta contando desde el Sol."]}},
- {id:"s3",c:"sci",
+ {id:"s3",l:3,c:"sci",
   fr:{q:"À quelle vitesse la lumière voyage-t-elle dans le vide ?",o:["Environ 300 000 km/s","Environ 30 000 km/s","Environ 150 000 km/s","Environ 3 000 000 km/s"],e:"La lumière parcourt près de 300 000 km chaque seconde : sept fois et demie le tour de la Terre.",w:["30 000 km/s, c'est dix fois trop lent.","150 000 km/s, c'est la moitié de la vitesse réelle.","3 000 000 km/s, c'est dix fois trop : rien ne dépasse la vitesse de la lumière."]},
   en:{q:"How fast does light travel in a vacuum?",o:["About 300,000 km/s","About 30,000 km/s","About 150,000 km/s","About 3,000,000 km/s"],e:"Light travels nearly 300,000 km every second, enough to circle the Earth about seven and a half times.",w:["30,000 km/s is ten times too slow.","150,000 km/s is half the real speed.","3,000,000 km/s is ten times too fast: nothing outruns light."]},
   es:{q:"¿A qué velocidad viaja la luz en el vacío?",o:["Unos 300 000 km/s","Unos 30 000 km/s","Unos 150 000 km/s","Unos 3 000 000 km/s"],e:"La luz recorre casi 300 000 km cada segundo: siete vueltas y media a la Tierra.",w:["30 000 km/s es diez veces demasiado lento.","150 000 km/s es la mitad de la velocidad real.","3 000 000 km/s es diez veces demasiado: nada supera la velocidad de la luz."]}},
- {id:"s4",c:"sci",
+ {id:"s4",l:3,c:"sci",
   fr:{q:"Quel organite produit l'essentiel de l'énergie de la cellule ?",o:["La mitochondrie","Le noyau","Le ribosome","L'appareil de Golgi"],e:"Les mitochondries fabriquent l'ATP, la molécule qui sert de carburant à la cellule.",w:["Le noyau contient l'ADN et pilote les fonctions de la cellule.","Les ribosomes fabriquent les protéines.","L'appareil de Golgi trie et expédie les protéines et les lipides."]},
   en:{q:"Which organelle produces most of a cell's energy?",o:["The mitochondrion","The nucleus","The ribosome","The Golgi apparatus"],e:"Mitochondria make ATP, the molecule that fuels the cell.",w:["The nucleus holds the DNA and directs the cell's activity.","Ribosomes build proteins.","The Golgi apparatus sorts and ships proteins and lipids."]},
   es:{q:"¿Qué orgánulo produce la mayor parte de la energía de la célula?",o:["La mitocondria","El núcleo","El ribosoma","El aparato de Golgi"],e:"Las mitocondrias fabrican ATP, la molécula que sirve de combustible a la célula.",w:["El núcleo contiene el ADN y dirige la actividad de la célula.","Los ribosomas fabrican proteínas.","El aparato de Golgi clasifica y envía proteínas y lípidos."]}},
- {id:"s5",c:"sci",
+ {id:"s5",l:1,c:"sci",
   fr:{q:"Quel gaz les plantes absorbent-elles pour la photosynthèse ?",o:["Le dioxyde de carbone","L'oxygène","L'azote","L'hydrogène"],e:"Les plantes captent le dioxyde de carbone et, grâce à la lumière, le transforment en sucres tout en rejetant de l'oxygène.",w:["L'oxygène est ce que les plantes rejettent lors de la photosynthèse.","L'azote est très présent dans l'air, mais les plantes le prélèvent surtout dans le sol, sous forme de nitrates.","L'hydrogène qu'elles utilisent vient de l'eau, pas d'un gaz absorbé."]},
   en:{q:"Which gas do plants absorb for photosynthesis?",o:["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],e:"Plants take in carbon dioxide and, using light, turn it into sugars while releasing oxygen.",w:["Oxygen is what plants release during photosynthesis.","Nitrogen is abundant in air, but plants mostly take it from the soil as nitrates.","The hydrogen they use comes from water, not from an absorbed gas."]},
   es:{q:"¿Qué gas absorben las plantas para la fotosíntesis?",o:["El dióxido de carbono","El oxígeno","El nitrógeno","El hidrógeno"],e:"Las plantas captan dióxido de carbono y, con ayuda de la luz, lo convierten en azúcares mientras liberan oxígeno.",w:["El oxígeno es lo que las plantas liberan durante la fotosíntesis.","El nitrógeno abunda en el aire, pero las plantas lo toman sobre todo del suelo, en forma de nitratos.","El hidrógeno que usan viene del agua, no de un gas absorbido."]}},
 
- {id:"m1",c:"math",
+ {id:"m1",l:1,c:"math",
   fr:{q:"Combien vaut la somme des angles d'un triangle ?",o:["180°","90°","360°","270°"],e:"Dans un triangle plan, les trois angles totalisent toujours 180°.",w:["90° est la valeur d'un angle droit, un seul des angles d'un triangle rectangle.","360° est la somme des angles d'un quadrilatère, comme un carré.","270° correspond à trois quarts de tour, pas à la somme des angles d'un triangle."]},
   en:{q:"What is the sum of the angles in a triangle?",o:["180°","90°","360°","270°"],e:"In a flat triangle, the three angles always add up to 180°.",w:["90° is a right angle, only one of the angles in a right triangle.","360° is the sum of the angles in a quadrilateral, such as a square.","270° is three quarters of a turn, not the angle sum of a triangle."]},
   es:{q:"¿Cuánto suman los ángulos de un triángulo?",o:["180°","90°","360°","270°"],e:"En un triángulo plano, los tres ángulos suman siempre 180°.",w:["90° es un ángulo recto, solo uno de los ángulos de un triángulo rectángulo.","360° es la suma de los ángulos de un cuadrilátero, como un cuadrado.","270° son tres cuartos de vuelta, no la suma de los ángulos de un triángulo."]}},
- {id:"m2",c:"math",
+ {id:"m2",l:2,c:"math",
   fr:{q:"Quel est le seul nombre premier pair ?",o:["2","1","4","0"],e:"Tout nombre pair autre que 2 est divisible par 2, donc pas premier : 2 est le seul nombre premier pair.",w:["1 n'est pas premier : un nombre premier a exactement deux diviseurs, et 1 n'en a qu'un.","4 est pair mais divisible par 2 (4 = 2 × 2) : il est composé.","0 est divisible par tous les nombres et n'est pas considéré comme premier."]},
   en:{q:"Which is the only even prime number?",o:["2","1","4","0"],e:"Every even number other than 2 is divisible by 2, so it is not prime: 2 is the only even prime.",w:["1 is not prime: a prime has exactly two divisors, and 1 has only one.","4 is even but divisible by 2 (4 = 2 × 2), so it is composite.","0 is divisible by every number and is not considered prime."]},
   es:{q:"¿Cuál es el único número primo par?",o:["2","1","4","0"],e:"Todo número par distinto de 2 es divisible por 2, así que no es primo: 2 es el único primo par.",w:["1 no es primo: un primo tiene exactamente dos divisores, y el 1 solo tiene uno.","4 es par pero divisible por 2 (4 = 2 × 2): es compuesto.","0 es divisible por todos los números y no se considera primo."]}},
- {id:"m3",c:"math",
+ {id:"m3",l:2,c:"math",
   fr:{q:"Quelle est la valeur approchée de pi ?",o:["3,14159","2,71828","1,61803","1,41421"],e:"Pi, le rapport entre la circonférence d'un cercle et son diamètre, vaut environ 3,14159.",w:["2,71828 est la valeur de e, la base des logarithmes naturels.","1,61803 est le nombre d'or.","1,41421 est la racine carrée de 2."]},
   en:{q:"What is the approximate value of pi?",o:["3.14159","2.71828","1.61803","1.41421"],e:"Pi, the ratio of a circle's circumference to its diameter, is about 3.14159.",w:["2.71828 is e, the base of natural logarithms.","1.61803 is the golden ratio.","1.41421 is the square root of 2."]},
   es:{q:"¿Cuál es el valor aproximado de pi?",o:["3,14159","2,71828","1,61803","1,41421"],e:"Pi, la razón entre la circunferencia de un círculo y su diámetro, vale aproximadamente 3,14159.",w:["2,71828 es e, la base de los logaritmos naturales.","1,61803 es el número áureo.","1,41421 es la raíz cuadrada de 2."]}},
- {id:"m4",c:"math",
+ {id:"m4",l:2,c:"math",
   fr:{q:"Comment s'écrit 5 en binaire ?",o:["101","110","11","1001"],e:"En binaire, 5 = 4 + 1, soit 101 (1×4 + 0×2 + 1×1).",w:["110 vaut 6 (4 + 2).","11 vaut 3 (2 + 1).","1001 vaut 9 (8 + 1)."]},
   en:{q:"How is 5 written in binary?",o:["101","110","11","1001"],e:"In binary, 5 = 4 + 1, written 101 (1×4 + 0×2 + 1×1).",w:["110 equals 6 (4 + 2).","11 equals 3 (2 + 1).","1001 equals 9 (8 + 1)."]},
   es:{q:"¿Cómo se escribe 5 en binario?",o:["101","110","11","1001"],e:"En binario, 5 = 4 + 1, es decir 101 (1×4 + 0×2 + 1×1).",w:["110 vale 6 (4 + 2).","11 vale 3 (2 + 1).","1001 vale 9 (8 + 1)."]}},
- {id:"m5",c:"math",
+ {id:"m5",l:3,c:"math",
   fr:{q:"Que vaut 0! (factorielle de zéro) ?",o:["1","0","−1","Indéfini"],e:"Par convention, 0! = 1 : il n'y a qu'une seule façon de ranger zéro objet, celle de ne rien faire.",w:["0 semblerait logique, mais la factorielle est un produit, et un produit vide vaut 1.","−1 n'a pas de sens ici : une factorielle est un produit d'entiers positifs, donc jamais négative.","0! est bien défini, et il vaut 1 : ce n'est pas une valeur indéfinie."]},
   en:{q:"What is 0! (zero factorial)?",o:["1","0","−1","Undefined"],e:"By convention 0! = 1: there is exactly one way to arrange zero objects, by doing nothing.",w:["0 might seem logical, but a factorial is a product, and an empty product equals 1.","−1 makes no sense here: a factorial is a product of positive integers, so never negative.","0! is well defined, and it equals 1: it is not undefined."]},
   es:{q:"¿Cuánto vale 0! (factorial de cero)?",o:["1","0","−1","Indefinido"],e:"Por convención, 0! = 1: solo hay una forma de ordenar cero objetos, no hacer nada.",w:["0 parecería lógico, pero el factorial es un producto, y un producto vacío vale 1.","−1 no tiene sentido aquí: un factorial es un producto de enteros positivos, así que nunca es negativo.","0! está bien definido y vale 1: no es indefinido."]}},
 
- {id:"a1",c:"art",
+ {id:"a1",l:1,c:"art",
   fr:{q:"Qui a peint La Joconde ?",o:["Léonard de Vinci","Michel-Ange","Raphaël","Botticelli"],e:"Léonard de Vinci l'a peinte au début du XVIe siècle ; elle est exposée au musée du Louvre, à Paris.",w:["Michel-Ange est surtout connu pour la chapelle Sixtine et la statue de David.","Raphaël est célèbre pour L'École d'Athènes et ses Madones.","Botticelli a peint La Naissance de Vénus."]},
   en:{q:"Who painted the Mona Lisa?",o:["Leonardo da Vinci","Michelangelo","Raphael","Botticelli"],e:"Leonardo da Vinci painted it in the early 16th century; it hangs in the Louvre in Paris.",w:["Michelangelo is best known for the Sistine Chapel and the statue of David.","Raphael is famous for The School of Athens and his Madonnas.","Botticelli painted The Birth of Venus."]},
   es:{q:"¿Quién pintó La Gioconda?",o:["Leonardo da Vinci","Miguel Ángel","Rafael","Botticelli"],e:"Leonardo da Vinci la pintó a principios del siglo XVI; se expone en el Louvre, en París.",w:["Miguel Ángel es conocido sobre todo por la Capilla Sixtina y el David.","Rafael es famoso por La escuela de Atenas y sus Madonas.","Botticelli pintó El nacimiento de Venus."]}},
- {id:"a2",c:"art",
+ {id:"a2",l:2,c:"art",
   fr:{q:"Qui a écrit Les Misérables ?",o:["Victor Hugo","Émile Zola","Honoré de Balzac","Gustave Flaubert"],e:"Victor Hugo publie Les Misérables en 1862, un roman fleuve centré sur Jean Valjean.",w:["Émile Zola est l'auteur de Germinal.","Balzac a écrit La Comédie humaine, un vaste cycle de romans.","Gustave Flaubert est l'auteur de Madame Bovary."]},
   en:{q:"Who wrote Les Misérables?",o:["Victor Hugo","Émile Zola","Honoré de Balzac","Gustave Flaubert"],e:"Victor Hugo published Les Misérables in 1862, a sweeping novel centred on Jean Valjean.",w:["Émile Zola wrote Germinal.","Balzac wrote La Comédie humaine, a vast cycle of novels.","Gustave Flaubert wrote Madame Bovary."]},
   es:{q:"¿Quién escribió Los miserables?",o:["Victor Hugo","Émile Zola","Honoré de Balzac","Gustave Flaubert"],e:"Victor Hugo publicó Los miserables en 1862, una novela monumental centrada en Jean Valjean.",w:["Émile Zola escribió Germinal.","Balzac escribió La comedia humana, un vasto ciclo de novelas.","Gustave Flaubert escribió Madame Bovary."]}},
- {id:"a3",c:"art",
+ {id:"a3",l:3,c:"art",
   fr:{q:"Qui a écrit Don Quichotte ?",o:["Miguel de Cervantes","Lope de Vega","Jorge Luis Borges","Federico García Lorca"],e:"Cervantes publie la première partie de Don Quichotte en 1605 ; on le considère souvent comme le premier roman moderne.",w:["Lope de Vega est un grand dramaturge espagnol du Siècle d'or, contemporain de Cervantes.","Borges est un écrivain argentin du XXe siècle, célèbre pour ses nouvelles.","García Lorca est un poète et dramaturge espagnol du XXe siècle."]},
   en:{q:"Who wrote Don Quixote?",o:["Miguel de Cervantes","Lope de Vega","Jorge Luis Borges","Federico García Lorca"],e:"Cervantes published the first part of Don Quixote in 1605; it is often called the first modern novel.",w:["Lope de Vega was a great Spanish playwright of the Golden Age, a contemporary of Cervantes.","Borges was a 20th-century Argentine writer, famous for his short stories.","García Lorca was a 20th-century Spanish poet and playwright."]},
   es:{q:"¿Quién escribió Don Quijote de la Mancha?",o:["Miguel de Cervantes","Lope de Vega","Jorge Luis Borges","Federico García Lorca"],e:"Cervantes publicó la primera parte del Quijote en 1605; suele considerarse la primera novela moderna.",w:["Lope de Vega fue un gran dramaturgo del Siglo de Oro, contemporáneo de Cervantes.","Borges fue un escritor argentino del siglo XX, famoso por sus cuentos.","García Lorca fue un poeta y dramaturgo español del siglo XX."]}},
- {id:"a4",c:"art",
+ {id:"a4",l:3,c:"art",
   fr:{q:"Qui a composé la Neuvième Symphonie et son « Ode à la joie » ?",o:["Beethoven","Mozart","Bach","Schubert"],e:"Beethoven la termine en 1824, alors qu'il est presque sourd. Son final a inspiré l'hymne de l'Union européenne.",w:["Mozart a composé, entre autres, La Flûte enchantée et le Requiem.","Bach est un compositeur baroque, mort en 1750, bien avant la Neuvième.","Schubert, mort à 31 ans en 1828, a écrit plus de 600 lieder."]},
   en:{q:"Who composed the Ninth Symphony with the “Ode to Joy”?",o:["Beethoven","Mozart","Bach","Schubert"],e:"Beethoven completed it in 1824 when he was almost totally deaf. Its finale inspired the anthem of the European Union.",w:["Mozart composed, among other works, The Magic Flute and the Requiem.","Bach was a Baroque composer who died in 1750, long before the Ninth.","Schubert, who died at 31 in 1828, wrote over 600 songs (lieder)."]},
   es:{q:"¿Quién compuso la Novena Sinfonía con la «Oda a la alegría»?",o:["Beethoven","Mozart","Bach","Schubert"],e:"Beethoven la terminó en 1824, cuando estaba casi sordo. Su final inspiró el himno de la Unión Europea.",w:["Mozart compuso, entre otras obras, La flauta mágica y el Réquiem.","Bach fue un compositor barroco que murió en 1750, mucho antes de la Novena.","Schubert, que murió a los 31 años en 1828, escribió más de 600 lieder."]}},
- {id:"a5",c:"art",
+ {id:"a5",l:3,c:"art",
   fr:{q:"Qui a écrit Cent ans de solitude ?",o:["Gabriel García Márquez","Juan Rulfo","Albert Camus","Paulo Coelho"],e:"Gabriel García Márquez publie Cent ans de solitude en 1967 ; il reçoit le prix Nobel de littérature en 1982.",w:["Juan Rulfo, écrivain mexicain, est l'auteur de Pedro Páramo.","Albert Camus a écrit L'Étranger et La Peste.","Paulo Coelho est un écrivain brésilien, auteur de L'Alchimiste."]},
   en:{q:"Who wrote One Hundred Years of Solitude?",o:["Gabriel García Márquez","Juan Rulfo","Albert Camus","Paulo Coelho"],e:"Gabriel García Márquez published it in 1967 and won the Nobel Prize in Literature in 1982.",w:["Juan Rulfo, a Mexican writer, wrote Pedro Páramo.","Albert Camus wrote The Stranger and The Plague.","Paulo Coelho is a Brazilian writer, author of The Alchemist."]},
   es:{q:"¿Quién escribió Cien años de soledad?",o:["Gabriel García Márquez","Juan Rulfo","Albert Camus","Paulo Coelho"],e:"Gabriel García Márquez la publicó en 1967 y recibió el Premio Nobel de Literatura en 1982.",w:["Juan Rulfo, escritor mexicano, es el autor de Pedro Páramo.","Albert Camus escribió El extranjero y La peste.","Paulo Coelho es un escritor brasileño, autor de El alquimista."]}},
 
- {id:"n1",c:"nat",
+ {id:"n1",l:2,c:"nat",
   fr:{q:"Combien de cœurs possède une pieuvre ?",o:["Trois","Un","Deux","Quatre"],e:"Une pieuvre a trois cœurs : deux envoient le sang aux branchies, le troisième l'envoie au reste du corps.",w:["Un seul cœur, c'est le cas de la plupart des animaux, dont l'humain.","Deux, c'est le nombre de cœurs branchiaux de la pieuvre, mais elle en a un troisième.","Quatre est le nombre de cavités du cœur humain, pas de cœurs chez la pieuvre."]},
   en:{q:"How many hearts does an octopus have?",o:["Three","One","Two","Four"],e:"An octopus has three hearts: two pump blood to the gills and the third sends it to the rest of the body.",w:["One heart is the case for most animals, humans included.","Two is the number of gill hearts an octopus has, but it has a third one too.","Four is the number of chambers in the human heart, not octopus hearts."]},
   es:{q:"¿Cuántos corazones tiene un pulpo?",o:["Tres","Uno","Dos","Cuatro"],e:"Un pulpo tiene tres corazones: dos envían la sangre a las branquias y el tercero la manda al resto del cuerpo.",w:["Un solo corazón es lo habitual en la mayoría de los animales, incluidos los humanos.","Dos es el número de corazones branquiales del pulpo, pero tiene un tercero.","Cuatro es el número de cavidades del corazón humano, no de corazones del pulpo."]}},
- {id:"n2",c:"nat",
+ {id:"n2",l:1,c:"nat",
   fr:{q:"Quel est le plus grand animal de la planète ?",o:["La baleine bleue","L'éléphant d'Afrique","Le requin-baleine","La girafe"],e:"La baleine bleue peut dépasser 25 mètres de long et peser plus de 100 tonnes.",w:["L'éléphant d'Afrique est le plus grand animal terrestre, avec environ 6 tonnes.","Le requin-baleine est le plus grand poisson, avec plus de dix mètres.","La girafe est l'animal terrestre le plus haut, jusqu'à environ 5,5 m."]},
   en:{q:"What is the largest animal on Earth?",o:["The blue whale","The African elephant","The whale shark","The giraffe"],e:"The blue whale can exceed 25 metres in length and weigh over 100 tonnes.",w:["The African elephant is the largest land animal, at about 6 tonnes.","The whale shark is the largest fish, at over ten metres long.","The giraffe is the tallest land animal, up to about 5.5 m."]},
   es:{q:"¿Cuál es el animal más grande del planeta?",o:["La ballena azul","El elefante africano","El tiburón ballena","La jirafa"],e:"La ballena azul puede superar los 25 metros de largo y pesar más de 100 toneladas.",w:["El elefante africano es el mayor animal terrestre, con unas 6 toneladas.","El tiburón ballena es el pez más grande, con más de diez metros.","La jirafa es el animal terrestre más alto, hasta unos 5,5 m."]}},
- {id:"n3",c:"nat",
+ {id:"n3",l:2,c:"nat",
   fr:{q:"Combien d'os compte le corps d'un adulte ?",o:["206","150","256","306"],e:"Un adulte a 206 os. Un bébé en a environ 300, dont plusieurs fusionnent en grandissant.",w:["150 est nettement trop bas.","256 est une puissance de 2, mais pas le nombre d'os d'un adulte.","306 se rapproche du nombre d'os d'un bébé, environ 300."]},
   en:{q:"How many bones does an adult human body have?",o:["206","150","256","306"],e:"An adult has 206 bones. A baby has around 300, and several fuse as it grows.",w:["150 is far too low.","256 is a power of 2, but not the number of bones in an adult.","306 is close to a baby's bone count, around 300."]},
   es:{q:"¿Cuántos huesos tiene el cuerpo de un adulto?",o:["206","150","256","306"],e:"Un adulto tiene 206 huesos. Un bebé tiene unos 300, y varios se fusionan al crecer.",w:["150 se queda muy corto.","256 es una potencia de 2, pero no el número de huesos de un adulto.","306 se acerca al número de huesos de un bebé, unos 300."]}},
- {id:"n4",c:"nat",
+ {id:"n4",l:1,c:"nat",
   fr:{q:"Quel est l'animal terrestre le plus rapide ?",o:["Le guépard","Le lion","Le lièvre","L'autruche"],e:"Le guépard peut atteindre environ 100 km/h, mais seulement sur quelques centaines de mètres.",w:["Le lion court à environ 80 km/h, sur de très courtes distances.","Le lièvre atteint environ 70 km/h.","L'autruche est l'oiseau le plus rapide à pied, jusqu'à environ 70 km/h."]},
   en:{q:"What is the fastest land animal?",o:["The cheetah","The lion","The hare","The ostrich"],e:"The cheetah can reach about 100 km/h, but only over a few hundred metres.",w:["The lion runs at about 80 km/h, over very short distances.","The hare reaches about 70 km/h.","The ostrich is the fastest bird on foot, up to about 70 km/h."]},
   es:{q:"¿Cuál es el animal terrestre más rápido?",o:["El guepardo","El león","La liebre","El avestruz"],e:"El guepardo puede alcanzar unos 100 km/h, pero solo durante unos cientos de metros.",w:["El león corre a unos 80 km/h, en distancias muy cortas.","La liebre alcanza unos 70 km/h.","El avestruz es el ave más rápida a pie, hasta unos 70 km/h."]}},
- {id:"n5",c:"nat",
+ {id:"n5",l:1,c:"nat",
   fr:{q:"Combien de pattes a un insecte adulte ?",o:["Six","Huit","Quatre","Dix"],e:"Les insectes ont six pattes, réparties sur leur thorax.",w:["Huit pattes, c'est le cas des araignées, qui sont des arachnides, pas des insectes.","Quatre pattes, c'est le cas de nombreux mammifères, pas des insectes.","Dix pattes, c'est le cas des crabes et des crevettes, qui sont des crustacés."]},
   en:{q:"How many legs does an adult insect have?",o:["Six","Eight","Four","Ten"],e:"Insects have six legs, all attached to the thorax.",w:["Eight legs is what spiders have: they are arachnids, not insects.","Four legs is typical of many mammals, not insects.","Ten legs is what crabs and shrimp have: they are crustaceans."]},
   es:{q:"¿Cuántas patas tiene un insecto adulto?",o:["Seis","Ocho","Cuatro","Diez"],e:"Los insectos tienen seis patas, todas unidas al tórax.",w:["Ocho patas es lo que tienen las arañas: son arácnidos, no insectos.","Cuatro patas es lo habitual en muchos mamíferos, no en los insectos.","Diez patas es lo que tienen cangrejos y camarones: son crustáceos."]}}
@@ -248,280 +259,439 @@ var BASE_Q = [
 
 /* Faits improbables pour la section « Développe mes connaissances » */
 var BASE_F = [
- {d:"math",
+ {d:"math",l:2,
   fr:"Le zéro, comme vrai nombre, est formalisé en Inde : vers l'an 628, le mathématicien Brahmagupta en donne les règles de calcul.",
   en:"Zero as a true number was formalised in India: around AD 628, the mathematician Brahmagupta gave the rules for calculating with it.",
   es:"El cero como verdadero número se formalizó en la India: hacia el año 628, el matemático Brahmagupta dio las reglas para calcular con él."},
- {d:"math",
+ {d:"math",l:2,
   fr:"Pi est irrationnel : ses décimales ne s'arrêtent jamais et ne forment jamais de motif répété. Johann Lambert l'a démontré en 1761.",
   en:"Pi is irrational: its decimals never end and never settle into a repeating pattern. Johann Lambert proved it in 1761.",
   es:"Pi es irracional: sus decimales no terminan nunca ni forman un patrón repetido. Johann Lambert lo demostró en 1761."},
- {d:"math",
+ {d:"math",l:3,
   fr:"L'identité d'Euler, e^(iπ) + 1 = 0, relie en une seule égalité cinq constantes fondamentales : 0, 1, e, i et π.",
   en:"Euler's identity, e^(iπ) + 1 = 0, links five fundamental constants in one equation: 0, 1, e, i and π.",
   es:"La identidad de Euler, e^(iπ) + 1 = 0, une en una sola igualdad cinco constantes fundamentales: 0, 1, e, i y π."},
- {d:"math",
+ {d:"math",l:3,
   fr:"Il existe une infinité de nombres premiers : Euclide l'a démontré il y a environ 2 300 ans, par un raisonnement qu'on enseigne encore.",
   en:"There are infinitely many prime numbers: Euclid proved it about 2,300 years ago, with an argument still taught today.",
   es:"Existen infinitos números primos: Euclides lo demostró hace unos 2 300 años con un razonamiento que aún se enseña."},
- {d:"math",
+ {d:"math",l:3,
   fr:"On raconte que Gauss, enfant, a additionné les nombres de 1 à 100 en un éclair : 50 paires qui font 101, soit 5 050.",
   en:"The story goes that young Gauss added the numbers from 1 to 100 in moments: 50 pairs that each make 101, so 5,050.",
   es:"Cuenta la historia que el joven Gauss sumó los números del 1 al 100 en un instante: 50 parejas que suman 101, es decir, 5 050."},
- {d:"math",
+ {d:"math",l:2,
   fr:"Les ordinateurs comptent en binaire, avec seulement 0 et 1. Dans ce système, 10 vaut deux et 1000 vaut huit.",
   en:"Computers count in binary, using only 0 and 1. In that system, 10 means two and 1000 means eight.",
   es:"Los ordenadores cuentan en binario, solo con 0 y 1. En ese sistema, 10 vale dos y 1000 vale ocho."},
- {d:"math",
+ {d:"math",l:3,
   fr:"Un googol vaut 10 puissance 100. Ce mot a été inventé par Milton Sirotta, 9 ans, neveu du mathématicien Edward Kasner ; Google en est une déformation.",
   en:"A googol is 10 to the power 100. The word was coined by Milton Sirotta, aged 9, nephew of mathematician Edward Kasner; Google is a misspelling of it.",
   es:"Un gúgol es 10 elevado a 100. La palabra la inventó Milton Sirotta, de 9 años, sobrino del matemático Edward Kasner; Google es una deformación de ella."},
- {d:"math",
+ {d:"math",l:3,
   fr:"Dans la suite de Fibonacci (1, 1, 2, 3, 5, 8, 13…), chaque terme est la somme des deux précédents. Le rapport entre deux termes consécutifs se rapproche du nombre d'or, environ 1,618.",
   en:"In the Fibonacci sequence (1, 1, 2, 3, 5, 8, 13…), each term is the sum of the two before it. The ratio of consecutive terms approaches the golden ratio, about 1.618.",
   es:"En la sucesión de Fibonacci (1, 1, 2, 3, 5, 8, 13…), cada término es la suma de los dos anteriores. La razón entre términos consecutivos se acerca al número áureo, unos 1,618."},
 
- {d:"sci",
+ {d:"sci",l:2,
   fr:"L'eau est l'une des rares substances qui occupe plus de place à l'état solide : voilà pourquoi la glace flotte et les lacs ne gèlent pas jusqu'au fond.",
   en:"Water is one of the few substances that takes up more space as a solid, which is why ice floats and lakes do not freeze to the bottom.",
   es:"El agua es una de las pocas sustancias que ocupa más espacio en estado sólido; por eso el hielo flota y los lagos no se congelan hasta el fondo."},
- {d:"sci",
+ {d:"sci",l:2,
   fr:"La lumière du Soleil met environ 8 minutes et 20 secondes à nous atteindre : tu vois toujours le Soleil tel qu'il était il y a 8 minutes.",
   en:"Sunlight takes about 8 minutes and 20 seconds to reach us, so you always see the Sun as it was 8 minutes ago.",
   es:"La luz del Sol tarda unos 8 minutos y 20 segundos en llegar hasta nosotros: siempre ves el Sol tal como era hace 8 minutos."},
- {d:"sci",
+ {d:"sci",l:3,
   fr:"L'ADN d'une seule cellule humaine, déroulé, mesurerait environ deux mètres, et il tient pourtant dans un noyau large de quelques micromètres.",
   en:"The DNA in a single human cell, unrolled, would stretch about two metres, yet it fits in a nucleus only a few micrometres wide.",
   es:"El ADN de una sola célula humana, desenrollado, mediría unos dos metros, y sin embargo cabe en un núcleo de pocos micrómetros."},
- {d:"sci",
+ {d:"sci",l:3,
   fr:"Sur Vénus, un jour dure plus longtemps qu'une année : elle tourne sur elle-même en 243 jours terrestres mais fait le tour du Soleil en 225.",
   en:"On Venus a day is longer than a year: it spins once in 243 Earth days but circles the Sun in 225.",
   es:"En Venus un día dura más que un año: gira sobre sí misma en 243 días terrestres, pero da la vuelta al Sol en 225."},
- {d:"sci",
+ {d:"sci",l:2,
   fr:"Les bananes sont très légèrement radioactives à cause du potassium-40 qu'elles contiennent, sans aucun danger pour toi.",
   en:"Bananas are very slightly radioactive because of the potassium-40 they contain, which is completely harmless.",
   es:"Los plátanos son muy ligeramente radiactivos por el potasio-40 que contienen, sin ningún peligro."},
- {d:"sci",
+ {d:"sci",l:2,
   fr:"Marie Curie est la seule personne à avoir reçu un prix Nobel dans deux sciences différentes : la physique en 1903, la chimie en 1911.",
   en:"Marie Curie is the only person to win Nobel Prizes in two different sciences: physics in 1903 and chemistry in 1911.",
   es:"Marie Curie es la única persona que ha recibido el Nobel en dos ciencias distintas: física en 1903 y química en 1911."},
- {d:"sci",
+ {d:"sci",l:3,
   fr:"Un atome est presque entièrement du vide : si son noyau avait la taille d'une bille, l'atome mesurerait de l'ordre d'un kilomètre.",
   en:"An atom is almost entirely empty space: if its nucleus were the size of a marble, the atom would be about a kilometre across.",
   es:"Un átomo es casi todo vacío: si su núcleo tuviera el tamaño de una canica, el átomo mediría del orden de un kilómetro."},
- {d:"sci",
+ {d:"sci",l:3,
   fr:"Un éclair chauffe l'air autour de lui jusqu'à environ 30 000 °C, soit plus de cinq fois la température de la surface du Soleil.",
   en:"A lightning bolt heats the air around it to about 30,000 °C, more than five times the temperature of the Sun's surface.",
   es:"Un rayo calienta el aire a su alrededor hasta unos 30 000 °C, más de cinco veces la temperatura de la superficie del Sol."},
 
- {d:"hist",
+ {d:"hist",l:2,
   fr:"Cléopâtre a vécu plus près de l'alunissage de 1969 (environ 2 000 ans) que de la construction de la grande pyramide (environ 2 500 ans avant elle).",
   en:"Cleopatra lived closer in time to the 1969 Moon landing (about 2,000 years) than to the building of the Great Pyramid (about 2,500 years before her).",
   es:"Cleopatra vivió más cerca de la llegada a la Luna de 1969 (unos 2 000 años) que de la construcción de la Gran Pirámide (unos 2 500 años antes que ella)."},
- {d:"hist",
+ {d:"hist",l:2,
   fr:"On enseigne à Oxford depuis environ 1096 : l'université est plus ancienne que l'Empire aztèque, dont la capitale Tenochtitlan a été fondée en 1325.",
   en:"Teaching at Oxford began around 1096, so the university is older than the Aztec Empire, whose capital Tenochtitlan was founded in 1325.",
   es:"En Oxford se enseña desde hacia 1096: la universidad es más antigua que el Imperio azteca, cuya capital, Tenochtitlan, se fundó en 1325."},
- {d:"hist",
+ {d:"hist",l:3,
   fr:"La guerre anglo-zanzibarienne de 1896 est la plus courte de l'histoire : entre 38 et 45 minutes selon les sources.",
   en:"The Anglo-Zanzibar War of 1896 is the shortest war in history: between 38 and 45 minutes, depending on the source.",
   es:"La guerra anglo-zanzibarí de 1896 es la más corta de la historia: entre 38 y 45 minutos según las fuentes."},
- {d:"hist",
+ {d:"hist",l:2,
   fr:"Napoléon mesurait environ 1,69 m, ce qui est dans la moyenne de son époque. Sa réputation de petit vient en partie d'une confusion entre pouces français et anglais.",
   en:"Napoleon stood about 1.69 m tall, average for his time. His reputation for being short comes partly from confusion between French and English inches.",
   es:"Napoleón medía unos 1,69 m, una estatura normal para su época. Su fama de bajito viene en parte de una confusión entre pulgadas francesas e inglesas."},
 
- {d:"geo",
+ {d:"geo",l:1,
   fr:"Le Vatican est le plus petit pays du monde : environ 0,44 km², soit 44 hectares.",
   en:"Vatican City is the smallest country in the world: about 0.44 km², or 44 hectares.",
   es:"El Vaticano es el país más pequeño del mundo: unos 0,44 km², es decir, 44 hectáreas."},
- {d:"geo",
+ {d:"geo",l:2,
   fr:"Le lac Baïkal, en Sibérie, est le lac le plus profond du monde (plus de 1 600 m) et contient environ 20 % de l'eau douce liquide de surface de la planète.",
   en:"Lake Baikal in Siberia is the deepest lake in the world (over 1,600 m) and holds about 20% of the planet's liquid surface fresh water.",
   es:"El lago Baikal, en Siberia, es el más profundo del mundo (más de 1 600 m) y contiene cerca del 20 % del agua dulce líquida de superficie del planeta."},
- {d:"geo",
+ {d:"geo",l:3,
   fr:"La Bolivie a deux capitales : Sucre, capitale constitutionnelle, et La Paz, siège du gouvernement.",
   en:"Bolivia has two capitals: Sucre, the constitutional capital, and La Paz, the seat of government.",
   es:"Bolivia tiene dos capitales: Sucre, la capital constitucional, y La Paz, sede del gobierno."},
- {d:"geo",
+ {d:"geo",l:2,
   fr:"Le plus grand désert du monde n'est pas le Sahara mais l'Antarctique : un désert se définit par le manque de précipitations, pas par la chaleur.",
   en:"The largest desert in the world is not the Sahara but Antarctica: a desert is defined by lack of precipitation, not by heat.",
   es:"El mayor desierto del mundo no es el Sahara sino la Antártida: un desierto se define por la falta de precipitaciones, no por el calor."},
 
- {d:"art",
+ {d:"art",l:2,
   fr:"Salvador Dalí, le peintre surréaliste catalan, a dessiné le logo des sucettes Chupa Chups en 1969.",
   en:"Salvador Dalí, the Catalan surrealist painter, designed the Chupa Chups lollipop logo in 1969.",
   es:"Salvador Dalí, el pintor surrealista catalán, diseñó el logotipo de los caramelos Chupa Chups en 1969."},
- {d:"art",
+ {d:"art",l:3,
   fr:"On dit que Van Gogh n'a vendu qu'un seul tableau de son vivant, alors qu'il en a peint plus de 800 en une dizaine d'années.",
   en:"It is said that Van Gogh sold only one painting in his lifetime, though he painted more than 800 in about ten years.",
   es:"Se dice que Van Gogh solo vendió un cuadro en vida, aunque pintó más de 800 en unos diez años."},
- {d:"art",
+ {d:"art",l:2,
   fr:"Mozart a composé ses premières pièces vers l'âge de cinq ans et laissé plus de 600 œuvres avant sa mort à 35 ans.",
   en:"Mozart composed his first pieces around the age of five and left more than 600 works before dying at 35.",
   es:"Mozart compuso sus primeras piezas hacia los cinco años y dejó más de 600 obras antes de morir a los 35."},
- {d:"art",
+ {d:"art",l:3,
   fr:"Cervantes et Shakespeare sont morts à la même date, le 23 avril 1616, même si l'Espagne et l'Angleterre n'utilisaient pas le même calendrier.",
   en:"Cervantes and Shakespeare died on the same date, 23 April 1616, even though Spain and England did not use the same calendar.",
   es:"Cervantes y Shakespeare murieron en la misma fecha, el 23 de abril de 1616, aunque España e Inglaterra no usaban el mismo calendario."},
 
- {d:"nat",
+ {d:"nat",l:1,
   fr:"Le miel se conserve extrêmement longtemps : il est très sucré et pauvre en eau, donc les bactéries n'y survivent pas.",
   en:"Honey keeps for an extremely long time: it is very sugary and low in water, so bacteria cannot survive in it.",
   es:"La miel se conserva muchísimo tiempo: es muy dulce y pobre en agua, así que las bacterias no sobreviven en ella."},
- {d:"nat",
+ {d:"nat",l:1,
   fr:"Un corail est un animal : les récifs sont bâtis par de minuscules polypes vivants et abritent environ un quart des espèces marines.",
   en:"Coral is an animal: reefs are built by tiny living polyps and shelter about a quarter of all marine species.",
   es:"Un coral es un animal: los arrecifes los construyen diminutos pólipos vivos y albergan cerca de una cuarta parte de las especies marinas."},
- {d:"nat",
+ {d:"nat",l:2,
   fr:"Au sens botanique, la banane est une baie, alors que la fraise n'en est pas une.",
   en:"In botanical terms, a banana is a berry, while a strawberry is not.",
   es:"En términos botánicos, el plátano es una baya, mientras que la fresa no lo es."},
- {d:"nat",
+ {d:"nat",l:3,
   fr:"Les requins existaient avant les arbres : ils sont apparus il y a environ 450 millions d'années, les premiers arbres bien plus tard.",
   en:"Sharks existed before trees: they appeared about 450 million years ago, long before the first trees.",
   es:"Los tiburones existían antes que los árboles: aparecieron hace unos 450 millones de años, mucho antes que los primeros árboles."}
 ];
 
 BASE_Q.push(
- {id:"h6",c:"hist",
+ {id:"h6",l:2,c:"hist",
   fr:{q:"Quelle civilisation a construit le Machu Picchu ?",o:["Les Incas","Les Aztèques","Les Mayas","Les Olmèques"],e:"Les Incas l'ont bâti vers le XVe siècle, à environ 2 400 m d'altitude dans les Andes péruviennes, probablement pour l'empereur Pachacútec.",w:["Les Aztèques régnaient au Mexique, avec Tenochtitlan pour capitale.","Les Mayas ont bâti Tikal et Chichén Itzá, en Amérique centrale.","Les Olmèques, au Mexique, sont connus pour leurs têtes de pierre colossales."]},
   en:{q:"Which civilization built Machu Picchu?",o:["The Incas","The Aztecs","The Maya","The Olmecs"],e:"The Incas built it in the 15th century, about 2,400 m up in the Peruvian Andes, probably for the emperor Pachacútec.",w:["The Aztecs ruled in Mexico, with Tenochtitlan as their capital.","The Maya built Tikal and Chichén Itzá in Central America.","The Olmecs, in Mexico, are known for their colossal stone heads."]},
   es:{q:"¿Qué civilización construyó Machu Picchu?",o:["Los incas","Los aztecas","Los mayas","Los olmecas"],e:"Los incas lo levantaron en el siglo XV, a unos 2 400 m de altitud en los Andes peruanos, probablemente para el emperador Pachacútec.",w:["Los aztecas dominaban México, con Tenochtitlan como capital.","Los mayas construyeron Tikal y Chichén Itzá, en Centroamérica.","Los olmecas, en México, son famosos por sus cabezas colosales de piedra."]}},
- {id:"h7",c:"hist",
+ {id:"h7",l:2,c:"hist",
   fr:{q:"Quelle ville romaine fut ensevelie sous les cendres du Vésuve en l'an 79 ?",o:["Pompéi","Carthage","Athènes","Troie"],e:"Pompéi fut recouverte de cendres et de pierre ponce. Cette couche a conservé maisons, fresques et objets du quotidien, ce qui en fait un site archéologique exceptionnel.",w:["Carthage, en Tunisie, fut détruite par Rome en 146 av. J.-C.","Athènes est une cité grecque, toujours habitée aujourd'hui.","Troie, en Anatolie, est la cité de la guerre légendaire chantée par Homère."]},
   en:{q:"Which Roman town was buried under ash by Vesuvius in AD 79?",o:["Pompeii","Carthage","Athens","Troy"],e:"Pompeii was covered in ash and pumice. That layer preserved houses, frescoes and everyday objects, making it an exceptional archaeological site.",w:["Carthage, in Tunisia, was destroyed by Rome in 146 BC.","Athens is a Greek city, still inhabited today.","Troy, in Anatolia, is the city of the legendary war told by Homer."]},
   es:{q:"¿Qué ciudad romana quedó sepultada bajo las cenizas del Vesubio en el año 79?",o:["Pompeya","Cartago","Atenas","Troya"],e:"Pompeya quedó cubierta de ceniza y piedra pómez. Esa capa conservó casas, frescos y objetos cotidianos, lo que la convierte en un yacimiento excepcional.",w:["Cartago, en Túnez, fue destruida por Roma en el 146 a. C.","Atenas es una ciudad griega, aún habitada hoy.","Troya, en Anatolia, es la ciudad de la guerra legendaria cantada por Homero."]}},
- {id:"g6",c:"geo",
+ {id:"g6",l:1,c:"geo",
   fr:{q:"Quelle est la capitale du Canada ?",o:["Ottawa","Toronto","Montréal","Vancouver"],e:"Ottawa a été choisie en 1857 par la reine Victoria, notamment parce qu'elle se trouve à la frontière entre régions anglophone et francophone.",w:["Toronto est la plus grande ville du pays, mais pas sa capitale.","Montréal est la plus grande ville du Québec.","Vancouver est le grand port de la côte ouest."]},
   en:{q:"What is the capital of Canada?",o:["Ottawa","Toronto","Montreal","Vancouver"],e:"Ottawa was chosen in 1857 by Queen Victoria, partly because it sits on the border between English- and French-speaking regions.",w:["Toronto is the country's largest city, but not its capital.","Montreal is the largest city in Quebec.","Vancouver is the big port city of the west coast."]},
   es:{q:"¿Cuál es la capital de Canadá?",o:["Ottawa","Toronto","Montreal","Vancouver"],e:"Ottawa fue elegida en 1857 por la reina Victoria, en parte porque está en la frontera entre las regiones anglófona y francófona.",w:["Toronto es la mayor ciudad del país, pero no su capital.","Montreal es la mayor ciudad de Quebec.","Vancouver es el gran puerto de la costa oeste."]}},
- {id:"g7",c:"geo",
+ {id:"g7",l:2,c:"geo",
   fr:{q:"Quel fleuve traverse Le Caire ?",o:["Le Nil","Le Tigre","Le Danube","Le Niger"],e:"Le Nil mesure environ 6 650 km. L'Égypte vit depuis l'Antiquité sur ses rives : presque toute sa population habite sa vallée et son delta.",w:["Le Tigre traverse Bagdad, en Irak.","Le Danube traverse Vienne et Budapest, en Europe.","Le Niger coule en Afrique de l'Ouest, par exemple à Niamey."]},
   en:{q:"Which river flows through Cairo?",o:["The Nile","The Tigris","The Danube","The Niger"],e:"The Nile is about 6,650 km long. Egypt has lived along its banks since antiquity: almost its whole population lives in the valley and delta.",w:["The Tigris flows through Baghdad, in Iraq.","The Danube flows through Vienna and Budapest, in Europe.","The Niger flows through West Africa, for example past Niamey."]},
   es:{q:"¿Qué río atraviesa El Cairo?",o:["El Nilo","El Tigris","El Danubio","El Níger"],e:"El Nilo mide unos 6 650 km. Egipto vive a sus orillas desde la Antigüedad: casi toda su población habita el valle y el delta.",w:["El Tigris atraviesa Bagdad, en Irak.","El Danubio atraviesa Viena y Budapest, en Europa.","El Níger corre por África Occidental, por ejemplo junto a Niamey."]}},
- {id:"s6",c:"sci",
+ {id:"s6",l:1,c:"sci",
   fr:{q:"Combien de planètes compte le système solaire ?",o:["Huit","Neuf","Sept","Dix"],e:"Depuis 2006, l'Union astronomique internationale en reconnaît huit, de Mercure à Neptune.",w:["Neuf, c'était le compte avec Pluton, reclassée « planète naine » en 2006.","Sept est trop peu : il manque une planète du lot.","Dix n'a jamais été le compte officiel."]},
   en:{q:"How many planets are in the solar system?",o:["Eight","Nine","Seven","Ten"],e:"Since 2006 the International Astronomical Union recognises eight, from Mercury to Neptune.",w:["Nine was the count with Pluto, reclassified as a “dwarf planet” in 2006.","Seven is too few: one planet is missing.","Ten has never been the official count."]},
   es:{q:"¿Cuántos planetas tiene el sistema solar?",o:["Ocho","Nueve","Siete","Diez"],e:"Desde 2006 la Unión Astronómica Internacional reconoce ocho, de Mercurio a Neptuno.",w:["Nueve era la cuenta con Plutón, reclasificado como «planeta enano» en 2006.","Siete se queda corto: falta un planeta.","Diez nunca ha sido la cuenta oficial."]}},
- {id:"s7",c:"sci",
+ {id:"s7",l:2,c:"sci",
   fr:{q:"Quel est le gaz le plus abondant dans l'atmosphère terrestre ?",o:["L'azote","L'oxygène","Le dioxyde de carbone","L'argon"],e:"L'air contient environ 78 % d'azote. L'oxygène, indispensable à notre respiration, n'en représente qu'environ 21 %.",w:["L'oxygène arrive en deuxième, avec environ 21 %.","Le dioxyde de carbone ne représente qu'environ 0,04 % de l'air, mais pèse lourd sur le climat.","L'argon est le troisième, avec moins de 1 %."]},
   en:{q:"Which gas is the most abundant in Earth's atmosphere?",o:["Nitrogen","Oxygen","Carbon dioxide","Argon"],e:"Air is about 78% nitrogen. Oxygen, which we need to breathe, makes up only about 21%.",w:["Oxygen comes second, at about 21%.","Carbon dioxide is only about 0.04% of the air, yet it weighs heavily on the climate.","Argon is third, at under 1%."]},
   es:{q:"¿Cuál es el gas más abundante en la atmósfera terrestre?",o:["El nitrógeno","El oxígeno","El dióxido de carbono","El argón"],e:"El aire contiene cerca de un 78 % de nitrógeno. El oxígeno, imprescindible para respirar, es solo un 21 % aproximadamente.",w:["El oxígeno es el segundo, con cerca de un 21 %.","El dióxido de carbono es solo un 0,04 % del aire, pero pesa mucho en el clima.","El argón es el tercero, con menos de un 1 %."]}},
- {id:"m6",c:"math",
+ {id:"m6",l:1,c:"math",
   fr:{q:"Combien de côtés a un hexagone ?",o:["Six","Cinq","Sept","Huit"],e:"« Hexa » signifie six en grec. Les alvéoles des abeilles sont hexagonales : cette forme pave le plan sans trou en utilisant le moins de cire.",w:["Cinq côtés, c'est un pentagone.","Sept côtés, c'est un heptagone.","Huit côtés, c'est un octogone, comme un panneau stop."]},
   en:{q:"How many sides does a hexagon have?",o:["Six","Five","Seven","Eight"],e:"“Hexa” means six in Greek. Honeycomb cells are hexagonal: the shape tiles a surface with no gaps while using the least wax.",w:["Five sides make a pentagon.","Seven sides make a heptagon.","Eight sides make an octagon, like a stop sign."]},
   es:{q:"¿Cuántos lados tiene un hexágono?",o:["Seis","Cinco","Siete","Ocho"],e:"«Hexa» significa seis en griego. Las celdas de los panales son hexagonales: esa forma cubre el plano sin huecos gastando la menor cantidad de cera.",w:["Cinco lados forman un pentágono.","Siete lados forman un heptágono.","Ocho lados forman un octógono, como una señal de stop."]}},
- {id:"m7",c:"math",
+ {id:"m7",l:2,c:"math",
   fr:{q:"Un triangle rectangle a deux côtés de 3 et 4. Combien mesure l'hypoténuse ?",o:["5","7","6","12"],e:"Théorème de Pythagore : 3² + 4² = 9 + 16 = 25, et la racine carrée de 25 est 5. Le triangle 3-4-5 est le plus célèbre exemple.",w:["7 est la somme 3 + 4, mais l'hypoténuse est toujours plus courte que la somme des deux autres côtés.","6 est trop court : 6² = 36, alors qu'il faut 25.","12 est le produit 3 × 4, qui ne joue aucun rôle ici."]},
   en:{q:"A right triangle has two sides of 3 and 4. How long is the hypotenuse?",o:["5","7","6","12"],e:"Pythagorean theorem: 3² + 4² = 9 + 16 = 25, and the square root of 25 is 5. The 3-4-5 triangle is the most famous example.",w:["7 is the sum 3 + 4, but the hypotenuse is always shorter than the sum of the other two sides.","6 is too short: 6² = 36, while we need 25.","12 is the product 3 × 4, which plays no role here."]},
   es:{q:"Un triángulo rectángulo tiene dos lados de 3 y 4. ¿Cuánto mide la hipotenusa?",o:["5","7","6","12"],e:"Teorema de Pitágoras: 3² + 4² = 9 + 16 = 25, y la raíz cuadrada de 25 es 5. El triángulo 3-4-5 es el ejemplo más famoso.",w:["7 es la suma 3 + 4, pero la hipotenusa siempre es menor que la suma de los otros dos lados.","6 se queda corto: 6² = 36, y hacen falta 25.","12 es el producto 3 × 4, que aquí no interviene."]}},
- {id:"a6",c:"art",
+ {id:"a6",l:2,c:"art",
   fr:{q:"Qui a peint La Nuit étoilée ?",o:["Vincent van Gogh","Claude Monet","Pablo Picasso","Salvador Dalí"],e:"Van Gogh l'a peinte en 1889, depuis sa chambre de l'asile de Saint-Rémy-de-Provence. Le tableau est exposé au MoMA, à New York.",w:["Monet est le chef de file de l'impressionnisme, célèbre pour ses Nymphéas.","Picasso a peint Guernica, dénonciation du bombardement de 1937.","Dalí est l'auteur de La Persistance de la mémoire, aux montres molles."]},
   en:{q:"Who painted The Starry Night?",o:["Vincent van Gogh","Claude Monet","Pablo Picasso","Salvador Dalí"],e:"Van Gogh painted it in 1889, from his room at the Saint-Rémy-de-Provence asylum. The painting hangs at MoMA in New York.",w:["Monet was a leader of Impressionism, famous for his Water Lilies.","Picasso painted Guernica, a protest against the 1937 bombing.","Dalí made The Persistence of Memory, with its melting watches."]},
   es:{q:"¿Quién pintó La noche estrellada?",o:["Vincent van Gogh","Claude Monet","Pablo Picasso","Salvador Dalí"],e:"Van Gogh la pintó en 1889, desde su habitación en el asilo de Saint-Rémy-de-Provence. El cuadro se expone en el MoMA de Nueva York.",w:["Monet fue una figura del impresionismo, famoso por sus Nenúfares.","Picasso pintó el Guernica, denuncia del bombardeo de 1937.","Dalí es el autor de La persistencia de la memoria, con sus relojes blandos."]}},
- {id:"a7",c:"art",
+ {id:"a7",l:2,c:"art",
   fr:{q:"Qui a écrit Roméo et Juliette ?",o:["William Shakespeare","Molière","Charles Dickens","Dante Alighieri"],e:"Shakespeare l'a écrite vers 1595. L'histoire se passe à Vérone, où deux familles ennemies s'opposent à l'amour de leurs enfants.",w:["Molière est un auteur de comédies françaises, comme Le Misanthrope.","Dickens est un romancier anglais du XIXe siècle, auteur d'Oliver Twist.","Dante est un poète italien du Moyen Âge, auteur de La Divine Comédie."]},
   en:{q:"Who wrote Romeo and Juliet?",o:["William Shakespeare","Molière","Charles Dickens","Dante Alighieri"],e:"Shakespeare wrote it around 1595. The story is set in Verona, where two feuding families stand in the way of their children's love.",w:["Molière wrote French comedies, such as The Misanthrope.","Dickens was a 19th-century English novelist, author of Oliver Twist.","Dante was a medieval Italian poet, author of The Divine Comedy."]},
   es:{q:"¿Quién escribió Romeo y Julieta?",o:["William Shakespeare","Molière","Charles Dickens","Dante Alighieri"],e:"Shakespeare la escribió hacia 1595. La historia transcurre en Verona, donde dos familias enemigas se oponen al amor de sus hijos.",w:["Molière escribió comedias francesas, como El misántropo.","Dickens fue un novelista inglés del siglo XIX, autor de Oliver Twist.","Dante fue un poeta italiano medieval, autor de La divina comedia."]}},
- {id:"n6",c:"nat",
+ {id:"n6",l:1,c:"nat",
   fr:{q:"Quel est le plus grand organe du corps humain ?",o:["La peau","Le foie","Le cerveau","Les poumons"],e:"La peau couvre environ 2 m² chez l'adulte. Elle protège, régule la température et nous donne le sens du toucher.",w:["Le foie est le plus lourd des organes internes, mais pas le plus grand.","Le cerveau pèse environ 1,4 kg.","Les poumons sont grands en surface d'échange, mais pas comme organe entier."]},
   en:{q:"What is the largest organ of the human body?",o:["The skin","The liver","The brain","The lungs"],e:"Skin covers about 2 m² in an adult. It protects, regulates temperature and gives us the sense of touch.",w:["The liver is the heaviest internal organ, but not the largest.","The brain weighs about 1.4 kg.","The lungs have a huge exchange surface inside, but are not the largest organ."]},
   es:{q:"¿Cuál es el órgano más grande del cuerpo humano?",o:["La piel","El hígado","El cerebro","Los pulmones"],e:"La piel cubre unos 2 m² en un adulto. Protege, regula la temperatura y nos da el sentido del tacto.",w:["El hígado es el órgano interno más pesado, pero no el más grande.","El cerebro pesa unos 1,4 kg.","Los pulmones tienen una enorme superficie de intercambio, pero no son el órgano más grande."]}},
- {id:"n7",c:"nat",
+ {id:"n7",l:2,c:"nat",
   fr:{q:"Quel animal est le seul mammifère capable de voler vraiment ?",o:["La chauve-souris","L'écureuil volant","Le poisson volant","L'autruche"],e:"Les chauves-souris battent des ailes pour voler, alors que les autres animaux « volants » ne font que planer.",w:["L'écureuil volant plane d'arbre en arbre grâce à une membrane, sans battre des ailes.","Le poisson volant n'est pas un mammifère : il plane au-dessus de l'eau.","L'autruche est un oiseau incapable de voler."]},
   en:{q:"Which animal is the only mammal capable of true flight?",o:["The bat","The flying squirrel","The flying fish","The ostrich"],e:"Bats flap their wings to fly, whereas other “flying” animals only glide.",w:["The flying squirrel glides from tree to tree on a membrane, without flapping.","The flying fish is not a mammal: it glides above the water.","The ostrich is a bird that cannot fly."]},
   es:{q:"¿Qué animal es el único mamífero capaz de volar de verdad?",o:["El murciélago","La ardilla voladora","El pez volador","El avestruz"],e:"Los murciélagos baten las alas para volar, mientras que los demás animales «voladores» solo planean.",w:["La ardilla voladora planea de árbol en árbol con una membrana, sin batir alas.","El pez volador no es un mamífero: planea sobre el agua.","El avestruz es un ave que no puede volar."]}}
 );
 
 BASE_F.push(
- {d:"hist",fr:"Les Vikings ont atteint l'Amérique du Nord vers l'an 1000, presque 500 ans avant Christophe Colomb : on a retrouvé leur village à L'Anse aux Meadows, à Terre-Neuve.",en:"The Vikings reached North America around the year 1000, almost 500 years before Columbus: their village has been found at L'Anse aux Meadows, in Newfoundland.",es:"Los vikingos llegaron a Norteamérica hacia el año 1000, casi 500 años antes que Colón: su poblado se ha encontrado en L'Anse aux Meadows, en Terranova."},
- {d:"hist",fr:"Selon la tradition, les premiers Jeux olympiques antiques ont eu lieu en 776 av. J.-C., à Olympie, en Grèce.",en:"According to tradition, the first ancient Olympic Games took place in 776 BC, at Olympia in Greece.",es:"Según la tradición, los primeros Juegos Olímpicos de la Antigüedad se celebraron en el 776 a. C., en Olimpia, Grecia."},
- {d:"geo",fr:"L'Indonésie compte plus de 17 000 îles, ce qui en fait le plus grand archipel du monde.",en:"Indonesia has more than 17,000 islands, making it the largest archipelago in the world.",es:"Indonesia tiene más de 17 000 islas, lo que la convierte en el mayor archipiélago del mundo."},
- {d:"geo",fr:"L'Afrique est le seul continent qui s'étend sur les quatre hémisphères : Nord, Sud, Est et Ouest, car il est traversé par l'équateur et le méridien de Greenwich.",en:"Africa is the only continent that spans all four hemispheres: North, South, East and West, since both the equator and the Greenwich meridian cross it.",es:"África es el único continente que se extiende por los cuatro hemisferios: norte, sur, este y oeste, porque lo cruzan el ecuador y el meridiano de Greenwich."},
- {d:"sci",fr:"Le diamant et le graphite d'un crayon sont tous deux du carbone pur : seule la façon dont les atomes sont rangés change.",en:"Diamond and the graphite in a pencil are both pure carbon: only the way the atoms are arranged differs.",es:"El diamante y el grafito de un lápiz son ambos carbono puro: solo cambia cómo están ordenados los átomos."},
- {d:"sci",fr:"Ton cœur bat environ 100 000 fois par jour et pompe plusieurs milliers de litres de sang dans le même temps.",en:"Your heart beats about 100,000 times a day and pumps several thousand litres of blood in that time.",es:"Tu corazón late unas 100 000 veces al día y bombea varios miles de litros de sangre en ese tiempo."},
- {d:"math",fr:"Le signe égal (=) a été inventé en 1557 par le Gallois Robert Recorde, qui trouvait que rien n'est plus égal que deux traits parallèles.",en:"The equals sign (=) was invented in 1557 by the Welshman Robert Recorde, who felt nothing is more equal than two parallel lines.",es:"El signo igual (=) lo inventó en 1557 el galés Robert Recorde, que pensaba que nada es más igual que dos rayas paralelas."},
- {d:"art",fr:"Un piano compte 88 touches : 52 blanches et 36 noires.",en:"A piano has 88 keys: 52 white and 36 black.",es:"Un piano tiene 88 teclas: 52 blancas y 36 negras."},
- {d:"nat",fr:"Le colibri bat des ailes jusqu'à environ 50 fois par seconde et c'est le seul oiseau capable de voler en arrière.",en:"A hummingbird beats its wings up to about 50 times a second and is the only bird able to fly backwards.",es:"El colibrí bate las alas hasta unas 50 veces por segundo y es la única ave capaz de volar hacia atrás."},
- {d:"nat",fr:"La langue d'une girafe mesure environ 45 cm : elle lui sert à saisir les feuilles et à se nettoyer les narines.",en:"A giraffe's tongue is about 45 cm long: it uses it to grab leaves and even to clean its nostrils.",es:"La lengua de una jirafa mide unos 45 cm: la usa para agarrar hojas e incluso para limpiarse las fosas nasales."}
+ {d:"hist",l:2,fr:"Les Vikings ont atteint l'Amérique du Nord vers l'an 1000, presque 500 ans avant Christophe Colomb : on a retrouvé leur village à L'Anse aux Meadows, à Terre-Neuve.",en:"The Vikings reached North America around the year 1000, almost 500 years before Columbus: their village has been found at L'Anse aux Meadows, in Newfoundland.",es:"Los vikingos llegaron a Norteamérica hacia el año 1000, casi 500 años antes que Colón: su poblado se ha encontrado en L'Anse aux Meadows, en Terranova."},
+ {d:"hist",l:2,fr:"Selon la tradition, les premiers Jeux olympiques antiques ont eu lieu en 776 av. J.-C., à Olympie, en Grèce.",en:"According to tradition, the first ancient Olympic Games took place in 776 BC, at Olympia in Greece.",es:"Según la tradición, los primeros Juegos Olímpicos de la Antigüedad se celebraron en el 776 a. C., en Olimpia, Grecia."},
+ {d:"geo",l:1,fr:"L'Indonésie compte plus de 17 000 îles, ce qui en fait le plus grand archipel du monde.",en:"Indonesia has more than 17,000 islands, making it the largest archipelago in the world.",es:"Indonesia tiene más de 17 000 islas, lo que la convierte en el mayor archipiélago del mundo."},
+ {d:"geo",l:2,fr:"L'Afrique est le seul continent qui s'étend sur les quatre hémisphères : Nord, Sud, Est et Ouest, car il est traversé par l'équateur et le méridien de Greenwich.",en:"Africa is the only continent that spans all four hemispheres: North, South, East and West, since both the equator and the Greenwich meridian cross it.",es:"África es el único continente que se extiende por los cuatro hemisferios: norte, sur, este y oeste, porque lo cruzan el ecuador y el meridiano de Greenwich."},
+ {d:"sci",l:2,fr:"Le diamant et le graphite d'un crayon sont tous deux du carbone pur : seule la façon dont les atomes sont rangés change.",en:"Diamond and the graphite in a pencil are both pure carbon: only the way the atoms are arranged differs.",es:"El diamante y el grafito de un lápiz son ambos carbono puro: solo cambia cómo están ordenados los átomos."},
+ {d:"sci",l:1,fr:"Ton cœur bat environ 100 000 fois par jour et pompe plusieurs milliers de litres de sang dans le même temps.",en:"Your heart beats about 100,000 times a day and pumps several thousand litres of blood in that time.",es:"Tu corazón late unas 100 000 veces al día y bombea varios miles de litros de sangre en ese tiempo."},
+ {d:"math",l:1,fr:"Le signe égal (=) a été inventé en 1557 par le Gallois Robert Recorde, qui trouvait que rien n'est plus égal que deux traits parallèles.",en:"The equals sign (=) was invented in 1557 by the Welshman Robert Recorde, who felt nothing is more equal than two parallel lines.",es:"El signo igual (=) lo inventó en 1557 el galés Robert Recorde, que pensaba que nada es más igual que dos rayas paralelas."},
+ {d:"art",l:1,fr:"Un piano compte 88 touches : 52 blanches et 36 noires.",en:"A piano has 88 keys: 52 white and 36 black.",es:"Un piano tiene 88 teclas: 52 blancas y 36 negras."},
+ {d:"nat",l:1,fr:"Le colibri bat des ailes jusqu'à environ 50 fois par seconde et c'est le seul oiseau capable de voler en arrière.",en:"A hummingbird beats its wings up to about 50 times a second and is the only bird able to fly backwards.",es:"El colibrí bate las alas hasta unas 50 veces por segundo y es la única ave capaz de volar hacia atrás."},
+ {d:"nat",l:1,fr:"La langue d'une girafe mesure environ 45 cm : elle lui sert à saisir les feuilles et à se nettoyer les narines.",en:"A giraffe's tongue is about 45 cm long: it uses it to grab leaves and even to clean its nostrils.",es:"La lengua de una jirafa mide unos 45 cm: la usa para agarrar hojas e incluso para limpiarse las fosas nasales."}
 );
 BASE_Q.push(
- {id:"h8",c:"hist",
+ {id:"h8",l:1,c:"hist",
   fr:{q:"Quel navigateur a atteint l'Amérique en 1492 ?",o:["Christophe Colomb","Magellan","Vasco de Gama","James Cook"],e:"Parti d'Espagne, Colomb accoste aux Bahamas le 12 octobre 1492, en cherchant une route vers l'Asie par l'ouest.",w:["L'expédition de Magellan a fait le premier tour du monde, entre 1519 et 1522.","Vasco de Gama a ouvert la route maritime vers l'Inde en 1498, en contournant l'Afrique.","James Cook a exploré le Pacifique au XVIIIe siècle."]},
   en:{q:"Which navigator reached the Americas in 1492?",o:["Christopher Columbus","Magellan","Vasco da Gama","James Cook"],e:"Sailing from Spain, Columbus landed in the Bahamas on 12 October 1492, seeking a western route to Asia.",w:["Magellan's expedition made the first voyage around the world, in 1519-1522.","Vasco da Gama opened the sea route to India in 1498, sailing round Africa.","James Cook explored the Pacific in the 18th century."]},
   es:{q:"¿Qué navegante llegó a América en 1492?",o:["Cristóbal Colón","Magallanes","Vasco da Gama","James Cook"],e:"Partiendo de España, Colón desembarcó en las Bahamas el 12 de octubre de 1492, buscando una ruta hacia Asia por el oeste.",w:["La expedición de Magallanes dio la primera vuelta al mundo, entre 1519 y 1522.","Vasco da Gama abrió la ruta marítima a la India en 1498, rodeando África.","James Cook exploró el Pacífico en el siglo XVIII."]}},
- {id:"g8",c:"geo",
+ {id:"g8",l:2,c:"geo",
   fr:{q:"Quel est le plus long fleuve d'Amérique du Sud ?",o:["L'Amazone","L'Orénoque","Le Paraná","Le Magdalena"],e:"L'Amazone mesure environ 6 400 km et débite plus d'eau que n'importe quel autre fleuve du monde.",w:["L'Orénoque coule surtout au Venezuela et en Colombie.","Le Paraná traverse le Brésil, le Paraguay et l'Argentine.","Le Magdalena est le grand fleuve de la Colombie."]},
   en:{q:"What is the longest river in South America?",o:["The Amazon","The Orinoco","The Paraná","The Magdalena"],e:"The Amazon is about 6,400 km long and carries more water than any other river in the world.",w:["The Orinoco flows mainly through Venezuela and Colombia.","The Paraná crosses Brazil, Paraguay and Argentina.","The Magdalena is Colombia's great river."]},
   es:{q:"¿Cuál es el río más largo de Sudamérica?",o:["El Amazonas","El Orinoco","El Paraná","El Magdalena"],e:"El Amazonas mide unos 6 400 km y lleva más agua que cualquier otro río del mundo.",w:["El Orinoco corre sobre todo por Venezuela y Colombia.","El Paraná atraviesa Brasil, Paraguay y Argentina.","El Magdalena es el gran río de Colombia."]}},
- {id:"s8",c:"sci",
+ {id:"s8",l:1,c:"sci",
   fr:{q:"Quelle est la plus grande planète du système solaire ?",o:["Jupiter","Saturne","Neptune","La Terre"],e:"Jupiter est si grande que toutes les autres planètes pourraient tenir dedans, avec plus de 1 300 Terres de volume.",w:["Saturne est la deuxième, célèbre pour ses anneaux.","Neptune est une géante de glaces, bien plus petite que Jupiter.","La Terre est la plus grande des planètes rocheuses, mais minuscule face à Jupiter."]},
   en:{q:"Which is the largest planet in the solar system?",o:["Jupiter","Saturn","Neptune","Earth"],e:"Jupiter is so big that all the other planets could fit inside it, with a volume of over 1,300 Earths.",w:["Saturn is second, famous for its rings.","Neptune is an ice giant, much smaller than Jupiter.","Earth is the largest rocky planet, but tiny next to Jupiter."]},
   es:{q:"¿Cuál es el planeta más grande del sistema solar?",o:["Júpiter","Saturno","Neptuno","La Tierra"],e:"Júpiter es tan grande que todos los demás planetas cabrían dentro, con un volumen de más de 1 300 Tierras.",w:["Saturno es el segundo, famoso por sus anillos.","Neptuno es un gigante de hielo, mucho más pequeño que Júpiter.","La Tierra es el mayor planeta rocoso, pero diminuta frente a Júpiter."]}},
- {id:"n8",c:"nat",
+ {id:"n8",l:2,c:"nat",
   fr:{q:"Lequel de ces mammifères pond des œufs ?",o:["L'ornithorynque","Le koala","Le kangourou","Le hérisson"],e:"L'ornithorynque est un monotrème : avec les échidnés, c'est l'un des seuls mammifères à pondre des œufs, qu'il allaite ensuite ses petits.",w:["Le koala est un marsupial : il met au monde un petit minuscule qui finit son développement dans la poche.","Le kangourou est aussi un marsupial, pas un pondeur.","Le hérisson met au monde des petits vivants."]},
   en:{q:"Which of these mammals lays eggs?",o:["The platypus","The koala","The kangaroo","The hedgehog"],e:"The platypus is a monotreme: along with echidnas, it is one of the only mammals that lay eggs, yet it still nurses its young.",w:["The koala is a marsupial: it gives birth to a tiny baby that finishes developing in the pouch.","The kangaroo is also a marsupial, not an egg-layer.","The hedgehog gives birth to live young."]},
   es:{q:"¿Cuál de estos mamíferos pone huevos?",o:["El ornitorrinco","El koala","El canguro","El erizo"],e:"El ornitorrinco es un monotrema: junto con los equidnas, es de los pocos mamíferos que ponen huevos, aunque luego amamanta a sus crías.",w:["El koala es un marsupial: da a luz una cría diminuta que termina de desarrollarse en la bolsa.","El canguro también es un marsupial, no un ovíparo.","El erizo da a luz crías vivas."]}}
 );
 BASE_Q.push(
- {id:"h9",c:"hist",
+ {id:"h9",l:2,c:"hist",
   fr:{q:"Quel chef gaulois fut vaincu par César à Alésia en 52 av. J.-C. ?",o:["Vercingétorix","Brennus","Clovis","Charlemagne"],e:"Vercingétorix, chef des Arvernes, se rend à César après le siège d'Alésia, qui met fin à la guerre des Gaules.",w:["Brennus est un chef gaulois qui aurait pillé Rome vers 390 av. J.-C.","Clovis est un roi des Francs, vers l'an 500.","Charlemagne est couronné empereur en l'an 800."]},
   en:{q:"Which Gallic chief was defeated by Caesar at Alesia in 52 BC?",o:["Vercingetorix","Brennus","Clovis","Charlemagne"],e:"Vercingetorix, chief of the Arverni, surrendered to Caesar after the siege of Alesia, which ended the Gallic Wars.",w:["Brennus is a Gallic chief said to have sacked Rome around 390 BC.","Clovis was a king of the Franks, around AD 500.","Charlemagne was crowned emperor in AD 800."]},
   es:{q:"¿Qué jefe galo fue derrotado por César en Alesia en el 52 a. C.?",o:["Vercingétorix","Breno","Clodoveo","Carlomagno"],e:"Vercingétorix, jefe de los arvernos, se rindió a César tras el sitio de Alesia, que puso fin a la guerra de las Galias.",w:["Breno es un jefe galo que habría saqueado Roma hacia el 390 a. C.","Clodoveo fue un rey de los francos, hacia el año 500.","Carlomagno fue coronado emperador en el año 800."]}},
- {id:"h10",c:"hist",
+ {id:"h10",l:2,c:"hist",
   fr:{q:"En quelle année l'être humain a-t-il marché sur la Lune pour la première fois ?",o:["1969","1961","1957","1975"],e:"Le 20 juillet 1969, Neil Armstrong pose le pied sur la Lune lors de la mission Apollo 11.",w:["1961 est l'année du premier vol humain dans l'espace, celui de Gagarine.","1957 est l'année du lancement de Spoutnik, premier satellite artificiel.","1975 est l'année de la rencontre en orbite Apollo-Soyouz."]},
   en:{q:"In what year did humans first walk on the Moon?",o:["1969","1961","1957","1975"],e:"On 20 July 1969, Neil Armstrong stepped onto the Moon during the Apollo 11 mission.",w:["1961 is the year of the first human spaceflight, by Gagarin.","1957 is the year Sputnik, the first artificial satellite, was launched.","1975 is the year of the Apollo-Soyuz meeting in orbit."]},
   es:{q:"¿En qué año caminó el ser humano por primera vez sobre la Luna?",o:["1969","1961","1957","1975"],e:"El 20 de julio de 1969, Neil Armstrong pisó la Luna en la misión Apolo 11.",w:["1961 es el año del primer vuelo espacial humano, el de Gagarin.","1957 es el año del lanzamiento del Sputnik, el primer satélite artificial.","1975 es el año del encuentro en órbita Apolo-Soyuz."]}},
- {id:"g9",c:"geo",
+ {id:"g9",l:2,c:"geo",
   fr:{q:"Quel est le plus grand désert chaud du monde ?",o:["Le Sahara","Le Gobi","Le Kalahari","L'Atacama"],e:"Le Sahara couvre environ 9 millions de km², presque la taille des États-Unis, en Afrique du Nord.",w:["Le Gobi, en Asie, est un désert froid.","Le Kalahari est un désert d'Afrique australe, bien plus petit.","L'Atacama, au Chili, est le plus sec du monde, mais pas le plus grand."]},
   en:{q:"What is the largest hot desert in the world?",o:["The Sahara","The Gobi","The Kalahari","The Atacama"],e:"The Sahara covers about 9 million km², nearly the size of the United States, across North Africa.",w:["The Gobi, in Asia, is a cold desert.","The Kalahari is a southern African desert, much smaller.","The Atacama, in Chile, is the driest in the world, but not the largest."]},
   es:{q:"¿Cuál es el desierto cálido más grande del mundo?",o:["El Sáhara","El Gobi","El Kalahari","El Atacama"],e:"El Sáhara cubre unos 9 millones de km², casi el tamaño de Estados Unidos, en el norte de África.",w:["El Gobi, en Asia, es un desierto frío.","El Kalahari es un desierto del sur de África, mucho más pequeño.","El Atacama, en Chile, es el más seco del mundo, pero no el más grande."]}},
- {id:"g10",c:"geo",
+ {id:"g10",l:3,c:"geo",
   fr:{q:"Quelle chaîne de montagnes marque la limite traditionnelle entre l'Europe et l'Asie ?",o:["L'Oural","Les Alpes","Les Pyrénées","Les Andes"],e:"L'Oural s'étire sur environ 2 500 km, du nord au sud de la Russie, et sert de frontière conventionnelle entre les deux continents.",w:["Les Alpes sont au cœur de l'Europe occidentale.","Les Pyrénées séparent la France et l'Espagne.","Les Andes bordent l'Amérique du Sud."]},
   en:{q:"Which mountain range marks the traditional boundary between Europe and Asia?",o:["The Urals","The Alps","The Pyrenees","The Andes"],e:"The Urals run about 2,500 km north to south across Russia and serve as the conventional border between the two continents.",w:["The Alps are in the heart of western Europe.","The Pyrenees separate France and Spain.","The Andes line South America."]},
   es:{q:"¿Qué cordillera marca el límite tradicional entre Europa y Asia?",o:["Los Urales","Los Alpes","Los Pirineos","Los Andes"],e:"Los Urales se extienden unos 2 500 km de norte a sur de Rusia y sirven de frontera convencional entre los dos continentes.",w:["Los Alpes están en el corazón de Europa occidental.","Los Pirineos separan Francia y España.","Los Andes recorren Sudamérica."]}},
- {id:"s9",c:"sci",
+ {id:"s9",l:2,c:"sci",
   fr:{q:"Quel est l'élément chimique le plus léger ?",o:["L'hydrogène","L'hélium","Le lithium","Le carbone"],e:"L'hydrogène (H, numéro atomique 1) est le plus léger et aussi le plus abondant de l'Univers.",w:["L'hélium (2) est le deuxième plus léger, utilisé pour gonfler les ballons.","Le lithium (3) est le plus léger des métaux.","Le carbone (6) est la base de la chimie du vivant."]},
   en:{q:"What is the lightest chemical element?",o:["Hydrogen","Helium","Lithium","Carbon"],e:"Hydrogen (H, atomic number 1) is the lightest and also the most abundant element in the Universe.",w:["Helium (2) is the second lightest, used to fill balloons.","Lithium (3) is the lightest of the metals.","Carbon (6) is the basis of the chemistry of life."]},
   es:{q:"¿Cuál es el elemento químico más ligero?",o:["El hidrógeno","El helio","El litio","El carbono"],e:"El hidrógeno (H, número atómico 1) es el más ligero y también el más abundante del Universo.",w:["El helio (2) es el segundo más ligero, usado para inflar globos.","El litio (3) es el más ligero de los metales.","El carbono (6) es la base de la química de la vida."]}},
- {id:"s10",c:"sci",
+ {id:"s10",l:2,c:"sci",
   fr:{q:"À quelle température l'eau pure bout-elle au niveau de la mer ?",o:["100 °C","90 °C","212 °C","0 °C"],e:"L'eau bout à 100 °C à la pression normale. En montagne, la pression baisse et l'eau bout plus tôt.",w:["90 °C est à peu près la température d'ébullition à plus de 3 000 m d'altitude.","212 est la température d'ébullition en degrés Fahrenheit, pas en Celsius.","0 °C est la température de congélation de l'eau."]},
   en:{q:"At what temperature does pure water boil at sea level?",o:["100 °C","90 °C","212 °C","0 °C"],e:"Water boils at 100 °C at normal pressure. In the mountains the pressure drops and water boils sooner.",w:["90 °C is roughly the boiling point above 3,000 m of altitude.","212 is the boiling point in degrees Fahrenheit, not Celsius.","0 °C is the freezing point of water."]},
   es:{q:"¿A qué temperatura hierve el agua pura al nivel del mar?",o:["100 °C","90 °C","212 °C","0 °C"],e:"El agua hierve a 100 °C a presión normal. En la montaña la presión baja y el agua hierve antes.",w:["90 °C es más o menos el punto de ebullición a más de 3 000 m de altitud.","212 es el punto de ebullición en grados Fahrenheit, no Celsius.","0 °C es el punto de congelación del agua."]}},
- {id:"m8",c:"math",
+ {id:"m8",l:2,c:"math",
   fr:{q:"Combien vaut 2 puissance 10 ?",o:["1 024","1 000","512","2 048"],e:"On double dix fois : 2, 4, 8, 16, 32, 64, 128, 256, 512, 1 024. C'est pourquoi un kilo-octet vaut souvent 1 024 octets en informatique.",w:["1 000 est 10 puissance 3, pas 2 puissance 10.","512 est 2 puissance 9.","2 048 est 2 puissance 11."]},
   en:{q:"What is 2 to the power of 10?",o:["1,024","1,000","512","2,048"],e:"Double ten times: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1,024. That is why a kilobyte often means 1,024 bytes in computing.",w:["1,000 is 10 to the power 3, not 2 to the power 10.","512 is 2 to the power 9.","2,048 is 2 to the power 11."]},
   es:{q:"¿Cuánto vale 2 elevado a 10?",o:["1 024","1 000","512","2 048"],e:"Se dobla diez veces: 2, 4, 8, 16, 32, 64, 128, 256, 512, 1 024. Por eso un kilobyte suele valer 1 024 bytes en informática.",w:["1 000 es 10 elevado a 3, no 2 elevado a 10.","512 es 2 elevado a 9.","2 048 es 2 elevado a 11."]}},
- {id:"m9",c:"math",
+ {id:"m9",l:3,c:"math",
   fr:{q:"Quelle est l'aire d'un cercle de rayon 1 ?",o:["π","2π","1","π²"],e:"L'aire d'un cercle est π × r². Avec r = 1, on obtient π, environ 3,14.",w:["2π est la circonférence du cercle (2 × π × r), pas son aire.","1 est le rayon lui-même, pas l'aire.","π² n'apparaît pas dans la formule : r est au carré, pas π."]},
   en:{q:"What is the area of a circle with radius 1?",o:["π","2π","1","π²"],e:"The area of a circle is π × r². With r = 1, we get π, about 3.14.",w:["2π is the circumference (2 × π × r), not the area.","1 is the radius itself, not the area.","π² is not in the formula: it is r that is squared, not π."]},
   es:{q:"¿Cuál es el área de un círculo de radio 1?",o:["π","2π","1","π²"],e:"El área de un círculo es π × r². Con r = 1 se obtiene π, unos 3,14.",w:["2π es la circunferencia (2 × π × r), no el área.","1 es el propio radio, no el área.","π² no aparece en la fórmula: se eleva al cuadrado r, no π."]}},
- {id:"a8",c:"art",
+ {id:"a8",l:2,c:"art",
   fr:{q:"Qui a composé Les Quatre Saisons ?",o:["Antonio Vivaldi","Georg Friedrich Haendel","Frédéric Chopin","Claude Debussy"],e:"Vivaldi, compositeur vénitien, publie ces quatre concertos pour violon vers 1725 ; chacun évoque une saison.",w:["Haendel est l'auteur de la Water Music et du Messie.","Chopin est le grand compositeur polonais du piano romantique.","Debussy, compositeur français, est l'auteur de La Mer et de Clair de lune."]},
   en:{q:"Who composed The Four Seasons?",o:["Antonio Vivaldi","George Frideric Handel","Frédéric Chopin","Claude Debussy"],e:"Vivaldi, a Venetian composer, published these four violin concertos around 1725; each evokes a season.",w:["Handel wrote the Water Music and Messiah.","Chopin was the great Polish composer of Romantic piano music.","Debussy, a French composer, wrote La Mer and Clair de lune."]},
   es:{q:"¿Quién compuso Las cuatro estaciones?",o:["Antonio Vivaldi","Georg Friedrich Händel","Frédéric Chopin","Claude Debussy"],e:"Vivaldi, compositor veneciano, publicó estos cuatro conciertos para violín hacia 1725; cada uno evoca una estación.",w:["Händel escribió la Música acuática y El Mesías.","Chopin fue el gran compositor polaco del piano romántico.","Debussy, compositor francés, escribió El mar y Claro de luna."]}},
- {id:"a9",c:"art",
+ {id:"a9",l:1,c:"art",
   fr:{q:"Qui a écrit Le Petit Prince ?",o:["Antoine de Saint-Exupéry","Jules Verne","Albert Camus","Marcel Pagnol"],e:"Saint-Exupéry, aviateur et écrivain, le publie en 1943 à New York. C'est l'un des livres les plus traduits au monde.",w:["Jules Verne a écrit Vingt mille lieues sous les mers.","Albert Camus est l'auteur de L'Étranger.","Marcel Pagnol a écrit La Gloire de mon père."]},
   en:{q:"Who wrote The Little Prince?",o:["Antoine de Saint-Exupéry","Jules Verne","Albert Camus","Marcel Pagnol"],e:"Saint-Exupéry, an aviator and writer, published it in 1943 in New York. It is one of the most translated books in the world.",w:["Jules Verne wrote Twenty Thousand Leagues Under the Seas.","Albert Camus wrote The Stranger.","Marcel Pagnol wrote My Father's Glory."]},
   es:{q:"¿Quién escribió El principito?",o:["Antoine de Saint-Exupéry","Julio Verne","Albert Camus","Marcel Pagnol"],e:"Saint-Exupéry, aviador y escritor, lo publicó en 1943 en Nueva York. Es uno de los libros más traducidos del mundo.",w:["Julio Verne escribió Veinte mil leguas de viaje submarino.","Albert Camus escribió El extranjero.","Marcel Pagnol escribió La gloria de mi padre."]}},
- {id:"n9",c:"nat",
+ {id:"n9",l:2,c:"nat",
   fr:{q:"Combien de cavités (chambres) compte le cœur humain ?",o:["Quatre","Deux","Trois","Six"],e:"Deux oreillettes reçoivent le sang, deux ventricules l'envoient : à droite vers les poumons, à gauche vers le reste du corps.",w:["Deux, c'est le nombre de côtés du cœur (droit et gauche), pas de chambres.","Trois est le nombre de cœurs de la pieuvre, pas de chambres du cœur humain.","Six est trop : on n'en compte que quatre."]},
   en:{q:"How many chambers does the human heart have?",o:["Four","Two","Three","Six"],e:"Two atria receive blood, two ventricles send it out: the right one to the lungs, the left one to the rest of the body.",w:["Two is the number of sides of the heart (right and left), not of chambers.","Three is the number of hearts an octopus has, not human heart chambers.","Six is too many: there are only four."]},
   es:{q:"¿Cuántas cavidades (cámaras) tiene el corazón humano?",o:["Cuatro","Dos","Tres","Seis"],e:"Dos aurículas reciben la sangre y dos ventrículos la envían: el derecho a los pulmones y el izquierdo al resto del cuerpo.",w:["Dos es el número de lados del corazón (derecho e izquierdo), no de cámaras.","Tres es el número de corazones del pulpo, no de cámaras del corazón humano.","Seis son demasiadas: solo hay cuatro."]}},
- {id:"n10",c:"nat",
+ {id:"n10",l:2,c:"nat",
   fr:{q:"Quelle vitamine ta peau fabrique-t-elle grâce au soleil ?",o:["La vitamine D","La vitamine C","La vitamine A","La vitamine B12"],e:"Sous l'effet des rayons UVB, la peau produit de la vitamine D, utile à la solidité des os.",w:["La vitamine C vient surtout de l'alimentation : agrumes, kiwis, poivrons.","La vitamine A vient de l'alimentation : foie, carottes, œufs.","La vitamine B12 vient des produits d'origine animale."]},
   en:{q:"Which vitamin does your skin make with the help of sunlight?",o:["Vitamin D","Vitamin C","Vitamin A","Vitamin B12"],e:"Under UVB rays, the skin produces vitamin D, which helps keep bones strong.",w:["Vitamin C comes mainly from food: citrus, kiwis, peppers.","Vitamin A comes from food: liver, carrots, eggs.","Vitamin B12 comes from animal products."]},
   es:{q:"¿Qué vitamina fabrica tu piel con ayuda del sol?",o:["La vitamina D","La vitamina C","La vitamina A","La vitamina B12"],e:"Bajo los rayos UVB, la piel produce vitamina D, útil para mantener los huesos fuertes.",w:["La vitamina C viene sobre todo de la comida: cítricos, kiwis, pimientos.","La vitamina A viene de la comida: hígado, zanahorias, huevos.","La vitamina B12 viene de productos de origen animal."]}}
 );
-var CATS = ["math","sci","hist","geo","art","nat"];
+BASE_Q.push(
+ {id:"t1",l:1,c:"tech",
+  fr:{q:"Quel élément de l'ordinateur est souvent appelé son « cerveau » ?",o:["Le processeur", "L'écran", "Le clavier", "L'imprimante"],e:"Le processeur exécute les instructions des programmes et fait les calculs.",w:["L'écran affiche seulement les images produites par l'ordinateur.", "Le clavier sert à saisir du texte, il ne calcule rien.", "L'imprimante met sur papier ce que l'ordinateur lui envoie."]},
+  en:{q:"Which part of a computer is often called its « brain »?",o:["The processor", "The screen", "The keyboard", "The printer"],e:"The processor runs the instructions of programs and does the calculations.",w:["The screen only displays the images the computer produces.", "The keyboard is used to type text; it computes nothing.", "The printer puts on paper what the computer sends it."]},
+  es:{q:"¿Qué parte del ordenador se llama a menudo su « cerebro »?",o:["El procesador", "La pantalla", "El teclado", "La impresora"],e:"El procesador ejecuta las instrucciones de los programas y hace los cálculos.",w:["La pantalla solo muestra las imágenes que produce el ordenador.", "El teclado sirve para escribir texto, no calcula nada.", "La impresora pone en papel lo que el ordenador le envía."]}},
+ {id:"t2",l:2,c:"tech",
+  fr:{q:"Que signifie le sigle « HTML » ?",o:["HyperText Markup Language", "HyperTool Multi Language", "High Transfer Markup Link", "Home Text Machine Language"],e:"HTML est le langage de balisage qui décrit la structure des pages web.",w:["Cette expression n'existe pas : le « T » est pour « Text », pas « Tool ».", "Ce n'est pas le sens de HTML ; le « M » est pour « Markup ».", "Ce n'est pas le sens de HTML ; il ne s'agit pas d'une machine."]},
+  en:{q:"What does « HTML » stand for?",o:["HyperText Markup Language", "HyperTool Multi Language", "High Transfer Markup Link", "Home Text Machine Language"],e:"HTML is the markup language that describes the structure of web pages.",w:["That expression does not exist: the « T » stands for « Text », not « Tool ».", "That is not what HTML stands for; the « M » is for « Markup ».", "That is not what HTML stands for; it has nothing to do with a machine."]},
+  es:{q:"¿Qué significan las siglas « HTML »?",o:["HyperText Markup Language", "HyperTool Multi Language", "High Transfer Markup Link", "Home Text Machine Language"],e:"HTML es el lenguaje de marcado que describe la estructura de las páginas web.",w:["Esa expresión no existe: la « T » es de « Text », no de « Tool ».", "No es el significado de HTML; la « M » es de « Markup ».", "No es el significado de HTML; no se trata de una máquina."]}},
+ {id:"t3",l:3,c:"tech",
+  fr:{q:"Combien de valeurs différentes un octet (8 bits) peut-il représenter ?",o:["256", "128", "255", "512"],e:"Chaque bit a 2 états, donc 2 puissance 8 = 256 valeurs, de 0 à 255.",w:["128 est 2 puissance 7, soit 7 bits.", "255 est la plus grande valeur possible, pas le nombre de valeurs.", "512 est 2 puissance 9, soit 9 bits."]},
+  en:{q:"How many different values can one byte (8 bits) represent?",o:["256", "128", "255", "512"],e:"Each bit has 2 states, so 2 to the power 8 = 256 values, from 0 to 255.",w:["128 is 2 to the power 7, which is 7 bits.", "255 is the largest possible value, not the number of values.", "512 is 2 to the power 9, which is 9 bits."]},
+  es:{q:"¿Cuántos valores distintos puede representar un byte (8 bits)?",o:["256", "128", "255", "512"],e:"Cada bit tiene 2 estados, así que 2 elevado a 8 = 256 valores, de 0 a 255.",w:["128 es 2 elevado a 7, es decir 7 bits.", "255 es el valor más grande posible, no el número de valores.", "512 es 2 elevado a 9, es decir 9 bits."]}},
+ {id:"l1",l:1,c:"lang",
+  fr:{q:"Quel est le pluriel de « cheval » ?",o:["Chevaux", "Chevals", "Chevales", "Chevaus"],e:"Les noms en -al font en général leur pluriel en -aux : un cheval, des chevaux.",w:["« Chevals » ne respecte pas la règle des noms en -al.", "« Chevales » n'existe pas en français.", "« Chevaus » n'existe pas ; le pluriel prend un « x » après « au »."]},
+  en:{q:"What is the French plural of « cheval » (horse)?",o:["Chevaux", "Chevals", "Chevales", "Chevaus"],e:"French nouns ending in -al usually form the plural in -aux: un cheval, des chevaux.",w:["« Chevals » does not follow the rule for nouns in -al.", "« Chevales » does not exist in French.", "« Chevaus » does not exist; the plural ends in « -aux »."]},
+  es:{q:"¿Cuál es el plural francés de « cheval » (caballo)?",o:["Chevaux", "Chevals", "Chevales", "Chevaus"],e:"Los nombres franceses en -al suelen hacer el plural en -aux: un cheval, des chevaux.",w:["« Chevals » no sigue la regla de los nombres en -al.", "« Chevales » no existe en francés.", "« Chevaus » no existe; el plural termina en « -aux »."]}},
+ {id:"l2",l:2,c:"lang",
+  fr:{q:"Quelle langue compte le plus de locuteurs natifs dans le monde ?",o:["Le mandarin", "L'anglais", "L'espagnol", "Le français"],e:"Le mandarin est la langue maternelle du plus grand nombre de personnes, loin devant les autres.",w:["L'anglais est très répandu, mais surtout comme langue seconde.", "L'espagnol arrive deuxième ou troisième selon les sources.", "Le français compte beaucoup moins de locuteurs natifs."]},
+  en:{q:"Which language has the most native speakers in the world?",o:["Mandarin", "English", "Spanish", "French"],e:"Mandarin is the first language of the largest number of people, well ahead of the others.",w:["English is very widespread, but mostly as a second language.", "Spanish comes second or third depending on the source.", "French has far fewer native speakers."]},
+  es:{q:"¿Qué lengua tiene más hablantes nativos en el mundo?",o:["El mandarín", "El inglés", "El español", "El francés"],e:"El mandarín es la lengua materna del mayor número de personas, muy por delante de las demás.",w:["El inglés está muy extendido, pero sobre todo como segunda lengua.", "El español queda segundo o tercero según las fuentes.", "El francés tiene muchos menos hablantes nativos."]}},
+ {id:"l3",l:3,c:"lang",
+  fr:{q:"À quelle famille de langues le hongrois appartient-il ?",o:["Finno-ougrienne", "Slave", "Germanique", "Romane"],e:"Le hongrois est apparenté au finnois et à l'estonien, malgré sa position en Europe centrale.",w:["Les langues slaves (polonais, russe…) sont voisines mais d'une autre famille.", "Les langues germaniques (allemand, anglais…) sont d'une autre famille.", "Les langues romanes (français, espagnol…) viennent du latin."]},
+  en:{q:"Which language family does Hungarian belong to?",o:["Finno-Ugric", "Slavic", "Germanic", "Romance"],e:"Hungarian is related to Finnish and Estonian, despite being spoken in central Europe.",w:["Slavic languages (Polish, Russian…) are neighbours but a different family.", "Germanic languages (German, English…) are a different family.", "Romance languages (French, Spanish…) come from Latin."]},
+  es:{q:"¿A qué familia de lenguas pertenece el húngaro?",o:["Fino-ugria", "Eslava", "Germánica", "Románica"],e:"El húngaro está emparentado con el finés y el estonio, aunque se hable en Europa central.",w:["Las lenguas eslavas (polaco, ruso…) son vecinas pero de otra familia.", "Las lenguas germánicas (alemán, inglés…) son de otra familia.", "Las lenguas románicas (francés, español…) vienen del latín."]}},
+);
+BASE_F.push(
+ {d:"tech",l:1,fr:"Le premier e-mail a été envoyé en 1971 par Ray Tomlinson, qui a choisi le symbole @ pour séparer le nom de l'adresse.",en:"The first e-mail was sent in 1971 by Ray Tomlinson, who chose the @ symbol to separate the name from the address.",es:"El primer correo electrónico se envió en 1971 por Ray Tomlinson, que eligió el símbolo @ para separar el nombre de la dirección."},
+ {d:"tech",l:3,fr:"Internet repose sur la famille de protocoles TCP/IP, conçue dans les années 1970 par Vint Cerf et Bob Kahn.",en:"The internet runs on the TCP/IP family of protocols, designed in the 1970s by Vint Cerf and Bob Kahn.",es:"Internet se basa en la familia de protocolos TCP/IP, diseñada en los años 1970 por Vint Cerf y Bob Kahn."},
+ {d:"lang",l:1,fr:"L'alphabet français compte 26 lettres, mais le « é » et le « ç » ne sont pas comptés à part.",en:"The French alphabet has 26 letters, but « é » and « ç » are not counted separately.",es:"El alfabeto francés tiene 26 letras, pero la « é » y la « ç » no se cuentan aparte."},
+ {d:"lang",l:3,fr:"Le mot « quarantaine » vient de l'italien « quaranta giorni », les quarante jours d'isolement imposés aux navires à Venise.",en:"The word « quarantine » comes from the Italian « quaranta giorni », the forty days of isolation imposed on ships in Venice.",es:"La palabra « cuarentena » viene del italiano « quaranta giorni », los cuarenta días de aislamiento impuestos a los barcos en Venecia."},
+);
+/* Questions supplémentaires : A(id, niveau, catégorie, fr, en, es) avec [question, bonne réponse, faux1, faux2, faux3, explication] */
+function A(id, l, c, fr, en, es) {
+  var o = { id: id, l: l, c: c };
+  [["fr", fr], ["en", en], ["es", es]].forEach(function (p) {
+    var a = p[1];
+    o[p[0]] = { q: a[0], o: [a[1], a[2], a[3], a[4]], e: a[5], w: ["", "", ""] };
+  });
+  BASE_Q.push(o);
+}
+/* ---------- HISTOIRE ---------- */
+A("xh9",1,"hist",["Quel peuple a construit les pyramides de Gizeh ?","Les Égyptiens","Les Romains","Les Grecs","Les Mayas","Les pyramides de Gizeh ont été bâties par les Égyptiens de l'Ancien Empire, il y a environ 4 500 ans."],["Which people built the pyramids of Giza?","The Egyptians","The Romans","The Greeks","The Maya","The Giza pyramids were built by the Egyptians of the Old Kingdom about 4,500 years ago."],["¿Qué pueblo construyó las pirámides de Guiza?","Los egipcios","Los romanos","Los griegos","Los mayas","Las pirámides de Guiza las levantaron los egipcios del Imperio Antiguo hace unos 4 500 años."]);
+A("xh10",2,"hist",["Qui était le chef des armées françaises sacré empereur en 1804 ?","Napoléon Bonaparte","Louis XIV","Charlemagne","Louis-Philippe","Napoléon se couronne lui-même empereur à Notre-Dame le 2 décembre 1804."],["Which French general was crowned emperor in 1804?","Napoleon Bonaparte","Louis XIV","Charlemagne","Louis-Philippe","Napoleon crowned himself emperor at Notre-Dame on 2 December 1804."],["¿Qué general francés fue coronado emperador en 1804?","Napoleón Bonaparte","Luis XIV","Carlomagno","Luis Felipe","Napoleón se coronó a sí mismo emperador en Notre-Dame el 2 de diciembre de 1804."]);
+A("xh11",2,"hist",["En quelle année a débuté la Première Guerre mondiale ?","1914","1912","1918","1939","La guerre commence en 1914, après l'assassinat de l'archiduc François-Ferdinand à Sarajevo."],["In what year did the First World War begin?","1914","1912","1918","1939","It began in 1914, after the assassination of Archduke Franz Ferdinand in Sarajevo."],["¿En qué año empezó la Primera Guerra Mundial?","1914","1912","1918","1939","Empezó en 1914, tras el asesinato del archiduque Francisco Fernando en Sarajevo."]);
+A("xh12",2,"hist",["En quelle année la Seconde Guerre mondiale s'est-elle terminée ?","1945","1944","1946","1950","Elle se termine en 1945 : en mai en Europe, en septembre en Asie."],["In what year did the Second World War end?","1945","1944","1946","1950","It ended in 1945: in May in Europe, in September in Asia."],["¿En qué año terminó la Segunda Guerra Mundial?","1945","1944","1946","1950","Terminó en 1945: en mayo en Europa y en septiembre en Asia."]);
+A("xh13",2,"hist",["Quel explorateur a fait le premier tour du monde, après sa mort pendant le voyage ?","Magellan (avec Elcano)","Christophe Colomb","James Cook","Marco Polo","L'expédition de Magellan (1519-1522) fait le tour du monde ; Magellan meurt aux Philippines et Elcano ramène les navires."],["Whose expedition made the first voyage around the world?","Magellan (with Elcano)","Christopher Columbus","James Cook","Marco Polo","Magellan's expedition (1519–1522) circled the globe; he died in the Philippines and Elcano brought the ships home."],["¿Qué expedición dio la primera vuelta al mundo?","La de Magallanes (con Elcano)","La de Cristóbal Colón","La de James Cook","La de Marco Polo","La expedición de Magallanes (1519-1522) dio la vuelta al mundo; él murió en Filipinas y Elcano regresó con las naves."]);
+A("xh14",1,"hist",["Quel roi de France était surnommé le Roi-Soleil ?","Louis XIV","Louis XVI","Henri IV","François Ier","Louis XIV a régné 72 ans et fait construire le château de Versailles."],["Which French king was nicknamed the Sun King?","Louis XIV","Louis XVI","Henry IV","Francis I","Louis XIV reigned for 72 years and had the palace of Versailles built."],["¿Qué rey de Francia era apodado el Rey Sol?","Luis XIV","Luis XVI","Enrique IV","Francisco I","Luis XIV reinó 72 años e hizo construir el palacio de Versalles."]);
+A("xh15",3,"hist",["Quel traité de 1648 a mis fin à la guerre de Trente Ans ?","Les traités de Westphalie","Le traité de Versailles","Le traité de Tordesillas","Le traité d'Utrecht","Les traités de Westphalie (1648) mettent fin à la guerre de Trente Ans et posent les bases de la souveraineté des États."],["Which 1648 treaties ended the Thirty Years' War?","The Peace of Westphalia","The Treaty of Versailles","The Treaty of Tordesillas","The Treaty of Utrecht","The Peace of Westphalia (1648) ended the Thirty Years' War and laid the basis for state sovereignty."],["¿Qué tratados de 1648 pusieron fin a la guerra de los Treinta Años?","La paz de Westfalia","El tratado de Versalles","El tratado de Tordesillas","El tratado de Utrecht","La paz de Westfalia (1648) puso fin a la guerra de los Treinta Años y sentó las bases de la soberanía estatal."]);
+A("xh16",3,"hist",["Quel général carthaginois a traversé les Alpes avec des éléphants pour attaquer Rome ?","Hannibal","Hasdrubal","Scipion","Spartacus","Hannibal franchit les Alpes en 218 av. J.-C. pendant la deuxième guerre punique."],["Which Carthaginian general crossed the Alps with elephants to attack Rome?","Hannibal","Hasdrubal","Scipio","Spartacus","Hannibal crossed the Alps in 218 BC during the Second Punic War."],["¿Qué general cartaginés cruzó los Alpes con elefantes para atacar Roma?","Aníbal","Asdrúbal","Escipión","Espartaco","Aníbal cruzó los Alpes en el 218 a. C. durante la segunda guerra púnica."]);
+A("xh17",2,"hist",["Quelle reine d'Égypte s'est alliée à Jules César puis à Marc Antoine ?","Cléopâtre","Néfertiti","Hatchepsout","Ramsès","Cléopâtre VII fut la dernière souveraine de l'Égypte ptolémaïque."],["Which Egyptian queen allied with Julius Caesar and then Mark Antony?","Cleopatra","Nefertiti","Hatshepsut","Ramses","Cleopatra VII was the last ruler of Ptolemaic Egypt."],["¿Qué reina de Egipto se alió con Julio César y luego con Marco Antonio?","Cleopatra","Nefertiti","Hatshepsut","Ramsés","Cleopatra VII fue la última soberana del Egipto ptolemaico."]);
+A("xh18",1,"hist",["Quel pays a offert la statue de la Liberté aux États-Unis ?","La France","L'Angleterre","L'Espagne","L'Italie","La France l'a offerte en 1886 ; elle a été conçue par Bartholdi, avec une structure de Gustave Eiffel."],["Which country gave the Statue of Liberty to the United States?","France","England","Spain","Italy","France gave it in 1886; it was designed by Bartholdi with a structure by Gustave Eiffel."],["¿Qué país regaló la Estatua de la Libertad a Estados Unidos?","Francia","Inglaterra","España","Italia","Francia la regaló en 1886; la diseñó Bartholdi con una estructura de Gustave Eiffel."]);
+A("xh19",2,"hist",["Qui fut le premier président des États-Unis ?","George Washington","Abraham Lincoln","Thomas Jefferson","John Adams","George Washington est élu en 1789 et exerce deux mandats."],["Who was the first president of the United States?","George Washington","Abraham Lincoln","Thomas Jefferson","John Adams","George Washington was elected in 1789 and served two terms."],["¿Quién fue el primer presidente de Estados Unidos?","George Washington","Abraham Lincoln","Thomas Jefferson","John Adams","George Washington fue elegido en 1789 y ejerció dos mandatos."]);
+A("xh20",3,"hist",["Quel événement a lieu le 4 juillet 1776 ?","La Déclaration d'indépendance des États-Unis","La prise de la Bastille","La fin de la guerre de Sécession","L'arrivée du Mayflower","Le Congrès adopte la Déclaration d'indépendance le 4 juillet 1776, fête nationale américaine."],["What happened on 4 July 1776?","The US Declaration of Independence was adopted","The storming of the Bastille","The end of the Civil War","The arrival of the Mayflower","Congress adopted the Declaration of Independence on 4 July 1776, the American national day."],["¿Qué ocurrió el 4 de julio de 1776?","Se adoptó la Declaración de Independencia de EE. UU.","La toma de la Bastilla","El fin de la guerra de Secesión","La llegada del Mayflower","El Congreso adoptó la Declaración de Independencia el 4 de julio de 1776, fiesta nacional estadounidense."]);
+A("xh21",3,"hist",["Qui a dirigé la révolution haïtienne et mené les esclaves à la victoire contre les armées françaises ?","Toussaint Louverture, puis Dessalines","Simón Bolívar","Napoléon Bonaparte","Fidel Castro","Toussaint Louverture lance la révolte ; Jean-Jacques Dessalines proclame l'indépendance en 1804."],["Who led the Haitian Revolution to victory against the French armies?","Toussaint Louverture, then Dessalines","Simón Bolívar","Napoleon Bonaparte","Fidel Castro","Toussaint Louverture led the revolt; Jean-Jacques Dessalines proclaimed independence in 1804."],["¿Quién lideró la revolución haitiana contra los ejércitos franceses?","Toussaint Louverture, luego Dessalines","Simón Bolívar","Napoleón Bonaparte","Fidel Castro","Toussaint Louverture encabezó la revuelta; Jean-Jacques Dessalines proclamó la independencia en 1804."]);
+A("xh22",2,"hist",["Quelle ville était la capitale de l'Empire byzantin ?","Constantinople","Rome","Athènes","Alexandrie","Constantinople, aujourd'hui Istanbul, fut capitale jusqu'à sa chute en 1453."],["Which city was the capital of the Byzantine Empire?","Constantinople","Rome","Athens","Alexandria","Constantinople, today Istanbul, was the capital until its fall in 1453."],["¿Qué ciudad fue la capital del Imperio bizantino?","Constantinopla","Roma","Atenas","Alejandría","Constantinopla, hoy Estambul, fue capital hasta su caída en 1453."]);
+A("xh23",1,"hist",["Quelle invention de Gutenberg a transformé la diffusion des livres au XVe siècle ?","L'imprimerie","Le téléphone","La boussole","La machine à vapeur","Vers 1450, Gutenberg met au point l'imprimerie à caractères mobiles en Europe."],["Which invention by Gutenberg transformed book production in the 15th century?","The printing press","The telephone","The compass","The steam engine","Around 1450 Gutenberg developed movable-type printing in Europe."],["¿Qué invento de Gutenberg transformó la difusión de los libros en el siglo XV?","La imprenta","El teléfono","La brújula","La máquina de vapor","Hacia 1450 Gutenberg desarrolló en Europa la imprenta de tipos móviles."]);
+A("xh24",3,"hist",["Quel mur a séparé Berlin entre 1961 et 1989 ?","Le mur de Berlin","La ligne Maginot","Le mur d'Hadrien","Le rideau de bambou","Le mur de Berlin séparait Berlin-Est et Berlin-Ouest pendant la guerre froide."],["Which barrier divided Berlin between 1961 and 1989?","The Berlin Wall","The Maginot Line","Hadrian's Wall","The Bamboo Curtain","The Berlin Wall separated East and West Berlin during the Cold War."],["¿Qué muro dividió Berlín entre 1961 y 1989?","El Muro de Berlín","La línea Maginot","El muro de Adriano","El telón de bambú","El Muro de Berlín separaba Berlín Este y Oeste durante la Guerra Fría."]);
+A("xh25",2,"hist",["Quel Africain est devenu président d'Afrique du Sud en 1994 après 27 ans de prison ?","Nelson Mandela","Desmond Tutu","Kofi Annan","Thabo Mbeki","Nelson Mandela, libéré en 1990, devient le premier président noir d'Afrique du Sud en 1994."],["Who became president of South Africa in 1994 after 27 years in prison?","Nelson Mandela","Desmond Tutu","Kofi Annan","Thabo Mbeki","Nelson Mandela, freed in 1990, became South Africa's first Black president in 1994."],["¿Quién fue presidente de Sudáfrica en 1994 tras 27 años de prisión?","Nelson Mandela","Desmond Tutu","Kofi Annan","Thabo Mbeki","Nelson Mandela, liberado en 1990, fue el primer presidente negro de Sudáfrica en 1994."]);
+/* ---------- GÉOGRAPHIE ---------- */
+A("xg8",1,"geo",["Quelle est la capitale de la France ?","Paris","Lyon","Marseille","Bordeaux","Paris est la capitale de la France depuis plus de mille ans."],["What is the capital of France?","Paris","Lyon","Marseille","Bordeaux","Paris has been the capital of France for over a thousand years."],["¿Cuál es la capital de Francia?","París","Lyon","Marsella","Burdeos","París es la capital de Francia desde hace más de mil años."]);
+A("xg9",1,"geo",["Quel est le plus long fleuve de France ?","La Loire","La Seine","Le Rhône","La Garonne","La Loire mesure environ 1 000 km et traverse le centre du pays."],["Which is the longest river in France?","The Loire","The Seine","The Rhône","The Garonne","The Loire is about 1,000 km long and crosses the centre of the country."],["¿Cuál es el río más largo de Francia?","El Loira","El Sena","El Ródano","El Garona","El Loira mide unos 1 000 km y atraviesa el centro del país."]);
+A("xg10",1,"geo",["Sur quel continent se trouve l'Égypte ?","L'Afrique","L'Asie","L'Europe","L'Amérique","L'Égypte est en Afrique du Nord, même si le Sinaï touche l'Asie."],["On which continent is Egypt?","Africa","Asia","Europe","America","Egypt is in North Africa, although Sinai touches Asia."],["¿En qué continente está Egipto?","África","Asia","Europa","América","Egipto está en el norte de África, aunque el Sinaí toca Asia."]);
+A("xg11",2,"geo",["Quelle est la capitale du Brésil ?","Brasilia","Rio de Janeiro","São Paulo","Salvador","Brasilia a été construite et inaugurée en 1960 pour devenir la capitale."],["What is the capital of Brazil?","Brasília","Rio de Janeiro","São Paulo","Salvador","Brasília was built and inaugurated in 1960 to be the capital."],["¿Cuál es la capital de Brasil?","Brasilia","Río de Janeiro","São Paulo","Salvador","Brasilia se construyó e inauguró en 1960 para ser capital."]);
+A("xg12",2,"geo",["Quel pays a la plus grande population du monde ?","L'Inde","La Chine","Les États-Unis","L'Indonésie","L'Inde a dépassé la Chine en 2023 avec plus de 1,4 milliard d'habitants."],["Which country has the largest population in the world?","India","China","United States","Indonesia","India overtook China in 2023 with more than 1.4 billion people."],["¿Qué país tiene la mayor población del mundo?","India","China","Estados Unidos","Indonesia","India superó a China en 2023 con más de 1 400 millones de habitantes."]);
+A("xg13",2,"geo",["Quel est le plus long fleuve du monde ?","Le Nil (ou l'Amazone selon les mesures)","Le Mississippi","Le Danube","Le Yangtsé","Le Nil et l'Amazone se disputent le titre, autour de 6 500 à 7 000 km."],["Which is the longest river in the world?","The Nile (or the Amazon, depending on measurements)","The Mississippi","The Danube","The Yangtze","The Nile and the Amazon compete for the title, at around 6,500 to 7,000 km."],["¿Cuál es el río más largo del mundo?","El Nilo (o el Amazonas según la medición)","El Misisipi","El Danubio","El Yangtsé","El Nilo y el Amazonas se disputan el título, con entre 6 500 y 7 000 km."]);
+A("xg14",2,"geo",["Quelle est la capitale du Japon ?","Tokyo","Kyoto","Osaka","Hiroshima","Tokyo est capitale depuis 1868 ; Kyoto l'était auparavant."],["What is the capital of Japan?","Tokyo","Kyoto","Osaka","Hiroshima","Tokyo has been the capital since 1868; Kyoto was before that."],["¿Cuál es la capital de Japón?","Tokio","Kioto","Osaka","Hiroshima","Tokio es capital desde 1868; antes lo era Kioto."]);
+A("xg15",1,"geo",["Quel pays est en forme de botte ?","L'Italie","L'Espagne","La Grèce","Le Portugal","L'Italie est une péninsule allongée dont la forme ressemble à une botte."],["Which country is shaped like a boot?","Italy","Spain","Greece","Portugal","Italy is a long peninsula whose shape looks like a boot."],["¿Qué país tiene forma de bota?","Italia","España","Grecia","Portugal","Italia es una península alargada cuya forma recuerda a una bota."]);
+A("xg16",3,"geo",["Quel détroit sépare l'Espagne du Maroc ?","Le détroit de Gibraltar","Le Bosphore","Le détroit de Magellan","Le détroit d'Ormuz","Le détroit de Gibraltar ne fait qu'environ 14 km de large à son point le plus étroit."],["Which strait separates Spain from Morocco?","The Strait of Gibraltar","The Bosphorus","The Strait of Magellan","The Strait of Hormuz","The Strait of Gibraltar is only about 14 km wide at its narrowest."],["¿Qué estrecho separa España de Marruecos?","El estrecho de Gibraltar","El Bósforo","El estrecho de Magallanes","El estrecho de Ormuz","El estrecho de Gibraltar mide solo unos 14 km en su punto más estrecho."]);
+A("xg17",3,"geo",["Quel est le plus grand désert chaud du monde ?","Le Sahara","Le Gobi","Le Kalahari","Le désert d'Arabie","Le Sahara couvre environ 9 millions de km², presque la taille des États-Unis."],["What is the largest hot desert in the world?","The Sahara","The Gobi","The Kalahari","The Arabian Desert","The Sahara covers about 9 million km², nearly the size of the United States."],["¿Cuál es el mayor desierto cálido del mundo?","El Sahara","El Gobi","El Kalahari","El desierto de Arabia","El Sahara cubre unos 9 millones de km², casi el tamaño de Estados Unidos."]);
+A("xg18",2,"geo",["Quelle chaîne de montagnes sépare la France de l'Espagne ?","Les Pyrénées","Les Alpes","Le Jura","Les Carpates","Les Pyrénées s'étendent sur environ 430 km, de l'Atlantique à la Méditerranée."],["Which mountain range separates France from Spain?","The Pyrenees","The Alps","The Jura","The Carpathians","The Pyrenees run about 430 km from the Atlantic to the Mediterranean."],["¿Qué cordillera separa Francia de España?","Los Pirineos","Los Alpes","El Jura","Los Cárpatos","Los Pirineos se extienden unos 430 km, del Atlántico al Mediterráneo."]);
+A("xg19",2,"geo",["Quelle est la capitale de l'Argentine ?","Buenos Aires","Santiago","Lima","Montevideo","Buenos Aires est située sur le Río de la Plata."],["What is the capital of Argentina?","Buenos Aires","Santiago","Lima","Montevideo","Buenos Aires sits on the Río de la Plata."],["¿Cuál es la capital de Argentina?","Buenos Aires","Santiago","Lima","Montevideo","Buenos Aires está situada junto al Río de la Plata."]);
+A("xg20",1,"geo",["Combien y a-t-il de continents (selon le modèle le plus courant) ?","Sept","Cinq","Six","Huit","Le modèle le plus enseigné compte sept continents, dont l'Antarctique."],["How many continents are there (in the most common model)?","Seven","Five","Six","Eight","The most widely taught model counts seven continents, including Antarctica."],["¿Cuántos continentes hay (según el modelo más habitual)?","Siete","Cinco","Seis","Ocho","El modelo más enseñado cuenta siete continentes, incluida la Antártida."]);
+A("xg21",3,"geo",["Quel pays n'a pas de littoral et est entièrement entouré par l'Afrique du Sud ?","Le Lesotho","Le Botswana","Le Swaziland (Eswatini)","La Namibie","Le Lesotho est une enclave au cœur de l'Afrique du Sud."],["Which landlocked country is entirely surrounded by South Africa?","Lesotho","Botswana","Eswatini","Namibia","Lesotho is an enclave inside South Africa."],["¿Qué país sin litoral está totalmente rodeado por Sudáfrica?","Lesoto","Botsuana","Esuatini","Namibia","Lesoto es un enclave en el interior de Sudáfrica."]);
+A("xg22",2,"geo",["Quelle mer sépare l'Europe de l'Afrique ?","La Méditerranée","La mer Noire","La mer Baltique","La mer Rouge","La Méditerranée baigne l'Europe, l'Afrique et l'Asie."],["Which sea lies between Europe and Africa?","The Mediterranean","The Black Sea","The Baltic Sea","The Red Sea","The Mediterranean borders Europe, Africa and Asia."],["¿Qué mar separa Europa de África?","El Mediterráneo","El mar Negro","El mar Báltico","El mar Rojo","El Mediterráneo baña Europa, África y Asia."]);
+/* ---------- SCIENCES ---------- */
+A("xs8",1,"sci",["Quelle est la formule chimique de l'eau ?","H₂O","CO₂","O₂","NaCl","Une molécule d'eau contient deux atomes d'hydrogène et un atome d'oxygène."],["What is the chemical formula of water?","H₂O","CO₂","O₂","NaCl","A water molecule has two hydrogen atoms and one oxygen atom."],["¿Cuál es la fórmula química del agua?","H₂O","CO₂","O₂","NaCl","Una molécula de agua tiene dos átomos de hidrógeno y uno de oxígeno."]);
+A("xs9",1,"sci",["À quelle température l'eau gèle-t-elle (au niveau de la mer) ?","0 °C","10 °C","−10 °C","32 °C","L'eau gèle à 0 °C, soit 32 °F."],["At what temperature does water freeze (at sea level)?","0 °C","10 °C","−10 °C","32 °C","Water freezes at 0 °C, or 32 °F."],["¿A qué temperatura se congela el agua (a nivel del mar)?","0 °C","10 °C","−10 °C","32 °C","El agua se congela a 0 °C, es decir, 32 °F."]);
+A("xs10",2,"sci",["Quelle planète est surnommée la planète rouge ?","Mars","Jupiter","Vénus","Saturne","Mars est rouge à cause de l'oxyde de fer présent à sa surface."],["Which planet is called the Red Planet?","Mars","Jupiter","Venus","Saturn","Mars is red because of the iron oxide on its surface."],["¿Qué planeta se conoce como el planeta rojo?","Marte","Júpiter","Venus","Saturno","Marte es rojo por el óxido de hierro de su superficie."]);
+A("xs11",2,"sci",["Quelle est la plus grande planète du système solaire ?","Jupiter","Saturne","Neptune","La Terre","Jupiter pourrait contenir plus de 1 300 Terres."],["What is the largest planet in the solar system?","Jupiter","Saturn","Neptune","Earth","Jupiter could hold more than 1,300 Earths."],["¿Cuál es el planeta más grande del sistema solar?","Júpiter","Saturno","Neptuno","La Tierra","En Júpiter cabrían más de 1 300 Tierras."]);
+A("xs12",2,"sci",["Quel scientifique a formulé la théorie de la relativité ?","Albert Einstein","Isaac Newton","Galilée","Niels Bohr","Einstein publie la relativité restreinte en 1905 et la relativité générale en 1915."],["Which scientist formulated the theory of relativity?","Albert Einstein","Isaac Newton","Galileo","Niels Bohr","Einstein published special relativity in 1905 and general relativity in 1915."],["¿Qué científico formuló la teoría de la relatividad?","Albert Einstein","Isaac Newton","Galileo","Niels Bohr","Einstein publicó la relatividad especial en 1905 y la general en 1915."]);
+A("xs13",1,"sci",["Quelle force nous attire vers le sol ?","La gravité","Le magnétisme","La friction","L'électricité","La gravité attire les objets ayant une masse les uns vers les autres."],["Which force pulls us toward the ground?","Gravity","Magnetism","Friction","Electricity","Gravity attracts objects with mass toward one another."],["¿Qué fuerza nos atrae hacia el suelo?","La gravedad","El magnetismo","La fricción","La electricidad","La gravedad atrae entre sí los objetos con masa."]);
+A("xs14",3,"sci",["Quel est le symbole chimique du fer ?","Fe","Fr","F","Ir","Fe vient du latin ferrum."],["What is the chemical symbol for iron?","Fe","Fr","F","Ir","Fe comes from the Latin ferrum."],["¿Cuál es el símbolo químico del hierro?","Fe","Fr","F","Ir","Fe viene del latín ferrum."]);
+A("xs15",3,"sci",["Quelle particule de l'atome porte une charge électrique négative ?","L'électron","Le proton","Le neutron","Le quark","Les électrons gravitent autour du noyau et sont chargés négativement."],["Which particle in an atom carries a negative electric charge?","The electron","The proton","The neutron","The quark","Electrons surround the nucleus and are negatively charged."],["¿Qué partícula del átomo tiene carga eléctrica negativa?","El electrón","El protón","El neutrón","El quark","Los electrones rodean el núcleo y tienen carga negativa."]);
+A("xs16",2,"sci",["Quel est le seul métal liquide à température ambiante ?","Le mercure","Le fer","Le plomb","L'aluminium","Le mercure fond à −39 °C : il est liquide dans les conditions normales."],["Which metal is liquid at room temperature?","Mercury","Iron","Lead","Aluminium","Mercury melts at −39 °C, so it is liquid under normal conditions."],["¿Qué metal es líquido a temperatura ambiente?","El mercurio","El hierro","El plomo","El aluminio","El mercurio se funde a −39 °C: es líquido en condiciones normales."]);
+A("xs17",1,"sci",["Combien de temps la Terre met-elle à faire le tour du Soleil ?","Un an","Un mois","Un jour","Dix ans","La Terre fait une révolution autour du Soleil en environ 365,25 jours."],["How long does Earth take to orbit the Sun?","One year","One month","One day","Ten years","Earth completes an orbit in about 365.25 days."],["¿Cuánto tarda la Tierra en dar la vuelta al Sol?","Un año","Un mes","Un día","Diez años","La Tierra da una vuelta al Sol en unos 365,25 días."]);
+A("xs18",3,"sci",["Quelle est l'unité de la force dans le Système international ?","Le newton","Le joule","Le watt","Le pascal","Un newton est la force qui accélère 1 kg de 1 m/s² par seconde."],["What is the SI unit of force?","The newton","The joule","The watt","The pascal","One newton accelerates a 1 kg mass by 1 m/s²."],["¿Cuál es la unidad de fuerza en el Sistema Internacional?","El newton","El julio","El vatio","El pascal","Un newton acelera 1 kg a 1 m/s²."]);
+A("xs19",2,"sci",["De quoi est principalement composé le Soleil ?","D'hydrogène et d'hélium","De roche","De fer","D'eau","Le Soleil est composé à environ 73 % d'hydrogène et 25 % d'hélium."],["What is the Sun mainly made of?","Hydrogen and helium","Rock","Iron","Water","The Sun is about 73% hydrogen and 25% helium."],["¿De qué está compuesto principalmente el Sol?","De hidrógeno y helio","De roca","De hierro","De agua","El Sol es aproximadamente un 73 % hidrógeno y un 25 % helio."]);
+A("xs20",1,"sci",["Combien y a-t-il de couleurs dans un arc-en-ciel (selon la tradition) ?","Sept","Cinq","Six","Neuf","La tradition en compte sept : rouge, orange, jaune, vert, bleu, indigo, violet."],["How many colours does a rainbow have (by tradition)?","Seven","Five","Six","Nine","Tradition counts seven: red, orange, yellow, green, blue, indigo, violet."],["¿Cuántos colores tiene el arcoíris (según la tradición)?","Siete","Cinco","Seis","Nueve","La tradición cuenta siete: rojo, naranja, amarillo, verde, azul, añil, violeta."]);
+A("xs21",3,"sci",["Quel astronome a affirmé le premier, avec des preuves à la lunette, que Jupiter avait des lunes ?","Galilée","Copernic","Kepler","Newton","En 1610, Galilée observe quatre lunes autour de Jupiter."],["Which astronomer first observed moons around Jupiter with a telescope?","Galileo","Copernicus","Kepler","Newton","In 1610 Galileo observed four moons around Jupiter."],["¿Qué astrónomo observó por primera vez lunas alrededor de Júpiter con un telescopio?","Galileo","Copérnico","Kepler","Newton","En 1610 Galileo observó cuatro lunas alrededor de Júpiter."]);
+A("xs22",2,"sci",["Quel est l'état de la matière dont la forme et le volume sont fixes ?","Solide","Liquide","Gazeux","Plasma","Un solide garde sa forme et son volume ; un liquide garde son volume mais épouse son récipient."],["Which state of matter has a fixed shape and volume?","Solid","Liquid","Gas","Plasma","A solid keeps its shape and volume; a liquid keeps volume but takes the shape of its container."],["¿Qué estado de la materia tiene forma y volumen fijos?","Sólido","Líquido","Gaseoso","Plasma","Un sólido mantiene forma y volumen; un líquido mantiene el volumen pero adopta la forma del recipiente."]);
+/* ---------- MATHÉMATIQUES ---------- */
+A("xm8",1,"math",["Combien font 7 × 8 ?","56","54","49","63","7 × 8 = 56."],["What is 7 × 8?","56","54","49","63","7 × 8 = 56."],["¿Cuánto es 7 × 8?","56","54","49","63","7 × 8 = 56."]);
+A("xm9",1,"math",["Combien de côtés a un triangle ?","Trois","Quatre","Deux","Cinq","Un triangle a trois côtés et trois angles."],["How many sides does a triangle have?","Three","Four","Two","Five","A triangle has three sides and three angles."],["¿Cuántos lados tiene un triángulo?","Tres","Cuatro","Dos","Cinco","Un triángulo tiene tres lados y tres ángulos."]);
+A("xm10",1,"math",["Combien font 100 − 37 ?","63","73","67","57","100 − 37 = 63."],["What is 100 − 37?","63","73","67","57","100 − 37 = 63."],["¿Cuánto es 100 − 37?","63","73","67","57","100 − 37 = 63."]);
+A("xm11",2,"math",["Quelle est la racine carrée de 144 ?","12","14","11","13","12 × 12 = 144."],["What is the square root of 144?","12","14","11","13","12 × 12 = 144."],["¿Cuál es la raíz cuadrada de 144?","12","14","11","13","12 × 12 = 144."]);
+A("xm12",2,"math",["Combien vaut 25 % de 80 ?","20","25","40","16","25 % c'est un quart : 80 ÷ 4 = 20."],["What is 25% of 80?","20","25","40","16","25% is a quarter: 80 ÷ 4 = 20."],["¿Cuánto es el 25 % de 80?","20","25","40","16","El 25 % es un cuarto: 80 ÷ 4 = 20."]);
+A("xm13",2,"math",["Combien de degrés a un angle droit ?","90°","180°","45°","60°","Un angle droit mesure 90°, un quart de tour."],["How many degrees is a right angle?","90°","180°","45°","60°","A right angle measures 90°, a quarter turn."],["¿Cuántos grados tiene un ángulo recto?","90°","180°","45°","60°","Un ángulo recto mide 90°, un cuarto de vuelta."]);
+A("xm14",2,"math",["Quel est le périmètre d'un carré de côté 5 ?","20","25","10","15","Périmètre = 4 × 5 = 20 (l'aire, elle, vaut 25)."],["What is the perimeter of a square with side 5?","20","25","10","15","Perimeter = 4 × 5 = 20 (the area is 25)."],["¿Cuál es el perímetro de un cuadrado de lado 5?","20","25","10","15","Perímetro = 4 × 5 = 20 (el área es 25)."]);
+A("xm15",3,"math",["Combien vaut 2 puissance 10 ?","1 024","1 000","512","2 048","2¹⁰ = 1 024, un nombre très présent en informatique."],["What is 2 to the power 10?","1,024","1,000","512","2,048","2¹⁰ = 1,024, a number that appears all over computing."],["¿Cuánto es 2 elevado a 10?","1 024","1 000","512","2 048","2¹⁰ = 1 024, un número muy presente en informática."]);
+A("xm16",3,"math",["Quelle est l'aire d'un cercle de rayon r ?","π × r²","2 × π × r","π × r","2 × r²","L'aire d'un disque est π r² ; 2πr est la circonférence."],["What is the area of a circle of radius r?","π × r²","2 × π × r","π × r","2 × r²","The area of a disc is πr²; 2πr is the circumference."],["¿Cuál es el área de un círculo de radio r?","π × r²","2 × π × r","π × r","2 × r²","El área de un círculo es πr²; 2πr es la circunferencia."]);
+A("xm17",3,"math",["Combien vaut la somme 1 + 2 + 3 + … + 10 ?","55","45","50","100","On additionne 5 paires de 11 : 5 × 11 = 55."],["What is the sum 1 + 2 + 3 + … + 10?","55","45","50","100","Five pairs adding to 11: 5 × 11 = 55."],["¿Cuánto vale la suma 1 + 2 + 3 + … + 10?","55","45","50","100","Cinco parejas que suman 11: 5 × 11 = 55."]);
+A("xm18",2,"math",["Quel est le résultat de 3² + 4² ?","25","49","14","12","9 + 16 = 25 : c'est 5², le triplet de Pythagore 3-4-5."],["What is 3² + 4²?","25","49","14","12","9 + 16 = 25, which is 5²: the Pythagorean triple 3-4-5."],["¿Cuál es el resultado de 3² + 4²?","25","49","14","12","9 + 16 = 25, que es 5²: la terna pitagórica 3-4-5."]);
+A("xm19",1,"math",["Quel nombre vient juste après 99 ?","100","101","90","999","Après 99 vient 100, le premier nombre à trois chiffres."],["Which number comes right after 99?","100","101","90","999","After 99 comes 100, the first three-digit number."],["¿Qué número viene justo después del 99?","100","101","90","999","Después del 99 viene el 100, el primer número de tres cifras."]);
+A("xm20",3,"math",["Quelle est la valeur de la racine carrée de 2, environ ?","1,414","1,732","1,618","2,236","√2 ≈ 1,414 est la diagonale d'un carré de côté 1."],["What is the approximate value of the square root of 2?","1.414","1.732","1.618","2.236","√2 ≈ 1.414 is the diagonal of a square with side 1."],["¿Cuál es el valor aproximado de la raíz cuadrada de 2?","1,414","1,732","1,618","2,236","√2 ≈ 1,414 es la diagonal de un cuadrado de lado 1."]);
+/* ---------- ARTS ET LETTRES ---------- */
+A("xa8",1,"art",["Quelle couleur obtient-on en mélangeant du bleu et du jaune ?","Le vert","L'orange","Le violet","Le marron","Le bleu et le jaune sont des couleurs primaires ; leur mélange donne du vert."],["What colour do you get by mixing blue and yellow?","Green","Orange","Purple","Brown","Blue and yellow are primary colours; mixing them gives green."],["¿Qué color se obtiene al mezclar azul y amarillo?","Verde","Naranja","Morado","Marrón","El azul y el amarillo son colores primarios; mezclados dan verde."]);
+A("xa9",2,"art",["Qui a peint Guernica ?","Pablo Picasso","Salvador Dalí","Joan Miró","Francisco de Goya","Picasso peint Guernica en 1937 en réaction au bombardement de la ville basque."],["Who painted Guernica?","Pablo Picasso","Salvador Dalí","Joan Miró","Francisco de Goya","Picasso painted Guernica in 1937 in response to the bombing of the Basque town."],["¿Quién pintó el Guernica?","Pablo Picasso","Salvador Dalí","Joan Miró","Francisco de Goya","Picasso pintó el Guernica en 1937 como reacción al bombardeo de la ciudad vasca."]);
+A("xa10",2,"art",["Qui a écrit Le Petit Prince ?","Antoine de Saint-Exupéry","Jules Verne","Albert Camus","Marcel Pagnol","Saint-Exupéry publie Le Petit Prince en 1943 ; c'est l'un des livres les plus traduits au monde."],["Who wrote The Little Prince?","Antoine de Saint-Exupéry","Jules Verne","Albert Camus","Marcel Pagnol","Saint-Exupéry published it in 1943; it is one of the most translated books in the world."],["¿Quién escribió El principito?","Antoine de Saint-Exupéry","Julio Verne","Albert Camus","Marcel Pagnol","Saint-Exupéry lo publicó en 1943; es uno de los libros más traducidos del mundo."]);
+A("xa11",2,"art",["Quel compositeur est célèbre pour Les Quatre Saisons ?","Antonio Vivaldi","Johann Sebastian Bach","Frédéric Chopin","Claude Debussy","Vivaldi, prêtre vénitien, compose Les Quatre Saisons vers 1720."],["Which composer is famous for The Four Seasons?","Antonio Vivaldi","Johann Sebastian Bach","Frédéric Chopin","Claude Debussy","Vivaldi, a Venetian priest, composed The Four Seasons around 1720."],["¿Qué compositor es célebre por Las cuatro estaciones?","Antonio Vivaldi","Johann Sebastian Bach","Frédéric Chopin","Claude Debussy","Vivaldi, sacerdote veneciano, compuso Las cuatro estaciones hacia 1720."]);
+A("xa12",3,"art",["Quel écrivain a écrit L'Étranger ?","Albert Camus","Jean-Paul Sartre","Marcel Proust","André Gide","Camus publie L'Étranger en 1942 et reçoit le Nobel de littérature en 1957."],["Which writer wrote The Stranger (L'Étranger)?","Albert Camus","Jean-Paul Sartre","Marcel Proust","André Gide","Camus published it in 1942 and won the Nobel Prize in Literature in 1957."],["¿Qué escritor escribió El extranjero?","Albert Camus","Jean-Paul Sartre","Marcel Proust","André Gide","Camus lo publicó en 1942 y recibió el Nobel de Literatura en 1957."]);
+A("xa13",1,"art",["Combien de touches blanches a une octave au piano ?","Sept","Cinq","Douze","Huit","Une octave compte sept notes naturelles : do, ré, mi, fa, sol, la, si."],["How many white keys are in one octave on a piano?","Seven","Five","Twelve","Eight","An octave has seven natural notes: C, D, E, F, G, A, B."],["¿Cuántas teclas blancas tiene una octava en el piano?","Siete","Cinco","Doce","Ocho","Una octava tiene siete notas naturales: do, re, mi, fa, sol, la, si."]);
+A("xa14",2,"art",["Quel peintre est connu pour ses nymphéas ?","Claude Monet","Édouard Manet","Paul Cézanne","Auguste Renoir","Monet peint des nymphéas dans son jardin de Giverny pendant 30 ans."],["Which painter is known for his water lilies?","Claude Monet","Édouard Manet","Paul Cézanne","Auguste Renoir","Monet painted water lilies in his Giverny garden for around 30 years."],["¿Qué pintor es conocido por sus nenúfares?","Claude Monet","Édouard Manet","Paul Cézanne","Auguste Renoir","Monet pintó nenúfares en su jardín de Giverny durante unos 30 años."]);
+A("xa15",3,"art",["Qui a écrit La Divine Comédie ?","Dante Alighieri","Boccace","Pétrarque","Machiavel","Dante écrit La Divine Comédie au début du XIVe siècle : Enfer, Purgatoire, Paradis."],["Who wrote The Divine Comedy?","Dante Alighieri","Boccaccio","Petrarch","Machiavelli","Dante wrote it in the early 14th century: Inferno, Purgatorio, Paradiso."],["¿Quién escribió La divina comedia?","Dante Alighieri","Bocaccio","Petrarca","Maquiavelo","Dante la escribió a principios del siglo XIV: Infierno, Purgatorio, Paraíso."]);
+A("xa16",3,"art",["Quel sculpteur a créé Le Penseur ?","Auguste Rodin","Michel-Ange","Donatello","Camille Claudel","Rodin conçoit Le Penseur vers 1880 pour La Porte de l'Enfer."],["Which sculptor created The Thinker?","Auguste Rodin","Michelangelo","Donatello","Camille Claudel","Rodin conceived The Thinker around 1880 for The Gates of Hell."],["¿Qué escultor creó El pensador?","Auguste Rodin","Miguel Ángel","Donatello","Camille Claudel","Rodin concibió El pensador hacia 1880 para La puerta del Infierno."]);
+A("xa17",1,"art",["Dans quel pays est née la pizza ?","L'Italie","La France","La Grèce","Les États-Unis","La pizza moderne est née à Naples, en Italie."],["In which country was pizza born?","Italy","France","Greece","United States","Modern pizza was born in Naples, Italy."],["¿En qué país nació la pizza?","Italia","Francia","Grecia","Estados Unidos","La pizza moderna nació en Nápoles, Italia."]);
+A("xa18",2,"art",["Qui a écrit Harry Potter ?","J. K. Rowling","Roald Dahl","J. R. R. Tolkien","C. S. Lewis","Le premier tome paraît en 1997 ; la série compte sept romans."],["Who wrote Harry Potter?","J. K. Rowling","Roald Dahl","J. R. R. Tolkien","C. S. Lewis","The first book appeared in 1997; the series has seven novels."],["¿Quién escribió Harry Potter?","J. K. Rowling","Roald Dahl","J. R. R. Tolkien","C. S. Lewis","El primer libro apareció en 1997; la serie tiene siete novelas."]);
+A("xa19",2,"art",["Quel instrument à cordes est le plus petit de la famille du violon ?","Le violon","L'alto","Le violoncelle","La contrebasse","Le violon est le plus petit et le plus aigu de la famille des cordes frottées."],["Which is the smallest instrument of the violin family?","The violin","The viola","The cello","The double bass","The violin is the smallest and highest-pitched of the bowed strings."],["¿Cuál es el instrumento más pequeño de la familia del violín?","El violín","La viola","El violonchelo","El contrabajo","El violín es el más pequeño y agudo de los instrumentos de cuerda frotada."]);
+/* ---------- NATURE ET CORPS ---------- */
+A("xn8",1,"nat",["Combien de dents un adulte a-t-il normalement (sagesse comprises) ?","32","28","20","36","Un adulte a 32 dents, dont 4 dents de sagesse."],["How many teeth does an adult normally have (wisdom teeth included)?","32","28","20","36","An adult has 32 teeth, including 4 wisdom teeth."],["¿Cuántos dientes tiene normalmente un adulto (con las muelas del juicio)?","32","28","20","36","Un adulto tiene 32 dientes, incluidas 4 muelas del juicio."]);
+A("xn9",1,"nat",["Quel organe pompe le sang dans le corps ?","Le cœur","Le foie","Les poumons","L'estomac","Le cœur bat environ 100 000 fois par jour."],["Which organ pumps blood around the body?","The heart","The liver","The lungs","The stomach","The heart beats about 100,000 times a day."],["¿Qué órgano bombea la sangre por el cuerpo?","El corazón","El hígado","Los pulmones","El estómago","El corazón late unas 100 000 veces al día."]);
+A("xn10",2,"nat",["Quel animal est le plus lent à se déplacer parmi les mammifères ?","Le paresseux","La tortue","L'escargot","Le koala","Le paresseux avance à environ 0,25 km/h au sol."],["Which mammal is famously the slowest-moving?","The sloth","The tortoise","The snail","The koala","A sloth moves at about 0.25 km/h on the ground."],["¿Qué mamífero es famoso por ser el más lento?","El perezoso","La tortuga","El caracol","El koala","El perezoso se desplaza a unos 0,25 km/h en el suelo."]);
+A("xn11",2,"nat",["Combien de chambres a le cœur humain ?","Quatre","Deux","Trois","Six","Deux oreillettes et deux ventricules."],["How many chambers does the human heart have?","Four","Two","Three","Six","Two atria and two ventricles."],["¿Cuántas cavidades tiene el corazón humano?","Cuatro","Dos","Tres","Seis","Dos aurículas y dos ventrículos."]);
+A("xn12",1,"nat",["Quel est le seul oiseau qui ne vole pas parmi ces animaux ?","Le manchot","Le moineau","L'aigle","Le pigeon","Les manchots nagent très bien mais ne volent pas."],["Which of these birds cannot fly?","The penguin","The sparrow","The eagle","The pigeon","Penguins are excellent swimmers but cannot fly."],["¿Cuál de estas aves no vuela?","El pingüino","El gorrión","El águila","La paloma","Los pingüinos nadan muy bien pero no vuelan."]);
+A("xn13",2,"nat",["Quelle partie de la plante absorbe l'eau du sol ?","Les racines","Les feuilles","La tige","Les fleurs","Les racines absorbent l'eau et les sels minéraux."],["Which part of a plant absorbs water from the soil?","The roots","The leaves","The stem","The flowers","Roots absorb water and minerals."],["¿Qué parte de la planta absorbe el agua del suelo?","Las raíces","Las hojas","El tallo","Las flores","Las raíces absorben agua y sales minerales."]);
+A("xn14",3,"nat",["Quelle vitamine le corps fabrique-t-il grâce au soleil ?","La vitamine D","La vitamine C","La vitamine A","La vitamine B12","La peau synthétise la vitamine D sous l'effet des UVB."],["Which vitamin does the body make with the help of sunlight?","Vitamin D","Vitamin C","Vitamin A","Vitamin B12","Skin makes vitamin D when exposed to UVB rays."],["¿Qué vitamina fabrica el cuerpo gracias al sol?","La vitamina D","La vitamina C","La vitamina A","La vitamina B12","La piel sintetiza vitamina D bajo la acción de los rayos UVB."]);
+A("xn15",3,"nat",["Comment s'appelle la molécule qui porte l'information génétique ?","L'ADN","L'ATP","L'ARN de transfert","L'insuline","L'ADN stocke les gènes sous forme de double hélice."],["What is the molecule that carries genetic information?","DNA","ATP","tRNA","Insulin","DNA stores genes in a double helix."],["¿Cómo se llama la molécula que lleva la información genética?","El ADN","El ATP","El ARN de transferencia","La insulina","El ADN guarda los genes en forma de doble hélice."]);
+A("xn16",1,"nat",["Combien de sens principaux a-t-on traditionnellement ?","Cinq","Trois","Quatre","Sept","Vue, ouïe, odorat, goût et toucher."],["How many main senses do we traditionally have?","Five","Three","Four","Seven","Sight, hearing, smell, taste and touch."],["¿Cuántos sentidos principales se cuentan tradicionalmente?","Cinco","Tres","Cuatro","Siete","Vista, oído, olfato, gusto y tacto."]);
+A("xn17",2,"nat",["Quel animal pond des œufs bien qu'étant un mammifère ?","L'ornithorynque","Le kangourou","Le dauphin","Le hérisson","L'ornithorynque et l'échidné sont des monotrèmes : des mammifères qui pondent des œufs."],["Which mammal lays eggs?","The platypus","The kangaroo","The dolphin","The hedgehog","The platypus and the echidna are monotremes: mammals that lay eggs."],["¿Qué mamífero pone huevos?","El ornitorrinco","El canguro","El delfín","El erizo","El ornitorrinco y el equidna son monotremas: mamíferos que ponen huevos."]);
+A("xn18",1,"nat",["Quel animal produit le miel ?","L'abeille","La guêpe","Le frelon","La mouche","Les abeilles transforment le nectar des fleurs en miel."],["Which animal makes honey?","The bee","The wasp","The hornet","The fly","Bees turn flower nectar into honey."],["¿Qué animal produce la miel?","La abeja","La avispa","El avispón","La mosca","Las abejas transforman el néctar de las flores en miel."]);
+A("xn19",3,"nat",["Quel est le plus grand mammifère terrestre ?","L'éléphant d'Afrique","Le rhinocéros","L'hippopotame","La girafe","L'éléphant d'Afrique peut peser plus de 6 tonnes."],["What is the largest land mammal?","The African elephant","The rhinoceros","The hippopotamus","The giraffe","The African elephant can weigh more than 6 tonnes."],["¿Cuál es el mamífero terrestre más grande?","El elefante africano","El rinoceronte","El hipopótamo","La jirafa","El elefante africano puede pesar más de 6 toneladas."]);
+A("xn20",2,"nat",["Quel est le groupe sanguin considéré comme donneur universel ?","O négatif","AB positif","A positif","B négatif","Le groupe O négatif peut être donné à presque tout le monde."],["Which blood type is the universal donor?","O negative","AB positive","A positive","B negative","O negative blood can be given to almost anyone."],["¿Qué grupo sanguíneo es donante universal?","O negativo","AB positivo","A positivo","B negativo","La sangre O negativo se puede dar a casi cualquier persona."]);
+/* ---------- TECHNOLOGIE ---------- */
+A("xt1",1,"tech",["Que signifie « Wi-Fi » dans la vie de tous les jours ?","Une connexion internet sans fil","Un type de câble","Un jeu vidéo","Une application de photos","Le Wi-Fi relie des appareils à internet sans câble."],["What is Wi-Fi in everyday life?","A wireless internet connection","A type of cable","A video game","A photo app","Wi-Fi connects devices to the internet without cables."],["¿Qué es el Wi-Fi en la vida diaria?","Una conexión a internet sin cables","Un tipo de cable","Un videojuego","Una aplicación de fotos","El Wi-Fi conecta dispositivos a internet sin cables."]);
+A("xt2",1,"tech",["Quel appareil sert à pointer et cliquer sur un ordinateur ?","La souris","Le clavier","L'écran","L'imprimante","La souris déplace le pointeur et permet de cliquer."],["Which device is used to point and click on a computer?","The mouse","The keyboard","The monitor","The printer","The mouse moves the pointer and lets you click."],["¿Qué dispositivo se usa para señalar y hacer clic en un ordenador?","El ratón","El teclado","La pantalla","La impresora","El ratón mueve el puntero y permite hacer clic."]);
+A("xt3",2,"tech",["Que signifie « CPU » ?","Unité centrale de traitement (processeur)","Carte de pile universelle","Câble pour utilisateur","Centre de programmes unique","Le CPU est le « cerveau » de l'ordinateur : il exécute les instructions."],["What does “CPU” stand for?","Central Processing Unit","Central Power Unit","Computer Personal Unit","Core Program Utility","The CPU is the computer's “brain”: it carries out instructions."],["¿Qué significa «CPU»?","Unidad central de procesamiento","Unidad central de potencia","Unidad personal de ordenador","Utilidad de programa central","La CPU es el «cerebro» del ordenador: ejecuta las instrucciones."]);
+A("xt4",2,"tech",["Combien de bits y a-t-il dans un octet ?","8","4","16","10","Un octet est composé de 8 bits."],["How many bits are in a byte?","8","4","16","10","A byte is made of 8 bits."],["¿Cuántos bits tiene un byte?","8","4","16","10","Un byte está formado por 8 bits."]);
+A("xt5",2,"tech",["Qui a inventé le World Wide Web en 1989 ?","Tim Berners-Lee","Bill Gates","Steve Jobs","Alan Turing","Tim Berners-Lee propose le Web au CERN en 1989."],["Who invented the World Wide Web in 1989?","Tim Berners-Lee","Bill Gates","Steve Jobs","Alan Turing","Tim Berners-Lee proposed the Web at CERN in 1989."],["¿Quién inventó la World Wide Web en 1989?","Tim Berners-Lee","Bill Gates","Steve Jobs","Alan Turing","Tim Berners-Lee propuso la Web en el CERN en 1989."]);
+A("xt6",3,"tech",["Quel mathématicien britannique est considéré comme un père de l'informatique et a aidé à casser Enigma ?","Alan Turing","Charles Babbage","Isaac Newton","Tim Berners-Lee","Turing a imaginé la machine de Turing et travaillé à Bletchley Park."],["Which British mathematician, a father of computer science, helped break Enigma?","Alan Turing","Charles Babbage","Isaac Newton","Tim Berners-Lee","Turing conceived the Turing machine and worked at Bletchley Park."],["¿Qué matemático británico, padre de la informática, ayudó a descifrar Enigma?","Alan Turing","Charles Babbage","Isaac Newton","Tim Berners-Lee","Turing concibió la máquina de Turing y trabajó en Bletchley Park."]);
+A("xt7",3,"tech",["Que signifie « HTML » ?","HyperText Markup Language","High Tech Modern Language","Home Tool Making Language","Hyper Transfer Machine Link","HTML décrit la structure des pages web."],["What does “HTML” stand for?","HyperText Markup Language","High Tech Modern Language","Home Tool Making Language","Hyper Transfer Machine Link","HTML describes the structure of web pages."],["¿Qué significa «HTML»?","HyperText Markup Language","High Tech Modern Language","Home Tool Making Language","Hyper Transfer Machine Link","HTML describe la estructura de las páginas web."]);
+A("xt8",1,"tech",["Quel est le rôle d'un mot de passe ?","Protéger l'accès à un compte","Accélérer internet","Changer la couleur de l'écran","Sauvegarder des photos","Un mot de passe vérifie que c'est bien toi qui te connectes."],["What is the purpose of a password?","To protect access to an account","To speed up the internet","To change the screen colour","To save photos","A password checks that it is really you logging in."],["¿Para qué sirve una contraseña?","Para proteger el acceso a una cuenta","Para acelerar internet","Para cambiar el color de la pantalla","Para guardar fotos","Una contraseña comprueba que eres tú quien entra."]);
+A("xt9",3,"tech",["Quelle est la base du système binaire ?","2","10","8","16","Le binaire utilise seulement 0 et 1 : la base est 2."],["What is the base of the binary system?","2","10","8","16","Binary uses only 0 and 1: the base is 2."],["¿Cuál es la base del sistema binario?","2","10","8","16","El binario solo usa 0 y 1: la base es 2."]);
+A("xt10",2,"tech",["Que fait un « pare-feu » (firewall) ?","Filtre les connexions réseau non autorisées","Refroidit l'ordinateur","Efface les virus à la main","Augmente la mémoire","Un pare-feu contrôle ce qui entre et sort d'un réseau."],["What does a firewall do?","Filters unauthorised network connections","Cools the computer","Deletes viruses by hand","Adds memory","A firewall controls what goes in and out of a network."],["¿Qué hace un cortafuegos (firewall)?","Filtra las conexiones de red no autorizadas","Enfría el ordenador","Borra virus a mano","Aumenta la memoria","Un cortafuegos controla lo que entra y sale de una red."]);
+A("xt11",1,"tech",["Quel appareil permet de téléphoner, prendre des photos et aller sur internet ?","Un smartphone","Une calculatrice","Une imprimante","Un radiateur","Un smartphone regroupe de nombreuses fonctions dans un seul appareil."],["Which device lets you call, take photos and browse the internet?","A smartphone","A calculator","A printer","A radiator","A smartphone combines many functions in one device."],["¿Qué dispositivo permite llamar, hacer fotos y navegar por internet?","Un teléfono inteligente","Una calculadora","Una impresora","Un radiador","Un teléfono inteligente reúne muchas funciones en un solo aparato."]);
+A("xt12",3,"tech",["Quel langage de programmation porte le nom d'un serpent ?","Python","Java","Ruby","Swift","Python doit son nom aux Monty Python, mais son logo représente bien des serpents."],["Which programming language is named after a snake?","Python","Java","Ruby","Swift","Python is actually named after Monty Python, but its logo shows snakes."],["¿Qué lenguaje de programación lleva el nombre de una serpiente?","Python","Java","Ruby","Swift","Python debe su nombre a los Monty Python, aunque su logotipo muestra serpientes."]);
+/* ---------- LANGUES ---------- */
+A("xla1",1,"lang",["Comment dit-on « bonjour » en anglais ?","Hello","Goodbye","Thanks","Please","« Hello » est la salutation la plus courante en anglais."],["How do you say “hello” in Spanish?","Hola","Adiós","Gracias","Por favor","« Hola » est le mot espagnol pour dire bonjour."],["¿Cómo se dice «hola» en francés?","Bonjour","Au revoir","Merci","S'il vous plaît","«Bonjour» es el saludo más común en francés."]);
+A("xla2",1,"lang",["Quelle langue parle-t-on au Brésil ?","Le portugais","L'espagnol","Le français","L'anglais","Le Brésil est le plus grand pays lusophone du monde."],["Which language is spoken in Brazil?","Portuguese","Spanish","French","English","Brazil is the largest Portuguese-speaking country in the world."],["¿Qué idioma se habla en Brasil?","Portugués","Español","Francés","Inglés","Brasil es el mayor país lusófono del mundo."]);
+A("xla3",2,"lang",["Quelle langue est la plus parlée dans le monde en nombre de locuteurs natifs ?","Le chinois mandarin","L'anglais","L'espagnol","L'hindi","Le mandarin compte plus de 900 millions de locuteurs natifs."],["Which language has the most native speakers in the world?","Mandarin Chinese","English","Spanish","Hindi","Mandarin has more than 900 million native speakers."],["¿Qué idioma tiene más hablantes nativos en el mundo?","El chino mandarín","El inglés","El español","El hindi","El mandarín tiene más de 900 millones de hablantes nativos."]);
+A("xla4",2,"lang",["Quel est le pluriel de « cheval » en français ?","Chevaux","Chevals","Chevales","Chevaus","Les noms en -al font généralement leur pluriel en -aux."],["Which is the correct plural of “child” in English?","Children","Childs","Childrens","Childes","“Child” has an irregular plural: children."],["¿Cuál es el plural de «lápiz» en español?","Lápices","Lápizes","Lápizs","Lápises","Las palabras que acaban en -z cambian la z por c y añaden -es."]);
+A("xla5",2,"lang",["De quelle famille de langues le français fait-il partie ?","Les langues romanes","Les langues germaniques","Les langues slaves","Les langues celtiques","Le français, l'espagnol et l'italien descendent du latin."],["To which language family does Spanish belong?","Romance languages","Germanic languages","Slavic languages","Celtic languages","Spanish, French and Italian descend from Latin."],["¿A qué familia de lenguas pertenece el español?","Las lenguas romances","Las lenguas germánicas","Las lenguas eslavas","Las lenguas celtas","El español, el francés y el italiano descienden del latín."]);
+A("xla6",3,"lang",["Quel alphabet est utilisé pour écrire le russe ?","L'alphabet cyrillique","L'alphabet grec","L'alphabet arabe","L'alphabet latin","Le cyrillique est aussi utilisé pour le bulgare et le serbe notamment."],["Which alphabet is used to write Russian?","The Cyrillic alphabet","The Greek alphabet","The Arabic alphabet","The Latin alphabet","Cyrillic is also used for Bulgarian and Serbian, among others."],["¿Qué alfabeto se usa para escribir ruso?","El alfabeto cirílico","El alfabeto griego","El alfabeto árabe","El alfabeto latino","El cirílico también se usa para el búlgaro y el serbio, entre otros."]);
+A("xla7",1,"lang",["Quel est le contraire de « grand » ?","Petit","Gros","Long","Large","Le contraire de grand est petit."],["What is the opposite of “big”?","Small","Fat","Long","Wide","The opposite of big is small."],["¿Cuál es lo contrario de «grande»?","Pequeño","Gordo","Largo","Ancho","Lo contrario de grande es pequeño."]);
+A("xla8",2,"lang",["Combien de lettres compte l'alphabet français ?","26","24","28","30","L'alphabet français compte 26 lettres, comme l'alphabet anglais."],["How many letters are in the English alphabet?","26","24","28","30","The English alphabet has 26 letters."],["¿Cuántas letras tiene el alfabeto español?","27","26","28","29","El alfabeto español tiene 27 letras, con la ñ."]);
+A("xla9",3,"lang",["Quelle langue a donné le mot « algèbre » au français ?","L'arabe","Le latin","Le grec","Le persan","« Algèbre » vient de l'arabe al-jabr, utilisé par al-Khwarizmi au IXe siècle."],["From which language does the English word “algebra” come?","Arabic","Latin","Greek","Persian","“Algebra” comes from Arabic al-jabr, used by al-Khwarizmi in the 9th century."],["¿De qué lengua viene la palabra «álgebra»?","Del árabe","Del latín","Del griego","Del persa","«Álgebra» viene del árabe al-jabr, usado por al-Juarismi en el siglo IX."]);
+A("xla10",1,"lang",["Comment dit-on « merci » en espagnol ?","Gracias","Hola","Adiós","Por favor","« Gracias » veut dire merci en espagnol."],["How do you say “thank you” in French?","Merci","Bonjour","Au revoir","Pardon","« Merci » signifie thank you en français."],["¿Cómo se dice «gracias» en inglés?","Thank you","Hello","Goodbye","Please","«Thank you» significa gracias en inglés."]);
+
+var CATS = ["math","sci","hist","geo","art","nat","tech","lang"];
+var TM = {1: 10, 2: 6, 3: 2}; // secondes par question selon le niveau
+var tm = null;
 var Q = BASE_Q.slice(), F = BASE_F.slice(); // contenu de base + contenu généré
 var UI = {
  fr:{tag:"Apprends quelque chose à chaque partie.",level:"Niveau",xp:"XP",best:"Meilleure série",mix:"Mélange de tout",known:"maîtrisées",
      ok:"Bonne réponse",ko:"Pas tout à fait",next:"Suivant",finish:"Voir le résultat",score:"Score",again:"Rejouer",home:"Accueil",
      streak:"Série",gained:"XP gagnés",quit:"Quitter la partie",soon:"Bientôt : un nouveau fait en notification, trois fois par jour.",
      m0:"Chaque erreur revient plus souvent : c'est comme ça qu'on retient.",m1:"Bon début, on continue.",m2:"Belle partie.",m3:"Sans faute, bravo.",
-     learn:"Développe mes connaissances",learnSub:"Trois faits surprenants, choisis dans tes domaines.",more:"Trois autres faits",
+     to:"Temps écoulé",lvT:"Ton niveau",lvSub:"Choisis ton niveau. Plus il est haut, moins tu as de temps.",lv1:"Faible",lv1s:"1re à 6e",lv2:"Moyen",lv2s:"CM2 ou 6e à 3e, ou NS1",lv3:"Avancé",lv3s:"NS2 et plus",sec:"s par question",why:"Pourquoi ?",learn:"Développe mes connaissances",learnSub:"Trois faits surprenants, choisis dans tes domaines.",more:"Trois autres faits",
      mine:"Mes domaines",edit:"Modifier mes domaines",onbLabel:"Pour commencer",onbTitle:"Qu'est-ce que tu veux approfondir ?",
      onbSub:"Choisis un ou plusieurs domaines. Tu pourras changer plus tard.",cont:"Continuer",save:"Enregistrer",
      ai:"généré par IA",autoLabel:"Contenu qui se renouvelle",autoOff:"Active les mises à jour pour recevoir de nouvelles questions et de nouveaux faits dans tes domaines.",
@@ -530,13 +700,13 @@ var UI = {
      autoFail:"La mise à jour a échoué. Réessaie un peu plus tard.",autoRate:"Limite d'utilisation atteinte. Réessaie plus tard.",autoDenied:"Autorisation refusée : les mises à jour sont désactivées.",
      autoNA:"Les mises à jour automatiques ne sont pas disponibles ici.",
      autoNote:"Le contenu ajouté est écrit par une IA et peut contenir des erreurs : vérifie les informations importantes. Du nouveau contenu arrive tout seul à l'ouverture de l'appli, environ une fois par jour.",
-     cat:{math:"Mathématiques",sci:"Sciences",hist:"Histoire",geo:"Géographie",art:"Arts et lettres",nat:"Nature et corps"},
-     hint:{math:"Nombres, logique, formes",sci:"Matière, espace, vivant",hist:"Empires, révolutions, grandes dates",geo:"Pays, reliefs, océans",art:"Peinture, musique, littérature",nat:"Animaux, plantes, corps humain"}},
+     cat:{math:"Mathématiques",sci:"Sciences",hist:"Histoire",geo:"Géographie",art:"Arts et lettres",nat:"Nature et corps",tech:"Technologie","lang":"Langues"},
+     hint:{math:"Nombres, logique, formes",sci:"Matière, espace, vivant",hist:"Empires, révolutions, grandes dates",geo:"Pays, reliefs, océans",art:"Peinture, musique, littérature",nat:"Animaux, plantes, corps humain",tech:"Ordinateurs, internet, numérique",lang:"Mots, grammaire, familles de langues"}},
  en:{tag:"Learn something new every round.",level:"Level",xp:"XP",best:"Best streak",mix:"Mix of everything",known:"mastered",
      ok:"Correct",ko:"Not quite",next:"Next",finish:"See result",score:"Score",again:"Play again",home:"Home",
      streak:"Streak",gained:"XP earned",quit:"Quit round",soon:"Coming soon: a new fact as a notification, three times a day.",
      m0:"Missed questions come back more often. That is how things stick.",m1:"Good start, keep going.",m2:"Nice round.",m3:"Perfect round.",
-     learn:"Grow my knowledge",learnSub:"Three surprising facts, picked from your fields.",more:"Three more facts",
+     to:"Time is up",lvT:"Your level",lvSub:"Pick your level. The higher it is, the less time you get.",lv1:"Beginner",lv1s:"Grades 1 to 6",lv2:"Intermediate",lv2s:"Grades 6 to 9",lv3:"Advanced",lv3s:"Grade 10 and up",sec:"s per question",why:"Why?",learn:"Grow my knowledge",learnSub:"Three surprising facts, picked from your fields.",more:"Three more facts",
      mine:"My fields",edit:"Change my fields",onbLabel:"To begin",onbTitle:"What do you want to go deeper into?",
      onbSub:"Pick one or more fields. You can change them later.",cont:"Continue",save:"Save",
      ai:"AI-generated",autoLabel:"Content that renews itself",autoOff:"Turn on updates to get new questions and facts in your fields.",
@@ -544,14 +714,14 @@ var UI = {
      autoStat:"{q} questions and {f} facts added automatically. Last update: {t}.",autoBtnOn:"Turn on automatic updates",autoBtnNow:"Update now",
      autoFail:"The update failed. Try again a little later.",autoRate:"Usage limit reached. Try again later.",autoDenied:"Permission refused: updates are turned off.",
      autoNA:"Automatic updates are not available here.",
-     autoNote:"Added content is written by an AI and may contain mistakes: double-check anything important. New content arrives on its own when you open the app, about once a day.",
-     cat:{math:"Mathematics",sci:"Science",hist:"History",geo:"Geography",art:"Arts and letters",nat:"Nature and body"},
-     hint:{math:"Numbers, logic, shapes",sci:"Matter, space, life",hist:"Empires, revolutions, big dates",geo:"Countries, landforms, oceans",art:"Painting, music, literature",nat:"Animals, plants, human body"}},
+     autoNote:"Added content is written by an AI and may contain mistakes: double-check anything important. Updates run when you open the app, about once a day.",
+     cat:{math:"Mathematics",sci:"Science",hist:"History",geo:"Geography",art:"Arts and letters",nat:"Nature and body",tech:"Technology","lang":"Languages"},
+     hint:{math:"Numbers, logic, shapes",sci:"Matter, space, life",hist:"Empires, revolutions, big dates",geo:"Countries, landforms, oceans",art:"Painting, music, literature",nat:"Animals, plants, human body",tech:"Computers, internet, digital world",lang:"Words, grammar, language families"}},
  es:{tag:"Aprende algo nuevo en cada partida.",level:"Nivel",xp:"XP",best:"Mejor racha",mix:"Mezcla de todo",known:"dominadas",
      ok:"Correcto",ko:"No del todo",next:"Siguiente",finish:"Ver resultado",score:"Puntuación",again:"Jugar de nuevo",home:"Inicio",
      streak:"Racha",gained:"XP ganados",quit:"Salir de la partida",soon:"Próximamente: un dato nuevo en una notificación, tres veces al día.",
      m0:"Las preguntas falladas vuelven más a menudo. Así se aprende.",m1:"Buen comienzo, sigue.",m2:"Buena partida.",m3:"Partida perfecta.",
-     learn:"Amplía mis conocimientos",learnSub:"Tres datos sorprendentes, elegidos de tus áreas.",more:"Tres datos más",
+     to:"Se acabó el tiempo",lvT:"Tu nivel",lvSub:"Elige tu nivel. Cuanto más alto, menos tiempo tienes.",lv1:"Básico",lv1s:"1.º a 6.º",lv2:"Medio",lv2s:"6.º a 9.º",lv3:"Avanzado",lv3s:"10.º en adelante",sec:"s por pregunta",why:"¿Por qué?",learn:"Amplía mis conocimientos",learnSub:"Tres datos sorprendentes, elegidos de tus áreas.",more:"Tres datos más",
      mine:"Mis áreas",edit:"Cambiar mis áreas",onbLabel:"Para empezar",onbTitle:"¿Qué quieres profundizar?",
      onbSub:"Elige una o varias áreas. Podrás cambiarlas más tarde.",cont:"Continuar",save:"Guardar",
      ai:"generado por IA",autoLabel:"Contenido que se renueva",autoOff:"Activa las actualizaciones para recibir preguntas y datos nuevos en tus áreas.",
@@ -559,12 +729,12 @@ var UI = {
      autoStat:"{q} preguntas y {f} datos añadidos automáticamente. Última actualización: {t}.",autoBtnOn:"Activar las actualizaciones automáticas",autoBtnNow:"Actualizar ahora",
      autoFail:"La actualización falló. Inténtalo de nuevo un poco más tarde.",autoRate:"Límite de uso alcanzado. Inténtalo más tarde.",autoDenied:"Permiso denegado: las actualizaciones están desactivadas.",
      autoNA:"Las actualizaciones automáticas no están disponibles aquí.",
-     autoNote:"El contenido añadido lo escribe una IA y puede contener errores: verifica lo importante. El contenido nuevo llega solo al abrir la app, más o menos una vez al día.",
-     cat:{math:"Matemáticas",sci:"Ciencias",hist:"Historia",geo:"Geografía",art:"Artes y letras",nat:"Naturaleza y cuerpo"},
-     hint:{math:"Números, lógica, formas",sci:"Materia, espacio, vida",hist:"Imperios, revoluciones, grandes fechas",geo:"Países, relieves, océanos",art:"Pintura, música, literatura",nat:"Animales, plantas, cuerpo humano"}}
+     autoNote:"El contenido añadido lo escribe Claude y puede contener errores: verifica lo importante. La actualización se hace al abrir la app, más o menos una vez al día.",
+     cat:{math:"Matemáticas",sci:"Ciencias",hist:"Historia",geo:"Geografía",art:"Artes y letras",nat:"Naturaleza y cuerpo",tech:"Tecnología","lang":"Idiomas"},
+     hint:{math:"Números, lógica, formas",sci:"Materia, espacio, vida",hist:"Imperios, revoluciones, grandes fechas",geo:"Países, relieves, océanos",art:"Pintura, música, literatura",nat:"Animales, plantas, cuerpo humano",tech:"Ordenadores, internet, mundo digital",lang:"Palabras, gramática, familias de lenguas"}}
 };
 var KEY = "savoirs-v1";
-var S = { lang: null, xp: 0, best: 0, known: {}, miss: {}, domains: [], auto: true, gen: { q: [], f: [], at: 0, tried: 0 } };
+var S = { lang: null, level: 0, xp: 0, best: 0, known: {}, miss: {}, domains: [], auto: false, gen: { q: [], f: [], at: 0, tried: 0 } };
 var R = null;           // current round
 var L = { order: [], pos: 0, cur: [] }; // learn pages
 var D = [];             // domains being edited in onboarding
@@ -584,11 +754,18 @@ function load() {
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 function T(k) { return UI[S.lang][k]; }
-function inCat(c) { return Q.filter(function (q) { return q.c === c; }); }
+function lvPool(arr, key, c) {
+  var L = S.level || 2, all = arr.filter(function (x) { return c === "mix" || x[key] === c; });
+  var own = all.filter(function (x) { return (x.l || 2) === L; });
+  if (own.length >= 5 || c === "mix" && own.length >= 8) return own;
+  return all.filter(function (x) { return Math.abs((x.l || 2) - L) <= 1; });
+}
+function LQ() { return lvPool(Q, "c", "mix"); }
+function inCat(c) { return lvPool(Q, "c", c); }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
 function pickRound(cat) {
-  var pool = cat === "mix" ? Q.slice() : inCat(cat);
+  var pool = cat === "mix" ? LQ() : inCat(cat);
   var n = Math.min(10, pool.length);
   var out = [];
   while (out.length < n && pool.length) {
@@ -611,24 +788,32 @@ function startRound(cat) {
 function answer(i) {
   if (R.done) return;
   var q = R.qs[R.i], ok = R.opts[R.i][i].ok;
-  R.done = true; R.pick = i; R.gain = 0;
+  clearTimeout(tm); R.done = true; R.pick = i; R.gain = 0;
   if (ok) {
     R.right++; R.streak++; R.bestStreak = Math.max(R.bestStreak, R.streak);
     var g = 10 + Math.min(R.streak - 1, 4) * 2; R.gain = g; R.xp += g; S.xp += g; S.known[q.id] = true;
     if (R.bestStreak > S.best) S.best = R.bestStreak;
     if (S.miss[q.id]) S.miss[q.id] = Math.max(0, S.miss[q.id] - 1);
   } else { R.streak = 0; S.known[q.id] = false; S.miss[q.id] = (S.miss[q.id] || 0) + 1; }
-  save(); render();
+  save(); render(true); autoNext();
 }
+function timeout() {
+  if (view !== "quiz" || !R || R.done) return;
+  var q = R.qs[R.i]; R.done = true; R.pick = -1; R.gain = 0; R.streak = 0; R.late = true;
+  S.known[q.id] = false; S.miss[q.id] = (S.miss[q.id] || 0) + 1; save(); render(true); autoNext();
+}
+var nt = null;
+function autoNext() { clearTimeout(nt); var r = R; nt = setTimeout(function () { if (view === "quiz" && R === r && r.done) next(); }, 1600); }
 function next() {
+  clearTimeout(nt);
   if (R.i + 1 >= R.qs.length) { view = "result"; render(); return; }
-  R.i++; R.done = false; R.pick = -1; render();
+  R.i++; R.done = false; R.pick = -1; R.late = false; render();
 }
 
 /* Faits : trois à la fois, pris dans les domaines choisis */
 function nextFacts() {
-  var mine = F.filter(function (f) { return S.domains.indexOf(f.d) >= 0; });
-  var pool = mine.length >= 3 ? mine : mine.concat(shuffle(F.filter(function (f) { return S.domains.indexOf(f.d) < 0; })));
+  var FL = lvPool(F, "d", "mix"), mine = FL.filter(function (f) { return S.domains.indexOf(f.d) >= 0; });
+  var pool = mine.length >= 3 ? mine : mine.concat(shuffle(FL.filter(function (f) { return S.domains.indexOf(f.d) < 0; })));
   if (!L.order.length || L.pos + 3 > L.order.length) { L.order = shuffle(pool); L.pos = 0; }
   L.cur = L.order.slice(L.pos, L.pos + 3); L.pos += 3;
 }
@@ -639,10 +824,10 @@ function rebuild() { Q = BASE_Q.concat(S.gen.q); F = BASE_F.concat(S.gen.f); }
 function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return c === "&" ? "&amp;" : c === "<" ? "&lt;" : "&gt;"; }); }
 function norm(s) { return String(s).toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, " ").trim(); }
 function okStr(s, min, max) { return typeof s === "string" && s.trim().length >= min && s.trim().length <= max; }
-var LG = ["fr", "en", "es"], MAXN = 150;
+var LG = ["fr", "en", "es"], MAXN = 600;
 function cleanQ(x, i) {
   if (!x || CATS.indexOf(x.c) < 0) return null;
-  var out = { id: "g" + Date.now().toString(36) + i, c: x.c, g: 1 };
+  var out = { id: "g" + Date.now().toString(36) + i, c: x.c, l: (x.l === 1 || x.l === 3) ? x.l : 2, g: 1 };
   for (var a = 0; a < 3; a++) {
     var d = x[LG[a]];
     if (!d || !okStr(d.q, 8, 220) || !okStr(d.e, 10, 400) || !Array.isArray(d.o) || d.o.length !== 4 || !Array.isArray(d.w) || d.w.length !== 3) return null;
@@ -655,7 +840,7 @@ function cleanQ(x, i) {
 }
 function cleanF(x) {
   if (!x || CATS.indexOf(x.d) < 0) return null;
-  var out = { d: x.d, g: 1 };
+  var out = { d: x.d, l: (x.l === 1 || x.l === 3) ? x.l : 2, g: 1 };
   for (var a = 0; a < 3; a++) { if (!okStr(x[LG[a]], 20, 420)) return null; out[LG[a]] = esc(x[LG[a]].trim()); }
   return out;
 }
@@ -665,14 +850,13 @@ function ingest(data) {
   F.forEach(function (f) { haveF[norm(f.fr).slice(0, 50)] = 1; });
   (Array.isArray(data && data.questions) ? data.questions : []).slice(0, 12).forEach(function (x, i) {
     var q = cleanQ(x, i); if (!q) return;
-    var k = norm(q.fr.q); if (have[k]) return; have[k] = 1; S.gen.q.push(q); nq++;
+    var k = norm(q.fr.q); if (have[k] || BASE_Q.length + S.gen.q.length >= MAXN) return; have[k] = 1; S.gen.q.push(q); nq++;
   });
   (Array.isArray(data && data.facts) ? data.facts : []).slice(0, 15).forEach(function (x) {
     var f = cleanF(x); if (!f) return;
-    var k = norm(f.fr).slice(0, 50); if (haveF[k]) return; haveF[k] = 1; S.gen.f.push(f); nf++;
+    var k = norm(f.fr).slice(0, 50); if (haveF[k] || BASE_F.length + S.gen.f.length >= MAXN) return; haveF[k] = 1; S.gen.f.push(f); nf++;
   });
-  // Plein ? On retire les plus anciens contenus générés pour faire de la place aux nouveaux.
-  S.gen.q = S.gen.q.slice(-Math.max(1, MAXN - BASE_Q.length)); S.gen.f = S.gen.f.slice(-Math.max(1, MAXN - BASE_F.length));
+  S.gen.q = S.gen.q.slice(0, Math.max(0, MAXN - BASE_Q.length)); S.gen.f = S.gen.f.slice(0, Math.max(0, MAXN - BASE_F.length));
   return nq + nf;
 }
 function buildPrompt() {
@@ -682,10 +866,11 @@ function buildPrompt() {
   return [
     'You write content for a general-knowledge learning app. Produce NEW content in French (fr), English (en) and Spanish (es); the three versions must say the same thing.',
     'Reply with ONLY one JSON object: {"questions": [...], "facts": [...]}.',
-    'Exactly 8 questions. Each question: {"c": domain code, "fr": X, "en": X, "es": X} where X = {"q": the question, "o": [4 options with the CORRECT one FIRST and 3 plausible but clearly wrong ones], "e": 1-2 sentences explaining the correct answer, "w": [3 strings, one per wrong option in the same order, each a true statement about what that option actually is or why it does not fit]}.',
-    'Exactly 12 facts. Each fact: {"d": domain code, "fr": text, "en": text, "es": text}: one or two sentences, surprising but true, that teach something.',
-    'Domain codes: math = mathematics, sci = science, hist = history, geo = geography, art = arts and literature, nat = nature and the human body.',
-    'Put about 70% of the items in these domains: ' + focus + '. Spread the rest over the other domains. Mix easy, medium and hard.',
+    'Exactly 8 questions. Each question: {"c": domain code, "l": level 1, 2 or 3, "fr": X, "en": X, "es": X} where X = {"q": the question, "o": [4 options with the CORRECT one FIRST and 3 plausible but clearly wrong ones], "e": 1-2 sentences explaining the correct answer, "w": [3 strings, one per wrong option in the same order, each a true statement about what that option actually is or why it does not fit]}.',
+    'Exactly 12 facts. Each fact: {"d": domain code, "l": level 1, 2 or 3, "fr": text, "en": text, "es": text}: one or two sentences, surprising but true, that teach something.',
+    'Domain codes: math = mathematics, sci = science, hist = history, geo = geography, art = arts and literature, nat = nature and the human body, tech = technology and the digital world, lang = languages, grammar and word origins.',
+    'Levels: 1 = school grades 1 to 6 (simple, concrete); 2 = grade 6 to 9 (CM2/6e to 3e, NS1); 3 = grade 10 and up (NS2 and above, hard, precise). The reader is at level ' + (S.level || 2) + ': make about 60% of the items level ' + (S.level || 2) + ' and the rest one level above or below.',
+    'Put about 70% of the items in these domains: ' + focus + '. Spread the rest over the other domains. Within each level, vary the difficulty a little.',
     'Rules: only well-established facts you are highly confident about; timeless (no recent events, no records or rankings that may have changed, no disputed claims); exactly one unambiguous correct answer per question; no figures you are unsure of; suitable for all ages; the options of one question must all differ and stay under 80 characters.',
     'Do not repeat or rephrase anything already in the app. Existing questions: ' + stems.join(' | '),
     'Existing facts (beginnings): ' + facts.join(' | ')
@@ -715,6 +900,7 @@ function initSample() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           domains: S.domains,
+          level: S.level || 2,
           stems: Q.map(function (q) { return q.fr.q.slice(0, 90); }).slice(-80),
           facts: F.map(function (f) { return f.fr.slice(0, 60); }).slice(-100)
         })
@@ -738,7 +924,7 @@ function autoBlock() {
   else if (genStatus === "denied") txt = T("autoDenied");
   else if (S.gen.at) txt = T("autoStat").replace("{q}", S.gen.q.length).replace("{f}", S.gen.f.length).replace("{t}", fmtTime(S.gen.at));
   else txt = T("autoOff");
-  var btn = (!busy && avail === "yes") ? '<button type="button" class="linkbtn" data-act="refill">' + (S.auto ? T("autoBtnNow") : T("autoBtnOn")) + '</button>' : "";
+  var btn = (!busy && avail === "yes" && (BASE_Q.length + S.gen.q.length < MAXN || BASE_F.length + S.gen.f.length < MAXN)) ? '<button type="button" class="linkbtn" data-act="refill">' + (S.auto ? T("autoBtnNow") : T("autoBtnOn")) + '</button>' : "";
   return '<section class="auto"><span class="label">' + T("autoLabel") + '</span><p>' + txt + '</p>' + btn + '<p class="small">' + T("autoNote") + '</p></section>';
 }
 
@@ -753,8 +939,9 @@ function onb() {
     var on = D.indexOf(c) >= 0;
     return '<button type="button" class="dom" data-act="dom" data-v="' + c + '" aria-pressed="' + on + '"><h3>' + T("cat")[c] + '</h3><span class="tick">' + (on ? "✓" : "") + '</span><span class="h">' + T("hint")[c] + '</span></button>';
   }).join("");
-  return head() + '<div><span class="label acc">' + T("onbLabel") + '</span><h2 class="title">' + T("onbTitle") + '</h2></div><p class="lead">' + T("onbSub") + '</p><div class="doms">' + rows + '</div>' +
-    '<button type="button" class="btn" data-act="savedom"' + (D.length ? "" : " disabled") + '>' + (fromHome ? T("save") : T("cont")) + '</button>';
+  var lv = [1, 2, 3].map(function (n) { return '<button type="button" class="lv" data-act="lvl" data-v="' + n + '" aria-pressed="' + (S.level === n) + '"><span><b>' + T("lv" + n) + '</b><small>' + T("lv" + n + "s") + '</small></span><em>' + TM[n] + T("sec").charAt(0) + '</em></button>'; }).join("");
+  return head() + '<div><span class="label acc">' + T("onbLabel") + '</span><h2 class="title">' + T("onbTitle") + '</h2></div><div class="col"><span class="label">' + T("lvT") + '</span><p class="lead">' + T("lvSub") + '</p><div class="lvls">' + lv + '</div></div><p class="lead">' + T("onbSub") + '</p><div class="doms">' + rows + '</div>' +
+    '<button type="button" class="btn" data-act="savedom"' + (D.length && S.level ? "" : " disabled") + '>' + (fromHome ? T("save") : T("cont")) + '</button>';
 }
 function home() {
   var lvl = Math.floor(S.xp / 100) + 1, pct = S.xp % 100;
@@ -766,12 +953,12 @@ function home() {
     var all = inCat(c), k = all.filter(function (q) { return S.known[q.id]; }).length;
     return '<button type="button" class="cat-row' + (S.domains.indexOf(c) >= 0 ? " mine" : "") + '" data-act="play" data-v="' + c + '"><h3>' + T("cat")[c] + '</h3><span class="n">' + k + '/' + all.length + ' ' + T("known") + '</span><div class="bar"><i style="width:' + (k / all.length * 100) + '%"></i></div></button>';
   }).join("");
-  var kAll = Q.filter(function (q) { return S.known[q.id]; }).length;
+  var kAll = LQ().filter(function (q) { return S.known[q.id]; }).length;
   var mine = S.domains.map(function (d) { return T("cat")[d]; }).join(" · ");
   return head() +
     '<button type="button" class="learn-cta" data-act="learn"><h2>' + T("learn") + '</h2><span>' + T("learnSub") + '</span></button>' +
     '<section class="stats"><div class="stats-row"><span>' + T("level") + ' <b>' + lvl + '</b></span><span><b>' + S.xp + '</b> ' + T("xp") + '</span><span>' + T("best") + ' <b>' + S.best + '</b></span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div></section>' +
-    '<section class="cats"><button type="button" class="cat-row mix" data-act="play" data-v="mix"><h3>' + T("mix") + '</h3><span class="n">' + kAll + '/' + Q.length + ' ' + T("known") + '</span><div class="bar"><i style="width:' + (kAll / Q.length * 100) + '%"></i></div></button>' + rows + '</section>' +
+    '<section class="cats"><button type="button" class="cat-row mix" data-act="play" data-v="mix"><h3>' + T("mix") + '</h3><span class="n">' + kAll + '/' + LQ().length + ' ' + T("known") + '</span><div class="bar"><i style="width:' + (kAll / Q.length * 100) + '%"></i></div></button>' + rows + '</section>' +
     autoBlock() +
     '<div><span class="label">' + T("mine") + '</span><p>' + mine + '</p><button type="button" class="linkbtn" data-act="edit">' + T("edit") + '</button></div>' +
     '<p class="soon">' + T("soon") + '</p>';
@@ -790,12 +977,14 @@ function quiz() {
   var opts = R.opts[R.i].map(function (o, i) {
     var cls = "opt";
     if (R.done) cls += o.ok ? " ok" : (i === R.pick ? " ko" : "");
-    return '<button type="button" class="' + cls + '" data-act="ans" data-v="' + i + '"' + (R.done ? " disabled" : "") + '><span class="k">' + letters[i] + '</span><span class="ot"><span class="t">' + o.t + '</span>' + (R.done ? '<span class="note">' + o.n + '</span>' : "") + '</span></button>';
+    var fold = R.done && !o.ok && i !== R.pick;
+    var btn = '<button type="button" class="' + cls + '" data-act="ans" data-v="' + i + '"' + (R.done ? " disabled" : "") + '><span class="k">' + letters[i] + '</span><span class="ot"><span class="t">' + o.t + '</span>' + (R.done && !fold && o.n ? '<span class="note">' + o.n + '</span>' : "") + '</span></button>';
+    return btn;
   }).join("");
-  var good = R.done && R.opts[R.i][R.pick].ok;
-  var banner = R.done ? '<div class="fb ' + (good ? "ok" : "ko") + '" role="status"><h3>' + (good ? T("ok") : T("ko")) + '</h3>' + (good ? '<span>+' + R.gain + ' ' + T("xp") + '</span>' : "") + '</div>' : "";
-  var nb = R.done ? '<div class="nextbar"><button type="button" class="btn" data-act="next">' + (R.i + 1 >= R.qs.length ? T("finish") : T("next")) + '</button></div>' : "";
-  return '<div class="qhead"><button type="button" class="x" data-act="home" aria-label="' + T("quit") + '">×</button><div class="bar"><i style="width:' + (R.i / R.qs.length * 100) + '%"></i></div><span class="qcount">' + (R.i + 1) + '/' + R.qs.length + '</span></div>' +
+  var good = R.done && R.pick >= 0 && R.opts[R.i][R.pick].ok;
+  var banner = R.done ? '<div class="fb ' + (good ? "ok" : "ko") + '" role="status"><h3>' + (good ? T("ok") : R.pick < 0 ? T("to") : T("ko")) + '</h3>' + (good ? '<span>+' + R.gain + ' ' + T("xp") + '</span>' : "") + '</div>' : "";
+  var nb = "";
+  return '<div class="qhead"><button type="button" class="x" data-act="home" aria-label="' + T("quit") + '">×</button><div class="bar"><i style="width:' + (R.i / R.qs.length * 100) + '%"></i></div><span class="qcount">' + (R.i + 1) + '/' + R.qs.length + '</span></div>' + (R.done ? '' : '<div class="tbar" aria-hidden="true"><i style="animation-duration:' + TM[S.level || 2] + 's"></i></div>') +
     '<span class="label">' + T("cat")[q.c] + (q.g ? ' · ' + T("ai") : '') + '</span><h2 class="qtext">' + d.q + '</h2>' + banner + '<div class="opts">' + opts + '</div>' + nb;
 }
 function result() {
@@ -809,21 +998,25 @@ function render(keepScroll) {
   var el = document.getElementById("app");
   el.innerHTML = view === "home" ? home() : view === "quiz" ? quiz() : view === "result" ? result() : view === "learn" ? learn() : onb();
   if (!keepScroll) window.scrollTo(0, 0);
+  clearTimeout(tm);
+  if (view === "quiz" && R && !R.done) tm = setTimeout(timeout, TM[S.level || 2] * 1000);
 }
 document.getElementById("app").addEventListener("click", function (e) {
   var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
   var a = b.getAttribute("data-act"), v = b.getAttribute("data-v");
   if (a === "lang") { S.lang = v; save(); if (view === "quiz" || view === "result") view = "home"; render(true); }
+  else if (a === "why") { var nt = b.nextElementSibling, open = nt.hidden; nt.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); }
   else if (a === "play") startRound(v);
   else if (a === "ans") answer(+v);
   else if (a === "next") next();
-  else if (a === "home") { view = "home"; render(); }
+  else if (a === "home") { clearTimeout(nt); view = "home"; render(); }
   else if (a === "learn") { L.order = []; nextFacts(); view = "learn"; render(); }
   else if (a === "more") { nextFacts(); render(); }
   else if (a === "refill") { S.auto = true; save(); refill(); }
   else if (a === "edit") { D = S.domains.slice(); fromHome = true; view = "onb"; render(); }
+  else if (a === "lvl") { S.level = +v; save(); render(true); }
   else if (a === "dom") { var i = D.indexOf(v); if (i >= 0) D.splice(i, 1); else D.push(v); render(true); }
-  else if (a === "savedom") { S.domains = D.slice(); save(); L.order = []; fromHome = false; view = "home"; render(); if (avail === "yes" && autoDue()) refill(); }
+  else if (a === "savedom") { S.domains = D.slice(); save(); L.order = []; fromHome = false; view = "home"; render(); }
 });
 load(); render(); initSample();
 </script>
