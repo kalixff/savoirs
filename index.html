@@ -1,129 +1,37 @@
-<!doctype html><html lang="fr"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Savoirs</title>
-<meta name="description" content="Apprends quelque chose à chaque partie : quiz et faits surprenants en français, anglais et espagnol.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap">
-<style>
-/* Layout: one narrow column, phone first. Onboarding -> home (learn, stats, categories) -> learn / quiz / result. */
-:root {
-  --bg: #F2F4F8; --surface: #FFFFFF; --fg: #10182B; --muted: #5B6578; --line: #DCE1EA;
-  --accent: #2B44E0; --accent-fg: #FFFFFF; --amber: #A85F00;
-  --good: #0F7A57; --good-bg: #E1F4EC; --bad: #B3261E; --bad-bg: #FBE7E5;
-  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0C1220; --surface: #151D31; --fg: #E9EDF7; --muted: #9AA5BD; --line: #26314B;
-    --accent: #8A9DFF; --accent-fg: #0C1220; --amber: #F0B35A;
-    --good: #4FD1A0; --good-bg: #11322A; --bad: #FF8A80; --bad-bg: #3A1B1D; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0C1220; --surface: #151D31; --fg: #E9EDF7; --muted: #9AA5BD; --line: #26314B;
-  --accent: #8A9DFF; --accent-fg: #0C1220; --amber: #F0B35A;
-  --good: #4FD1A0; --good-bg: #11322A; --bad: #FF8A80; --bad-bg: #3A1B1D; color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--fg); font: 400 16px/1.5 var(--font-body);
-  padding-block: 20px 40px; padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px)); min-height: 100vh;
-}
-#app { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; min-height: calc(100vh - 60px); }
-h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
-p { margin: 0; }
-button { font: inherit; color: inherit; cursor: pointer; }
-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.brand { font-size: 2.1rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
-.tag { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
-.langs { display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); }
-.langs button { border: 0; background: transparent; padding: 6px 11px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; color: var(--muted); }
-.langs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
-.label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.label.acc { color: var(--accent); }
-.learn-cta { display: flex; flex-direction: column; gap: 6px; text-align: left; width: 100%; background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 14px; padding: 18px; }
-.learn-cta h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.learn-cta h2::after { content: "→"; flex: none; }
-.learn-cta span { opacity: 0.88; font-size: 0.95rem; }
-.stats { display: flex; flex-direction: column; gap: 8px; }
-.stats-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
-.stats-row b { font-family: var(--font-display); font-size: 1.15rem; }
-.bar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--muted) 28%, transparent); overflow: hidden; }
-.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
-.cats { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.cat-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 14px 4px; }
-.cat-row:hover { background: var(--surface); }
-.cat-row h3 { font-size: 1.15rem; font-weight: 500; }
-.cat-row .n { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
-.cat-row .bar { grid-column: 1 / -1; height: 8px; }
-.cat-row.mix h3 { color: var(--accent); font-weight: 700; }
-.cat-row.mine h3::after { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: 8px; vertical-align: middle; }
-.linkbtn { background: transparent; border: 0; color: var(--accent); font-weight: 600; padding: 6px 0; text-align: left; align-self: flex-start; }
-.soon { color: var(--muted); font-size: 0.85rem; border: 1px dashed var(--line); border-radius: 12px; padding: 12px 14px; }
-.qhead { display: flex; align-items: center; gap: 12px; }
-.x { border: 1px solid var(--line); background: var(--surface); width: 40px; height: 40px; border-radius: 50%; font-size: 1.1rem; line-height: 1; flex: none; }
-.qhead .bar { flex: 1; }
-.qcount { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; flex: none; }
-.qtext { font-size: 1.6rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; }
-.opts { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: center; }
-.optw { display: flex; flex-direction: column; }
-.optw .linkbtn { padding: 8px 14px 0; font-size: 0.92rem; }
-.optw .why-note { padding: 6px 14px 0; font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
-.opt { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; min-height: 56px; width: 100%; }
-.opt .k { font-family: var(--font-display); font-weight: 700; color: var(--muted); }
-.opt .ot { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.opt .t { font-weight: 500; }
-.opt .note { font-size: 0.92rem; color: var(--muted); line-height: 1.4; }
-.opt:not(:disabled):hover { border-color: var(--accent); }
-.opt:disabled { cursor: default; color: var(--fg); }
-.opt.ok { border-color: var(--good); background: var(--good-bg); }
-.opt.ok .note { color: var(--fg); }
-.opt.ko { border-color: var(--bad); background: var(--bad-bg); }
-.opt.ko .note { color: var(--fg); }
-.fb { border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-.fb.ok { background: var(--good-bg); } .fb.ko { background: var(--bad-bg); }
-.fb h3 { font-size: 1rem; }
-.fb.ok h3::before { content: "✓ "; } .fb.ko h3::before { content: "✕ "; } .fb.ok h3 { color: var(--good); } .fb.ko h3 { color: var(--bad); }
-.fb span { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--good); }
-.nextbar { position: sticky; bottom: 0; background: var(--bg); padding-block: 12px; margin-top: auto; }
-.btn { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 12px; padding: 14px 18px; font-weight: 600; font-size: 1rem; width: 100%; }
-.tbar { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--muted) 28%, transparent); overflow: hidden; }
-.tbar > i { display: block; height: 100%; width: 100%; background: var(--amber); border-radius: 99px; transform-origin: left; animation: tshrink linear forwards; }
-@keyframes tshrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-.lvls { display: flex; flex-direction: column; gap: 8px; }
-.lv { display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; width: 100%; }
-.lv[aria-pressed="true"] { border-color: var(--accent); }
-.lv b { font-family: var(--font-display); font-size: 1.05rem; } .lv small { display: block; color: var(--muted); font-size: 0.85rem; } .lv em { font-style: normal; font-variant-numeric: tabular-nums; color: var(--amber); font-weight: 600; }
-.btn:disabled { opacity: 0.4; cursor: default; }
-.btn.ghost { background: transparent; color: var(--fg); border: 1.5px solid var(--line); }
-.result { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
-.big { font-family: var(--font-display); font-size: 5rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.big small { font-size: 2rem; color: var(--muted); font-weight: 500; }
-.chips { display: flex; gap: 8px; flex-wrap: wrap; }
-.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-.chip.streak { color: var(--amber); }
-.col { display: flex; flex-direction: column; gap: 10px; width: 100%; }
-.title { font-size: 1.9rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
-.lead { color: var(--muted); max-width: 52ch; }
-.facts { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.facts article { display: flex; flex-direction: column; gap: 8px; padding: 18px 2px; border-bottom: 1px solid var(--line); }
-.facts p { font-size: 1.08rem; line-height: 1.5; max-width: 60ch; }
-.doms { display: flex; flex-direction: column; gap: 10px; }
-.dom { display: grid; grid-template-columns: 1fr 30px; gap: 2px 12px; align-items: center; text-align: left; background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; width: 100%; }
-.dom h3 { font-size: 1.15rem; font-weight: 600; }
-.dom span.h { grid-column: 1; color: var(--muted); font-size: 0.9rem; }
-.dom .tick { grid-column: 2; grid-row: 1 / span 2; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; font-size: 0.85rem; color: var(--accent-fg); }
-.dom[aria-pressed="true"] { border-color: var(--accent); }
-.dom[aria-pressed="true"] .tick { background: var(--accent); border-color: var(--accent); }
-.auto { display: flex; flex-direction: column; gap: 8px; }
-.small { font-size: 0.85rem; color: var(--muted); max-width: 60ch; }
-@media (prefers-reduced-motion: no-preference) { .bar > i { transition: width .35s ease; } }
-</style>
-
-<div id="app"></div>
-
-<script>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Savoirs</title>
+<meta name="description" content="Savoirs : développe et teste tes connaissances en français, anglais et espagnol. Quiz par domaine, faits surprenants, thème clair et sombre.">
+<meta name="theme-color" content="#2B44E0"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap"><style>:root{--bg:#F3F5FA;--surface:#fff;--fg:#10182B;--muted:#5B6578;--line:#DCE1EA;--accent:#2B44E0;--accent-fg:#fff;--amber:#A85F00;--good:#0F7A57;--good-bg:#E1F4EC;--bad:#B3261E;--bad-bg:#FBE7E5;--shadow:0 6px 24px rgba(16,24,43,.08);--g2:#7B5CFF;--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:"Figtree",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0B1020;--surface:#151D31;--fg:#E9EDF7;--muted:#9AA5BD;--line:#26314B;--accent:#8A9DFF;--accent-fg:#0B1020;--amber:#F0B35A;--good:#4FD1A0;--good-bg:#11322A;--bad:#FF8A80;--bad-bg:#3A1B1D;--shadow:0 6px 24px rgba(0,0,0,.35);--g2:#B49CFF;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0B1020;--surface:#151D31;--fg:#E9EDF7;--muted:#9AA5BD;--line:#26314B;--accent:#8A9DFF;--accent-fg:#0B1020;--amber:#F0B35A;--good:#4FD1A0;--good-bg:#11322A;--bad:#FF8A80;--bad-bg:#3A1B1D;--shadow:0 6px 24px rgba(0,0,0,.35);--g2:#B49CFF;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0)}html{height:100%;scroll-padding-top:env(safe-area-inset-top,0)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--fb);padding:18px max(16px,env(safe-area-inset-right,0)) calc(36px + env(safe-area-inset-bottom,0)) max(16px,env(safe-area-inset-left,0));min-height:100%;transition:background .25s,color .25s}
+#app{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:18px;min-height:calc(100vh - 60px)}
+h1,h2,h3{font-family:var(--fd);margin:0;text-wrap:balance}p{margin:0}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.brand{font-size:2.2rem;font-weight:700;letter-spacing:-.03em;line-height:1;background:linear-gradient(90deg,var(--accent),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}.tag{color:var(--muted);font-size:.93rem;margin-top:5px}
+.tools{display:flex;gap:8px;align-items:center}.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.05rem;display:grid;place-items:center;box-shadow:var(--shadow)}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}.langs button{border:0;background:none;padding:5px 9px;border-radius:999px;font-weight:600;font-size:.75rem;letter-spacing:.06em;color:var(--muted)}.langs button[aria-pressed=true]{background:var(--accent);color:var(--accent-fg)}
+.label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.label.acc{color:var(--accent)}
+.hero{display:flex;flex-direction:column;gap:6px}.hero h2{font-size:1.45rem}.pill{display:inline-flex;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.88rem;font-variant-numeric:tabular-nums;box-shadow:var(--shadow)}
+.menus{display:grid;gap:14px}.menu{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;text-align:left;width:100%;border:0;border-radius:20px;padding:22px 20px;min-height:132px;color:#fff;box-shadow:var(--shadow);transition:transform .15s}.menu:active{transform:scale(.98)}.menu.m1{background:linear-gradient(135deg,#2B44E0,#6A4DFF)}.menu.m2{background:linear-gradient(135deg,#0F7A57,#1B9E8A)}
+.menu .em{font-size:2rem;line-height:1}.menu h2{font-size:1.4rem;letter-spacing:-.01em}.menu span.s{opacity:.9;font-size:.93rem}.menu::after{content:"→";position:absolute;right:18px;top:18px;font-size:1.3rem;opacity:.9}
+.stats{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}.stats-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.stats-row b{font-family:var(--fd);font-size:1.15rem}
+.bar{height:9px;border-radius:99px;background:color-mix(in srgb,var(--muted) 25%,transparent);overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--g2));border-radius:99px}
+.cats{display:grid;gap:10px}.cat{display:grid;grid-template-columns:44px 1fr auto;gap:2px 12px;align-items:center;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);transition:border-color .15s}.cat:not(:disabled):hover{border-color:var(--accent)}.cat .ic{grid-row:1/span2;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.4rem;background:color-mix(in srgb,var(--accent) 12%,transparent)}.cat h3{font-size:1.08rem;font-weight:600}.cat .n{color:var(--muted);font-size:.82rem}.cat .st{grid-row:1/span2;font-size:.8rem;font-weight:600;color:var(--accent)}.cat .bar{grid-column:2/-1;height:6px}
+.cat:disabled{cursor:default;opacity:.7}.cat.done{border-color:var(--good);background:var(--good-bg)}.cat.done .st{color:var(--good)}.cat.done .ic{background:var(--good);color:#fff}
+.banner{background:var(--good-bg);color:var(--fg);border:1px solid var(--good);border-radius:14px;padding:12px 14px;font-size:.95rem}.note{font-size:.88rem;color:var(--muted)}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:600;padding:6px 0;text-align:left;align-self:flex-start}.small{font-size:.85rem;color:var(--muted)}.auto{display:flex;flex-direction:column;gap:8px}
+.qhead{display:flex;align-items:center;gap:12px}.x{border:1px solid var(--line);background:var(--surface);width:40px;height:40px;border-radius:50%;font-size:1.1rem;flex:none}.qhead .bar{flex:1;height:10px}.qcount{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.9rem}
+.qtext{font-size:1.55rem;font-weight:600;line-height:1.2;letter-spacing:-.01em}.opts{display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;min-height:58px;width:100%;box-shadow:var(--shadow);animation:up .3s both}.opt .k{font-family:var(--fd);font-weight:700;color:var(--accent)}.opt .t{font-weight:500}.opt .nt{display:block;font-size:.9rem;color:var(--muted);margin-top:6px;line-height:1.4}.opt:not(:disabled):hover{border-color:var(--accent)}.opt:disabled{cursor:default;color:var(--fg)}.opt.ok{border-color:var(--good);background:var(--good-bg)}.opt.ko{border-color:var(--bad);background:var(--bad-bg)}.opt.ok .nt,.opt.ko .nt{color:var(--fg)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.fb{border-radius:12px;padding:9px 13px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}.fb.ok{background:var(--good-bg)}.fb.ko{background:var(--bad-bg)}.fb h3{font-size:1rem}.fb.ok h3{color:var(--good)}.fb.ko h3{color:var(--bad)}.fb.ok h3::before{content:"✓ "}.fb.ko h3::before{content:"✕ "}.fb span{font-weight:600;color:var(--good)}
+.tbar{height:6px;border-radius:99px;background:color-mix(in srgb,var(--muted) 25%,transparent);overflow:hidden}.tbar>i{display:block;height:100%;background:var(--amber);border-radius:99px;transform-origin:left;transform:scaleX(1);transition:transform linear}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:14px;padding:15px 18px;font-weight:600;font-size:1rem;width:100%}.btn:disabled{opacity:.4;cursor:default}.btn.ghost{background:none;color:var(--fg);border:1.5px solid var(--line)}
+.lvls,.doms{display:flex;flex-direction:column;gap:8px}.lv,.dom{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:13px 14px;width:100%}.lv[aria-pressed=true],.dom[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}.lv small,.dom .h{display:block;color:var(--muted);font-size:.85rem}.lv em{font-style:normal;color:var(--amber);font-weight:600}.dom h3{font-size:1.1rem}.tick{flex:none;width:30px;height:30px;border-radius:50%;border:2.5px solid var(--muted);display:grid;place-items:center;color:var(--accent-fg);font-weight:700}.dom[aria-pressed=true] .tick{background:var(--accent);border-color:var(--accent)}
+.result{display:flex;flex-direction:column;gap:16px;align-items:flex-start}.big{font-family:var(--fd);font-size:5rem;font-weight:700;line-height:1;letter-spacing:-.03em}.big small{font-size:2rem;color:var(--muted);font-weight:500}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.9rem}.col{display:flex;flex-direction:column;gap:10px;width:100%}
+.title{font-size:1.8rem;font-weight:700;line-height:1.1;letter-spacing:-.02em}.lead{color:var(--muted)}.facts{display:grid;gap:12px}.facts article{display:flex;flex-direction:column;gap:8px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);animation:up .35s both}.facts p{font-size:1.05rem}.src{font-size:.85rem!important;color:var(--muted);word-break:break-word}.src a{color:var(--accent);font-weight:500}.facts article.ok{border-left:4px solid var(--good)}.facts article.ko{border-left:4px solid var(--bad)}.facts article .small{font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.opt,.facts article,.wel .logo,.wel h1,.wel p,.wel .pts,.wel .btn{animation:none!important}}
+.wel{flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-block:24px}.wel .logo{width:84px;height:84px;border-radius:26px;display:grid;place-items:center;font-size:2.6rem;background:linear-gradient(135deg,var(--accent),var(--g2));box-shadow:var(--shadow);animation:up .5s both}.wel h1{font-size:3.4rem;line-height:1;letter-spacing:-.04em}.wel h1,.wel p,.wel .pts,.wel .btn{animation:up .6s both}.wel p{font-size:1.15rem;color:var(--muted);animation-delay:.1s}.pts{display:grid;gap:10px;animation-delay:.2s!important}.pts div{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pts b{font-size:1.4rem}.wel .btn{animation-delay:.3s;font-size:1.1rem;padding:17px}
+</style></head><body><div id="app"></div><script>
 // ====== Configuration (fonction Supabase qui génère le contenu avec Gemini) ======
 var SUPABASE_URL = "https://xzuugylpywshwffnhuqc.supabase.co";
 var SAVOIRS_SLUG = "savoir";
@@ -682,8 +590,90 @@ A("xla8",2,"lang",["Combien de lettres compte l'alphabet français ?","26","24",
 A("xla9",3,"lang",["Quelle langue a donné le mot « algèbre » au français ?","L'arabe","Le latin","Le grec","Le persan","« Algèbre » vient de l'arabe al-jabr, utilisé par al-Khwarizmi au IXe siècle."],["From which language does the English word “algebra” come?","Arabic","Latin","Greek","Persian","“Algebra” comes from Arabic al-jabr, used by al-Khwarizmi in the 9th century."],["¿De qué lengua viene la palabra «álgebra»?","Del árabe","Del latín","Del griego","Del persa","«Álgebra» viene del árabe al-jabr, usado por al-Juarismi en el siglo IX."]);
 A("xla10",1,"lang",["Comment dit-on « merci » en espagnol ?","Gracias","Hola","Adiós","Por favor","« Gracias » veut dire merci en espagnol."],["How do you say “thank you” in French?","Merci","Bonjour","Au revoir","Pardon","« Merci » signifie thank you en français."],["¿Cómo se dice «gracias» en inglés?","Thank you","Hello","Goodbye","Please","«Thank you» significa gracias en inglés."]);
 
+
+A("z1",1,"hist",["Qui fut le premier président des États-Unis ?","George Washington","Abraham Lincoln","Thomas Jefferson","John Adams","Washington dirige le pays de 1789 à 1797."],["Who was the first president of the United States?","George Washington","Abraham Lincoln","Thomas Jefferson","John Adams","Washington led the country from 1789 to 1797."],["¿Quién fue el primer presidente de Estados Unidos?","George Washington","Abraham Lincoln","Thomas Jefferson","John Adams","Washington dirigió el país de 1789 a 1797."]);
+A("z2",3,"hist",["Quel traité met fin à la Première Guerre mondiale avec l'Allemagne ?","Le traité de Versailles","Le traité de Rome","Le traité de Westphalie","Le traité de Tordesillas","Le traité de Versailles est signé en 1919."],["Which treaty ended the First World War with Germany?","The Treaty of Versailles","The Treaty of Rome","The Peace of Westphalia","The Treaty of Tordesillas","The Treaty of Versailles was signed in 1919."],["¿Qué tratado puso fin a la Primera Guerra Mundial con Alemania?","El Tratado de Versalles","El Tratado de Roma","La Paz de Westfalia","El Tratado de Tordesillas","El Tratado de Versalles se firmó en 1919."]);
+A("z3",1,"geo",["Sur quel continent se trouve l'Égypte ?","L'Afrique","L'Asie","L'Europe","L'Amérique du Sud","L'Égypte est située dans le nord-est de l'Afrique."],["On which continent is Egypt?","Africa","Asia","Europe","South America","Egypt is in the north-east of Africa."],["¿En qué continente está Egipto?","África","Asia","Europa","América del Sur","Egipto está en el noreste de África."]);
+A("z4",2,"geo",["Quel fleuve traverse Paris ?","La Seine","La Loire","Le Rhône","La Garonne","La Seine traverse Paris avant de se jeter dans la Manche."],["Which river flows through Paris?","The Seine","The Loire","The Rhône","The Garonne","The Seine flows through Paris before reaching the English Channel."],["¿Qué río atraviesa París?","El Sena","El Loira","El Ródano","El Garona","El Sena atraviesa París antes de desembocar en el Canal de la Mancha."]);
+A("z5",1,"sci",["Combien de planètes compte le système solaire ?","Huit","Neuf","Sept","Dix","Il y en a huit depuis que Pluton est classée planète naine, en 2006."],["How many planets are in the solar system?","Eight","Nine","Seven","Ten","There are eight since Pluto was reclassified as a dwarf planet in 2006."],["¿Cuántos planetas tiene el sistema solar?","Ocho","Nueve","Siete","Diez","Hay ocho desde que Plutón pasó a ser planeta enano en 2006."]);
+A("z6",2,"sci",["Quelle est la formule chimique de l'eau ?","H2O","CO2","O2","NaCl","Une molécule d'eau contient deux atomes d'hydrogène et un d'oxygène."],["What is the chemical formula of water?","H2O","CO2","O2","NaCl","A water molecule has two hydrogen atoms and one oxygen atom."],["¿Cuál es la fórmula química del agua?","H2O","CO2","O2","NaCl","Una molécula de agua tiene dos átomos de hidrógeno y uno de oxígeno."]);
+A("z7",1,"math",["Combien font 7 × 8 ?","56","54","48","63","7 × 8 = 56."],["What is 7 × 8?","56","54","48","63","7 × 8 = 56."],["¿Cuánto es 7 × 8?","56","54","48","63","7 × 8 = 56."]);
+A("z8",2,"math",["Quelle est la somme des angles d'un triangle ?","180°","90°","360°","270°","Dans un triangle plan, les trois angles font toujours 180°."],["What is the sum of the angles of a triangle?","180°","90°","360°","270°","In a flat triangle, the three angles always add up to 180°."],["¿Cuánto suman los ángulos de un triángulo?","180°","90°","360°","270°","En un triángulo plano, los tres ángulos suman siempre 180°."]);
+A("z9",2,"art",["Qui a peint la Joconde ?","Léonard de Vinci","Michel-Ange","Raphaël","Botticelli","Léonard de Vinci a peint la Joconde au début du XVIe siècle ; elle est exposée au Louvre."],["Who painted the Mona Lisa?","Leonardo da Vinci","Michelangelo","Raphael","Botticelli","Leonardo painted it in the early 16th century; it hangs in the Louvre."],["¿Quién pintó la Mona Lisa?","Leonardo da Vinci","Miguel Ángel","Rafael","Botticelli","Leonardo la pintó a principios del siglo XVI; se expone en el Louvre."]);
+A("z10",3,"art",["Qui a écrit « Les Misérables » ?","Victor Hugo","Émile Zola","Honoré de Balzac","Gustave Flaubert","Victor Hugo publie Les Misérables en 1862."],["Who wrote “Les Misérables”?","Victor Hugo","Émile Zola","Honoré de Balzac","Gustave Flaubert","Victor Hugo published Les Misérables in 1862."],["¿Quién escribió «Los miserables»?","Victor Hugo","Émile Zola","Honoré de Balzac","Gustave Flaubert","Victor Hugo publicó Los miserables en 1862."]);
+A("z11",1,"nat",["Quel est le plus grand animal terrestre ?","L'éléphant d'Afrique","La girafe","Le rhinocéros","L'hippopotame","L'éléphant d'Afrique est le plus lourd des animaux terrestres."],["What is the largest land animal?","The African elephant","The giraffe","The rhinoceros","The hippopotamus","The African elephant is the heaviest land animal."],["¿Cuál es el animal terrestre más grande?","El elefante africano","La jirafa","El rinoceronte","El hipopótamo","El elefante africano es el animal terrestre más pesado."]);
+A("z12",2,"nat",["Quel organe pompe le sang dans le corps ?","Le cœur","Le foie","Les poumons","Le rein","Le cœur envoie le sang dans tout le corps grâce à ses battements."],["Which organ pumps blood around the body?","The heart","The liver","The lungs","The kidney","The heart sends blood around the body with each beat."],["¿Qué órgano bombea la sangre por el cuerpo?","El corazón","El hígado","Los pulmones","El riñón","El corazón envía la sangre a todo el cuerpo con cada latido."]);
+A("z13",2,"tech",["Que signifie « USB » ?","Universal Serial Bus","Unified System Base","United Serial Box","Universal Storage Block","USB veut dire « bus série universel » : une norme de connexion."],["What does “USB” stand for?","Universal Serial Bus","Unified System Base","United Serial Box","Universal Storage Block","USB stands for Universal Serial Bus, a connection standard."],["¿Qué significa «USB»?","Universal Serial Bus","Unified System Base","United Serial Box","Universal Storage Block","USB significa «bus serie universal», un estándar de conexión."]);
+A("z14",3,"tech",["Quel langage décrit la structure des pages web ?","HTML","Python","SQL","C++","HTML décrit la structure d'une page ; le CSS en règle l'apparence."],["Which language describes the structure of web pages?","HTML","Python","SQL","C++","HTML describes a page's structure; CSS controls its appearance."],["¿Qué lenguaje describe la estructura de las páginas web?","HTML","Python","SQL","C++","HTML describe la estructura de una página; CSS controla su aspecto."]);
+A("z15",2,"lang",["Quelle langue compte le plus de locuteurs natifs ?","Le mandarin","L'anglais","L'espagnol","Le français","Le mandarin est la langue maternelle du plus grand nombre de personnes."],["Which language has the most native speakers?","Mandarin Chinese","English","Spanish","French","Mandarin is the mother tongue of the largest number of people."],["¿Qué lengua tiene más hablantes nativos?","El mandarín","El inglés","El español","El francés","El mandarín es la lengua materna del mayor número de personas."]);
+A("z16",3,"lang",["De quelle langue vient le mot « café » ?","De l'arabe","Du latin","Du grec","Du chinois","« Café » vient de l'arabe qahwa, par le turc puis l'italien."],["Which language does the word “coffee” ultimately come from?","Arabic","Latin","Greek","Chinese","“Coffee” traces back to Arabic qahwa, via Turkish and Italian."],["¿De qué lengua viene la palabra «café»?","Del árabe","Del latín","Del griego","Del chino","«Café» viene del árabe qahwa, a través del turco y el italiano."]);
+
+BASE_F.push(
+ {d:"hist",l:2,fr:"Les pyramides de Gizeh ont plus de 4 500 ans : elles ont été bâties sous l'Ancien Empire égyptien.",en:"The pyramids of Giza are more than 4,500 years old: they were built during Egypt's Old Kingdom.",es:"Las pirámides de Guiza tienen más de 4 500 años: se construyeron durante el Imperio Antiguo de Egipto."},
+ {d:"hist",l:2,fr:"L'imprimerie à caractères mobiles de Gutenberg apparaît en Europe vers 1450 et accélère la diffusion des livres.",en:"Gutenberg's movable-type printing press appeared in Europe around 1450 and sped up the spread of books.",es:"La imprenta de tipos móviles de Gutenberg aparece en Europa hacia 1450 y acelera la difusión de los libros."},
+ {d:"hist",l:3,fr:"La Magna Carta, signée en Angleterre en 1215, limite pour la première fois de façon durable le pouvoir du roi.",en:"The Magna Carta, signed in England in 1215, was an early and lasting limit on the king's power.",es:"La Carta Magna, firmada en Inglaterra en 1215, fue un límite temprano y duradero al poder del rey."},
+ {d:"hist",l:1,fr:"Le mur de Berlin est tombé le 9 novembre 1989, ce qui a ouvert la voie à la réunification de l'Allemagne.",en:"The Berlin Wall fell on 9 November 1989, paving the way for German reunification.",es:"El Muro de Berlín cayó el 9 de noviembre de 1989 y abrió el camino a la reunificación alemana."},
+ {d:"geo",l:2,fr:"Le Sahara est le plus grand désert chaud du monde : sa superficie est comparable à celle des États-Unis.",en:"The Sahara is the world's largest hot desert, with an area comparable to that of the United States.",es:"El Sahara es el mayor desierto cálido del mundo, con una superficie comparable a la de Estados Unidos."},
+ {d:"geo",l:2,fr:"L'Amazone est le fleuve qui a le plus gros débit au monde : il déverse beaucoup plus d'eau que n'importe quel autre.",en:"The Amazon is the river with the greatest flow in the world, carrying far more water than any other.",es:"El Amazonas es el río de mayor caudal del mundo y arrastra mucha más agua que cualquier otro."},
+ {d:"geo",l:1,fr:"Le mont Everest, dans l'Himalaya, culmine à environ 8 850 mètres : c'est le plus haut sommet au-dessus du niveau de la mer.",en:"Mount Everest, in the Himalayas, rises to about 8,850 metres, the highest point above sea level.",es:"El monte Everest, en el Himalaya, alcanza unos 8 850 metros: es la cima más alta sobre el nivel del mar."},
+ {d:"geo",l:1,fr:"La Russie est le plus grand pays du monde par sa superficie et s'étend sur l'Europe et l'Asie.",en:"Russia is the largest country in the world by area and spans both Europe and Asia.",es:"Rusia es el país más grande del mundo por superficie y se extiende por Europa y Asia."},
+ {d:"art",l:2,fr:"Les peintures de la grotte de Lascaux, en Dordogne, ont plus de 17 000 ans.",en:"The paintings in the Lascaux cave in Dordogne, France, are more than 17,000 years old.",es:"Las pinturas de la cueva de Lascaux, en Dordoña, tienen más de 17 000 años."},
+ {d:"art",l:2,fr:"Beethoven a composé une grande partie de ses œuvres tardives alors qu'il était presque complètement sourd.",en:"Beethoven composed much of his late work while almost completely deaf.",es:"Beethoven compuso gran parte de sus obras tardías cuando estaba casi completamente sordo."},
+ {d:"art",l:3,fr:"Pablo Picasso et Georges Braque sont à l'origine du cubisme, né au début du XXe siècle.",en:"Pablo Picasso and Georges Braque were behind Cubism, which emerged in the early 20th century.",es:"Pablo Picasso y Georges Braque están en el origen del cubismo, nacido a principios del siglo XX."},
+ {d:"art",l:1,fr:"Le Louvre, à Paris, est l'un des musées les plus visités du monde et abrite la Joconde.",en:"The Louvre in Paris is one of the most visited museums in the world and houses the Mona Lisa.",es:"El Louvre, en París, es uno de los museos más visitados del mundo y alberga la Mona Lisa."},
+ {d:"art",l:2,fr:"William Shakespeare a écrit plus de trente pièces de théâtre, dont Hamlet et Roméo et Juliette.",en:"William Shakespeare wrote more than thirty plays, including Hamlet and Romeo and Juliet.",es:"William Shakespeare escribió más de treinta obras de teatro, entre ellas Hamlet y Romeo y Julieta."},
+ {d:"nat",l:1,fr:"Une pieuvre a trois cœurs : deux envoient le sang aux branchies et un l'envoie au reste du corps.",en:"An octopus has three hearts: two pump blood to the gills and one pumps it to the rest of the body.",es:"Un pulpo tiene tres corazones: dos envían la sangre a las branquias y uno al resto del cuerpo."},
+ {d:"nat",l:2,fr:"Les abeilles indiquent à leurs sœurs où trouver des fleurs grâce à une « danse frétillante ».",en:"Honeybees tell their nestmates where to find flowers with a \"waggle dance\".",es:"Las abejas indican a sus compañeras dónde hay flores mediante una «danza del meneo»."},
+ {d:"nat",l:1,fr:"Le corps d'un adulte compte 206 os, alors qu'un nouveau-né en a davantage, qui se soudent en grandissant.",en:"An adult body has 206 bones, while a newborn has more, which fuse as they grow.",es:"El cuerpo de un adulto tiene 206 huesos, mientras que un recién nacido tiene más, que se sueldan al crecer."},
+ {d:"nat",l:2,fr:"Environ 71 % de la surface de la Terre est recouverte d'eau, surtout par les océans.",en:"About 71% of Earth's surface is covered by water, mostly oceans.",es:"Alrededor del 71 % de la superficie de la Tierra está cubierta de agua, sobre todo por los océanos."},
+ {d:"tech",l:2,fr:"Le Web est inventé par Tim Berners-Lee au CERN à la fin des années 1980 ; le premier site est mis en ligne en 1991.",en:"The Web was invented by Tim Berners-Lee at CERN in the late 1980s; the first website went online in 1991.",es:"La Web fue inventada por Tim Berners-Lee en el CERN a finales de los años 80; el primer sitio salió en línea en 1991."},
+ {d:"tech",l:2,fr:"Le tout premier SMS a été envoyé en décembre 1992 et disait simplement « Merry Christmas ».",en:"The very first text message was sent in December 1992 and simply said \"Merry Christmas\".",es:"El primer SMS se envió en diciembre de 1992 y decía simplemente «Merry Christmas»."},
+ {d:"tech",l:1,fr:"Un octet est formé de 8 bits, et un bit ne peut valoir que 0 ou 1.",en:"A byte is made of 8 bits, and a bit can only be 0 or 1.",es:"Un byte se compone de 8 bits, y un bit solo puede valer 0 o 1."},
+ {d:"tech",l:2,fr:"Le GPS fonctionne grâce à une constellation d'au moins 24 satellites qui tournent autour de la Terre.",en:"GPS works thanks to a constellation of at least 24 satellites orbiting the Earth.",es:"El GPS funciona gracias a una constelación de al menos 24 satélites que orbitan la Tierra."},
+ {d:"tech",l:1,fr:"Le premier iPhone est présenté en 2007 et a popularisé le smartphone tactile.",en:"The first iPhone was unveiled in 2007 and popularised the touchscreen smartphone.",es:"El primer iPhone se presentó en 2007 y popularizó el smartphone táctil."},
+ {d:"tech",l:3,fr:"Ada Lovelace a écrit au XIXe siècle ce que l'on considère souvent comme le premier programme informatique.",en:"In the 19th century Ada Lovelace wrote what is often considered the first computer program.",es:"En el siglo XIX, Ada Lovelace escribió lo que a menudo se considera el primer programa informático."},
+ {d:"tech",l:3,fr:"Le mot « robot » vient du tchèque robota (travail forcé) et a été popularisé par une pièce de théâtre de 1920.",en:"The word \"robot\" comes from the Czech robota (forced labour) and was popularised by a 1920 play.",es:"La palabra «robot» viene del checo robota (trabajo forzado) y se popularizó con una obra de teatro de 1920."},
+ {d:"tech",l:3,fr:"Un ordinateur quantique utilise des qubits, qui peuvent être dans une superposition de 0 et de 1.",en:"A quantum computer uses qubits, which can be in a superposition of 0 and 1.",es:"Un ordenador cuántico usa cúbits, que pueden estar en una superposición de 0 y 1."},
+ {d:"lang",l:1,fr:"Le mot « alphabet » vient des deux premières lettres de l'alphabet grec : alpha et bêta.",en:"The word \"alphabet\" comes from the first two letters of the Greek alphabet: alpha and beta.",es:"La palabra «alfabeto» viene de las dos primeras letras del alfabeto griego: alfa y beta."},
+ {d:"lang",l:2,fr:"Il existe plus de 7 000 langues dans le monde, dont une partie est menacée de disparition.",en:"There are more than 7,000 languages in the world, and many of them are endangered.",es:"Existen más de 7 000 lenguas en el mundo, y muchas están en peligro de desaparecer."},
+ {d:"lang",l:3,fr:"Le basque n'est apparenté à aucune autre langue connue : c'est ce que l'on appelle une langue isolée.",en:"Basque is not related to any other known language: it is what linguists call a language isolate.",es:"El euskera no está emparentado con ninguna otra lengua conocida: es lo que se llama una lengua aislada."},
+ {d:"lang",l:1,fr:"L'espagnol est langue officielle dans une vingtaine de pays, surtout en Amérique latine.",en:"Spanish is an official language in around twenty countries, mostly in Latin America.",es:"El español es lengua oficial en una veintena de países, sobre todo de América Latina."},
+ {d:"lang",l:3,fr:"Le mot « zéro » vient de l'arabe sifr, qui désignait le vide, en passant par l'italien.",en:"The word \"zero\" comes from Arabic sifr, meaning empty, via Italian.",es:"La palabra «cero» viene del árabe sifr, que significaba vacío, a través del italiano."},
+ {d:"lang",l:2,fr:"Depuis la conquête normande de 1066, l'anglais a emprunté une grande partie de son vocabulaire au français.",en:"Since the Norman Conquest of 1066, English has borrowed a large share of its vocabulary from French.",es:"Desde la conquista normanda de 1066, el inglés ha tomado prestada gran parte de su vocabulario del francés."},
+ {d:"lang",l:2,fr:"Louis Braille met au point son système d'écriture en relief pour les aveugles vers 1824, à l'âge de 15 ans.",en:"Louis Braille devised his raised-dot writing system for blind people around 1824, at the age of 15.",es:"Louis Braille ideó su sistema de escritura en relieve para ciegos hacia 1824, a los 15 años."},
+ {d:"lang",l:1,fr:"Le français est parlé sur tous les continents et est langue officielle dans de nombreux pays d'Afrique.",en:"French is spoken on every continent and is an official language in many African countries.",es:"El francés se habla en todos los continentes y es lengua oficial en muchos países de África."},
+ {d:"math",l:2,fr:"Le nombre π est irrationnel : ses décimales ne s'arrêtent jamais et ne se répètent pas selon un motif.",en:"The number π is irrational: its decimals never end and never settle into a repeating pattern.",es:"El número π es irracional: sus decimales no terminan nunca ni se repiten siguiendo un patrón."},
+ {d:"sci",l:1,fr:"La lumière du Soleil met environ 8 minutes pour atteindre la Terre.",en:"Sunlight takes about 8 minutes to reach Earth.",es:"La luz del Sol tarda unos 8 minutos en llegar a la Tierra."}
+);
+BASE_F.push(
+ {d:"math",l:2,fr:"Le symbole de l'infini ∞ a été introduit par le mathématicien John Wallis en 1655.",en:"The infinity symbol ∞ was introduced by the mathematician John Wallis in 1655.",es:"El símbolo del infinito ∞ lo introdujo el matemático John Wallis en 1655."},
+ {d:"math",l:1,fr:"Un nombre est divisible par 3 si la somme de ses chiffres l'est : 123 donne 1 + 2 + 3 = 6, donc 123 est divisible par 3.",en:"A number is divisible by 3 if the sum of its digits is: 123 gives 1 + 2 + 3 = 6, so 123 is divisible by 3.",es:"Un número es divisible por 3 si la suma de sus cifras lo es: 123 da 1 + 2 + 3 = 6, así que 123 es divisible por 3."},
+ {d:"math",l:3,fr:"Le dernier théorème de Fermat, énoncé vers 1637, n'a été démontré qu'en 1994-1995 par Andrew Wiles, après plus de 350 ans d'efforts.",en:"Fermat's Last Theorem, stated around 1637, was only proved in 1994-1995 by Andrew Wiles, after more than 350 years of effort.",es:"El último teorema de Fermat, enunciado hacia 1637, no se demostró hasta 1994-1995, por Andrew Wiles, tras más de 350 años de esfuerzos."},
+ {d:"sci",l:1,fr:"Le son ne se propage pas dans le vide : dans l'espace, personne ne peut t'entendre crier.",en:"Sound cannot travel through a vacuum: in space, no one can hear you scream.",es:"El sonido no se propaga en el vacío: en el espacio, nadie puede oírte gritar."},
+ {d:"sci",l:2,fr:"Le Soleil concentre environ 99,86 % de la masse du système solaire ; tout le reste, planètes comprises, tient dans les 0,14 % restants.",en:"The Sun holds about 99.86% of the mass of the solar system; everything else, planets included, fits in the remaining 0.14%.",es:"El Sol concentra cerca del 99,86 % de la masa del sistema solar; todo lo demás, planetas incluidos, cabe en el 0,14 % restante."},
+ {d:"sci",l:3,fr:"L'hélium a été détecté dans la lumière du Soleil en 1868, avant d'être trouvé sur Terre en 1895 : son nom vient du grec hélios, le soleil.",en:"Helium was detected in sunlight in 1868, before it was found on Earth in 1895: its name comes from the Greek helios, the sun.",es:"El helio se detectó en la luz del Sol en 1868, antes de encontrarse en la Tierra en 1895: su nombre viene del griego helios, el sol."},
+ {d:"hist",l:1,fr:"Les Romains bâtissaient des routes si solides que des tronçons de la voie Appienne, commencée en 312 av. J.-C., existent encore.",en:"The Romans built roads so sturdy that stretches of the Appian Way, begun in 312 BC, still exist.",es:"Los romanos construían calzadas tan sólidas que aún quedan tramos de la vía Apia, iniciada en el 312 a. C."},
+ {d:"hist",l:2,fr:"Charlemagne est couronné empereur à Rome par le pape Léon III la nuit de Noël de l'an 800.",en:"Charlemagne was crowned emperor in Rome by Pope Leo III on Christmas night in the year 800.",es:"Carlomagno fue coronado emperador en Roma por el papa León III en la noche de Navidad del año 800."},
+ {d:"hist",l:3,fr:"La pierre de Rosette, découverte en 1799, a permis à Champollion de déchiffrer les hiéroglyphes en 1822 : elle porte le même texte en trois écritures.",en:"The Rosetta Stone, found in 1799, let Champollion decipher hieroglyphs in 1822: it carries the same text in three scripts.",es:"La piedra de Rosetta, hallada en 1799, permitió a Champollion descifrar los jeroglíficos en 1822: lleva el mismo texto en tres escrituras."},
+ {d:"geo",l:1,fr:"L'Australie est à la fois un pays et un continent.",en:"Australia is both a country and a continent.",es:"Australia es a la vez un país y un continente."},
+ {d:"geo",l:2,fr:"La Suisse a quatre langues nationales : l'allemand, le français, l'italien et le romanche.",en:"Switzerland has four national languages: German, French, Italian and Romansh.",es:"Suiza tiene cuatro lenguas nacionales: alemán, francés, italiano y romanche."},
+ {d:"geo",l:3,fr:"Les rives de la mer Morte se situent à plus de 400 m sous le niveau de la mer : c'est la zone émergée la plus basse de la Terre.",en:"The shores of the Dead Sea lie more than 400 m below sea level: the lowest dry land on Earth.",es:"Las orillas del mar Muerto están a más de 400 m bajo el nivel del mar: es la tierra emergida más baja del planeta."},
+ {d:"art",l:1,fr:"Un violon a quatre cordes, accordées en quintes : sol, ré, la, mi.",en:"A violin has four strings, tuned in fifths: G, D, A, E.",es:"Un violín tiene cuatro cuerdas, afinadas por quintas: sol, re, la, mi."},
+ {d:"art",l:2,fr:"Léonard de Vinci écrivait ses carnets de droite à gauche, en écriture miroir : il faut un miroir pour les lire facilement.",en:"Leonardo da Vinci wrote his notebooks from right to left in mirror writing: you need a mirror to read them easily.",es:"Leonardo da Vinci escribía sus cuadernos de derecha a izquierda, en escritura especular: hace falta un espejo para leerlos con facilidad."},
+ {d:"art",l:3,fr:"Johann Sebastian Bach a eu vingt enfants de ses deux mariages, et plusieurs sont devenus musiciens à leur tour.",en:"Johann Sebastian Bach had twenty children from his two marriages, and several became musicians themselves.",es:"Johann Sebastian Bach tuvo veinte hijos de sus dos matrimonios, y varios se hicieron músicos."},
+ {d:"nat",l:1,fr:"Une fourmi peut porter plusieurs dizaines de fois son propre poids.",en:"An ant can carry dozens of times its own weight.",es:"Una hormiga puede cargar decenas de veces su propio peso."},
+ {d:"nat",l:2,fr:"Les dauphins dorment avec la moitié du cerveau à la fois : l'autre moitié reste éveillée pour remonter respirer.",en:"Dolphins sleep with half their brain at a time: the other half stays awake so they can surface to breathe.",es:"Los delfines duermen con la mitad del cerebro a la vez: la otra mitad sigue despierta para subir a respirar."},
+ {d:"nat",l:3,fr:"Les tardigrades, des animaux de moins d'un millimètre, ont survécu à une exposition au vide spatial lors d'une expérience en 2007.",en:"Tardigrades, animals under a millimetre long, survived exposure to the vacuum of space in a 2007 experiment.",es:"Los tardígrados, animales de menos de un milímetro, sobrevivieron a la exposición al vacío espacial en un experimento de 2007."},
+ {d:"tech",l:1,fr:"Le code QR a été inventé en 1994 au Japon par l'entreprise Denso Wave, pour suivre des pièces dans les usines de voitures.",en:"The QR code was invented in 1994 in Japan by Denso Wave, to track parts in car factories.",es:"El código QR lo inventó en 1994 la empresa japonesa Denso Wave, para seguir piezas en fábricas de coches."},
+ {d:"tech",l:2,fr:"En 1947, une mite coincée dans un relais de l'ordinateur Harvard Mark II a été notée comme le « premier vrai bug » : le mot servait déjà aux ingénieurs.",en:"In 1947 a moth stuck in a relay of the Harvard Mark II computer was logged as the “first actual bug”: engineers already used the word.",es:"En 1947, una polilla atrapada en un relé del ordenador Harvard Mark II se anotó como el «primer bug real»: los ingenieros ya usaban la palabra."},
+ {d:"tech",l:3,fr:"Le premier disque dur, lancé par IBM en 1956, pesait plus d'une tonne et stockait environ 5 millions de caractères.",en:"The first hard drive, launched by IBM in 1956, weighed over a tonne and stored about 5 million characters.",es:"El primer disco duro, lanzado por IBM en 1956, pesaba más de una tonelada y guardaba unos 5 millones de caracteres."},
+ {d:"lang",l:1,fr:"Le japonais s'écrit avec trois systèmes mêlés : les hiragana, les katakana et les kanji.",en:"Japanese is written with three systems mixed together: hiragana, katakana and kanji.",es:"El japonés se escribe con tres sistemas combinados: hiragana, katakana y kanji."},
+ {d:"lang",l:2,fr:"L'espéranto a été créé en 1887 par Ludwik Zamenhof, un médecin polonais, pour faciliter la communication entre les peuples.",en:"Esperanto was created in 1887 by Ludwik Zamenhof, a Polish doctor, to make communication between peoples easier.",es:"El esperanto lo creó en 1887 Ludwik Zamenhof, un médico polaco, para facilitar la comunicación entre los pueblos."},
+ {d:"lang",l:3,fr:"Le mot « ordinateur » a été proposé en 1955 par le philologue Jacques Perret pour IBM France ; il vient d'un adjectif qui qualifiait Dieu, « ordonnateur ».",en:"The French word “ordinateur” (computer) was proposed in 1955 by the philologist Jacques Perret for IBM France; it comes from an old adjective for God, “ordonnateur” (the one who orders).",es:"La palabra francesa «ordinateur» (ordenador) la propuso en 1955 el filólogo Jacques Perret para IBM Francia; viene de un adjetivo antiguo aplicado a Dios, «ordonnateur» (el que ordena)."}
+);
+
 var CATS = ["math","sci","hist","geo","art","nat","tech","lang"];
-var TM = {1: 10, 2: 6, 3: 2}; // secondes par question selon le niveau
+var TM = {1: 10, 2: 7, 3: 3}; // secondes par question selon le niveau
 var tm = null;
 var Q = BASE_Q.slice(), F = BASE_F.slice(); // contenu de base + contenu généré
 var UI = {
@@ -774,6 +764,7 @@ function pickRound(cat) {
     while (idx < w.length - 1 && r >= w[idx]) { r -= w[idx]; idx++; }
     out.push(pool.splice(idx, 1)[0]);
   }
+  if(out.length<10){var rest=shuffle(Q.filter(function(q){return q.c===cat&&out.indexOf(q)<0;})).sort(function(a,b){return(S.ret[a.id]?1:0)-(S.ret[b.id]?1:0);});out=out.concat(rest.slice(0,10-out.length));}
   return out;
 }
 function startRound(cat) {
@@ -842,6 +833,13 @@ function cleanF(x) {
   if (!x || CATS.indexOf(x.d) < 0) return null;
   var out = { d: x.d, l: (x.l === 1 || x.l === 3) ? x.l : 2, g: 1 };
   for (var a = 0; a < 3; a++) { if (!okStr(x[LG[a]], 20, 420)) return null; out[LG[a]] = esc(x[LG[a]].trim()); }
+  var src = Array.isArray(x.sources) ? x.sources : (x.source ? [x.source] : []);
+  out.s = src.slice(0, 3).map(function (a) {
+    var u = typeof a === "string" ? a : (a && a.url), t = a && a.title;
+    if (typeof u !== "string" || !/^https:\/\/[^\s"'<>]{4,280}$/.test(u)) return null;
+    var m = u.match(/^https:\/\/(?:www\.)?([^\/]+)/);
+    return { u: u.replace(/&/g, "&amp;"), t: esc(String(t || m[1]).slice(0, 60)) };
+  }).filter(Boolean);
   return out;
 }
 function ingest(data) {
@@ -854,9 +852,9 @@ function ingest(data) {
   });
   (Array.isArray(data && data.facts) ? data.facts : []).slice(0, 15).forEach(function (x) {
     var f = cleanF(x); if (!f) return;
-    var k = norm(f.fr).slice(0, 50); if (haveF[k] || BASE_F.length + S.gen.f.length >= MAXN) return; haveF[k] = 1; S.gen.f.push(f); nf++;
+    var k = norm(f.fr).slice(0, 50); if (haveF[k]) return; haveF[k] = 1; S.gen.f.push(f); nf++;
   });
-  S.gen.q = S.gen.q.slice(0, Math.max(0, MAXN - BASE_Q.length)); S.gen.f = S.gen.f.slice(0, Math.max(0, MAXN - BASE_F.length));
+  S.gen.q = S.gen.q.slice(0, Math.max(0, MAXN - BASE_Q.length)); S.gen.f = S.gen.f.slice(-Math.max(1, MAXN - BASE_F.length));
   return nq + nf;
 }
 function buildPrompt() {
@@ -877,7 +875,7 @@ function buildPrompt() {
   ].join('\n');
 }
 function fmtTime(t) { try { return new Date(t).toLocaleString(S.lang, { dateStyle: "short", timeStyle: "short" }); } catch (e) { return new Date(t).toLocaleString(); } }
-function uiRefresh() { if (view === "home") render(true); }
+function uiRefresh() { if (view === "home" || view === "tests") render(true); }
 function autoDue() { var n = Date.now(); return S.auto && n - S.gen.at > 20 * 36e5 && n - S.gen.tried > 3 * 36e5; }
 function refill() {
   if (!SM || busy) return;
@@ -895,13 +893,15 @@ function refill() {
 function initSample() {
   if (!GEN_URL) { avail = "no"; return; }
   SM = {
-    json: function () {
+    json: function (cat, mode) {
       return fetch(GEN_URL, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          domains: S.domains,
+          domains: cat ? [cat] : S.domains,
+          category: cat || null,
+          count: cat ? 10 : 6, mode: mode || (cat ? "test" : "all"), sources: true,
           level: S.level || 2,
-          stems: Q.map(function (q) { return q.fr.q.slice(0, 90); }).slice(-80),
+          stems: Q.filter(function (q) { return !cat || q.c === cat; }).map(function (q) { return q.fr.q.slice(0, 90); }).slice(-80),
           facts: F.map(function (f) { return f.fr.slice(0, 60); }).slice(-100)
         })
       }).then(function (res) {
@@ -928,97 +928,214 @@ function autoBlock() {
   return '<section class="auto"><span class="label">' + T("autoLabel") + '</span><p>' + txt + '</p>' + btn + '<p class="small">' + T("autoNote") + '</p></section>';
 }
 
-function head() {
-  var langs = ["fr", "en", "es"].map(function (l) {
-    return '<button type="button" data-act="lang" data-v="' + l + '" aria-pressed="' + (S.lang === l) + '">' + l.toUpperCase() + '</button>';
-  }).join("");
-  return '<div class="top"><div><h1 class="brand">Savoirs</h1><div class="tag">' + T("tag") + '</div></div><div class="langs" role="group" aria-label="Langue / Language / Idioma">' + langs + '</div></div>';
-}
-function onb() {
-  var rows = CATS.map(function (c) {
-    var on = D.indexOf(c) >= 0;
-    return '<button type="button" class="dom" data-act="dom" data-v="' + c + '" aria-pressed="' + on + '"><h3>' + T("cat")[c] + '</h3><span class="tick">' + (on ? "✓" : "") + '</span><span class="h">' + T("hint")[c] + '</span></button>';
-  }).join("");
-  var lv = [1, 2, 3].map(function (n) { return '<button type="button" class="lv" data-act="lvl" data-v="' + n + '" aria-pressed="' + (S.level === n) + '"><span><b>' + T("lv" + n) + '</b><small>' + T("lv" + n + "s") + '</small></span><em>' + TM[n] + T("sec").charAt(0) + '</em></button>'; }).join("");
-  return head() + '<div><span class="label acc">' + T("onbLabel") + '</span><h2 class="title">' + T("onbTitle") + '</h2></div><div class="col"><span class="label">' + T("lvT") + '</span><p class="lead">' + T("lvSub") + '</p><div class="lvls">' + lv + '</div></div><p class="lead">' + T("onbSub") + '</p><div class="doms">' + rows + '</div>' +
-    '<button type="button" class="btn" data-act="savedom"' + (D.length && S.level ? "" : " disabled") + '>' + (fromHome ? T("save") : T("cont")) + '</button>';
-}
-function home() {
-  var lvl = Math.floor(S.xp / 100) + 1, pct = S.xp % 100;
-  var order = CATS.slice().sort(function (a, b) {
-    var ia = S.domains.indexOf(a), ib = S.domains.indexOf(b);
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-  });
-  var rows = order.map(function (c) {
-    var all = inCat(c), k = all.filter(function (q) { return S.known[q.id]; }).length;
-    return '<button type="button" class="cat-row' + (S.domains.indexOf(c) >= 0 ? " mine" : "") + '" data-act="play" data-v="' + c + '"><h3>' + T("cat")[c] + '</h3><span class="n">' + k + '/' + all.length + ' ' + T("known") + '</span><div class="bar"><i style="width:' + (k / all.length * 100) + '%"></i></div></button>';
-  }).join("");
-  var kAll = LQ().filter(function (q) { return S.known[q.id]; }).length;
-  var mine = S.domains.map(function (d) { return T("cat")[d]; }).join(" · ");
-  return head() +
-    '<button type="button" class="learn-cta" data-act="learn"><h2>' + T("learn") + '</h2><span>' + T("learnSub") + '</span></button>' +
-    '<section class="stats"><div class="stats-row"><span>' + T("level") + ' <b>' + lvl + '</b></span><span><b>' + S.xp + '</b> ' + T("xp") + '</span><span>' + T("best") + ' <b>' + S.best + '</b></span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div></section>' +
-    '<section class="cats"><button type="button" class="cat-row mix" data-act="play" data-v="mix"><h3>' + T("mix") + '</h3><span class="n">' + kAll + '/' + LQ().length + ' ' + T("known") + '</span><div class="bar"><i style="width:' + (kAll / Q.length * 100) + '%"></i></div></button>' + rows + '</section>' +
-    autoBlock() +
-    '<div><span class="label">' + T("mine") + '</span><p>' + mine + '</p><button type="button" class="linkbtn" data-act="edit">' + T("edit") + '</button></div>' +
-    '<p class="soon">' + T("soon") + '</p>';
-}
-function learn() {
-  var items = L.cur.map(function (f) {
-    return '<article><span class="label acc">' + T("cat")[f.d] + (f.g ? ' · ' + T("ai") : '') + '</span><p>' + f[S.lang] + '</p></article>';
-  }).join("");
-  return '<div class="qhead"><button type="button" class="x" data-act="home" aria-label="' + T("home") + '">×</button></div>' +
-    '<div><h2 class="title">' + T("learn") + '</h2><p class="lead" style="margin-top:6px">' + T("learnSub") + '</p></div>' +
-    '<div class="facts">' + items + '</div>' +
-    '<div class="col"><button type="button" class="btn" data-act="more">' + T("more") + '</button><button type="button" class="btn ghost" data-act="home">' + T("home") + '</button></div>';
-}
-function quiz() {
-  var q = R.qs[R.i], d = q[S.lang], letters = "ABCD";
-  var opts = R.opts[R.i].map(function (o, i) {
-    var cls = "opt";
-    if (R.done) cls += o.ok ? " ok" : (i === R.pick ? " ko" : "");
-    var fold = R.done && !o.ok && i !== R.pick;
-    var btn = '<button type="button" class="' + cls + '" data-act="ans" data-v="' + i + '"' + (R.done ? " disabled" : "") + '><span class="k">' + letters[i] + '</span><span class="ot"><span class="t">' + o.t + '</span>' + (R.done && !fold && o.n ? '<span class="note">' + o.n + '</span>' : "") + '</span></button>';
-    return btn;
-  }).join("");
-  var good = R.done && R.pick >= 0 && R.opts[R.i][R.pick].ok;
-  var banner = R.done ? '<div class="fb ' + (good ? "ok" : "ko") + '" role="status"><h3>' + (good ? T("ok") : R.pick < 0 ? T("to") : T("ko")) + '</h3>' + (good ? '<span>+' + R.gain + ' ' + T("xp") + '</span>' : "") + '</div>' : "";
-  var nb = "";
-  return '<div class="qhead"><button type="button" class="x" data-act="home" aria-label="' + T("quit") + '">×</button><div class="bar"><i style="width:' + (R.i / R.qs.length * 100) + '%"></i></div><span class="qcount">' + (R.i + 1) + '/' + R.qs.length + '</span></div>' + (R.done ? '' : '<div class="tbar" aria-hidden="true"><i style="animation-duration:' + TM[S.level || 2] + 's"></i></div>') +
-    '<span class="label">' + T("cat")[q.c] + (q.g ? ' · ' + T("ai") : '') + '</span><h2 class="qtext">' + d.q + '</h2>' + banner + '<div class="opts">' + opts + '</div>' + nb;
-}
-function result() {
-  var n = R.qs.length, r = R.right / n;
-  var m = r === 1 ? T("m3") : r >= 0.6 ? T("m2") : r >= 0.3 ? T("m1") : T("m0");
-  return '<div class="result"><span class="label">' + T("score") + '</span><div class="big">' + R.right + '<small>/' + n + '</small></div><p>' + m + '</p>' +
-    '<div class="chips"><span class="chip">+' + R.xp + ' ' + T("gained") + '</span><span class="chip streak">' + T("streak") + ' ' + R.bestStreak + '</span></div>' +
-    '<div class="col"><button type="button" class="btn" data-act="play" data-v="' + R.cat + '">' + T("again") + '</button><button type="button" class="btn ghost" data-act="home">' + T("home") + '</button></div></div>';
-}
-function render(keepScroll) {
-  var el = document.getElementById("app");
-  el.innerHTML = view === "home" ? home() : view === "quiz" ? quiz() : view === "result" ? result() : view === "learn" ? learn() : onb();
-  if (!keepScroll) window.scrollTo(0, 0);
-  clearTimeout(tm);
-  if (view === "quiz" && R && !R.done) tm = setTimeout(timeout, TM[S.level || 2] * 1000);
-}
-document.getElementById("app").addEventListener("click", function (e) {
-  var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
-  var a = b.getAttribute("data-act"), v = b.getAttribute("data-v");
-  if (a === "lang") { S.lang = v; save(); if (view === "quiz" || view === "result") view = "home"; render(true); }
-  else if (a === "why") { var nt = b.nextElementSibling, open = nt.hidden; nt.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); }
-  else if (a === "play") startRound(v);
-  else if (a === "ans") answer(+v);
-  else if (a === "next") next();
-  else if (a === "home") { clearTimeout(nt); view = "home"; render(); }
-  else if (a === "learn") { L.order = []; nextFacts(); view = "learn"; render(); }
-  else if (a === "more") { nextFacts(); render(); }
-  else if (a === "refill") { S.auto = true; save(); refill(); }
-  else if (a === "edit") { D = S.domains.slice(); fromHome = true; view = "onb"; render(); }
-  else if (a === "lvl") { S.level = +v; save(); render(true); }
-  else if (a === "dom") { var i = D.indexOf(v); if (i >= 0) D.splice(i, 1); else D.push(v); render(true); }
-  else if (a === "savedom") { S.domains = D.slice(); save(); L.order = []; fromHome = false; view = "home"; render(); }
-});
-load(); render(); initSample();
-</script>
 
-</body></html>
+var P = {
+fr:{dev:"Développer mes connaissances",devSub:"Des faits surprenants choisis dans tes domaines.",test:"Tester mes connaissances",testSub:"Un test par domaine. Chaque test ne se fait qu'une fois par série.",tests:"Mes tests",tdone:"{n}/{t} tests terminés",fin:"Terminé",go:"Commencer",lockN:"Termine les {r} autres tests pour pouvoir refaire celui-ci.",renew:"Série terminée ! {n} questions utilisées ont été remplacées par de nouvelles.",reuse:"Pas assez de nouvelles questions : certaines reviennent. Active les mises à jour pour en générer.",themeT:"Thème",qs:"questions",back:"Retour",settings:"Réglages",genQ:"L'IA prépare tes questions…",genQs:"De nouvelles questions, rien que pour ce test.",rev:"Réponses expliquées",src:"Source :",chk:"Vérifier sur Wikipédia ↗",w1:"Apprends",w1s:"Des faits surprenants adaptés à ton niveau",w2:"Teste-toi",w2s:"Un test par domaine, des questions toujours neuves",w3:"Progresse",w3s:"Gagne des XP et bats ta meilleure série",wgo:"Bienvenue",wp:"Ta dose de culture générale, en français, anglais et espagnol."},
+en:{dev:"Grow my knowledge",devSub:"Surprising facts picked from your fields.",test:"Test my knowledge",testSub:"One test per field. Each test can be taken once per series.",tests:"My tests",tdone:"{n}/{t} tests completed",fin:"Done",go:"Start",lockN:"Finish the other {r} tests to be able to retake this one.",renew:"Series complete! {n} used questions were replaced by new ones.",reuse:"Not enough new questions: some come back. Turn on updates to generate more.",themeT:"Theme",qs:"questions",back:"Back",settings:"Settings",genQ:"The AI is preparing your questions…",genQs:"Fresh questions, just for this test.",rev:"Answers explained",src:"Source:",chk:"Check on Wikipedia ↗",w1:"Learn",w1s:"Surprising facts matched to your level",w2:"Test yourself",w2s:"One test per field, always fresh questions",w3:"Progress",w3s:"Earn XP and beat your best streak",wgo:"Welcome",wp:"Your daily dose of general knowledge, in French, English and Spanish."},
+es:{dev:"Amplía mis conocimientos",devSub:"Datos sorprendentes elegidos de tus áreas.",test:"Pon a prueba mis conocimientos",testSub:"Una prueba por área. Cada prueba se hace una vez por serie.",tests:"Mis pruebas",tdone:"{n}/{t} pruebas terminadas",fin:"Hecha",go:"Empezar",lockN:"Termina las otras {r} pruebas para repetir esta.",renew:"¡Serie completada! {n} preguntas usadas se han sustituido por nuevas.",reuse:"No hay suficientes preguntas nuevas: algunas se repiten. Activa las actualizaciones para generar más.",themeT:"Tema",qs:"preguntas",back:"Volver",settings:"Ajustes",genQ:"La IA está preparando tus preguntas…",genQs:"Preguntas nuevas, solo para esta prueba.",rev:"Respuestas explicadas",src:"Fuente:",chk:"Verificar en Wikipedia ↗",w1:"Aprende",w1s:"Datos sorprendentes según tu nivel",w2:"Ponte a prueba",w2s:"Una prueba por área, siempre preguntas nuevas",w3:"Progresa",w3s:"Gana XP y supera tu mejor racha",wgo:"Bienvenido",wp:"Tu dosis de cultura general, en francés, inglés y español."}};
+for(var lg in P)for(var pk in P[lg])UI[lg][pk]=P[lg][pk];
+var ICON={math:"➗",sci:"🔬",hist:"🏛️",geo:"🌍",art:"🎨",nat:"🌿",tech:"💻",lang:"🗣️"};
+var KEY="savoirs-v2";
+var S={lang:null,level:0,xp:0,best:0,known:{},miss:{},domains:[],auto:false,theme:"auto",done:{},used:{},ret:{},cyc:0,note:"",newq:{},seenF:{},gen:{q:[],f:[],at:0,tried:0}};
+var R=null,L={order:[],pos:0,cur:[]},D=[],fromHome=false,view="home";
+function load(){
+  try{var raw=localStorage.getItem(KEY)||localStorage.getItem("savoirs-v1");if(raw){var d=JSON.parse(raw);for(var k in d)S[k]=d[k];}}catch(e){}
+  if(!UI[S.lang]){var nav=((navigator.language||"fr")+"").slice(0,2);S.lang=UI[nav]?nav:"fr";}
+  if(!Array.isArray(S.domains))S.domains=[];
+  ["done","used","ret","newq","seenF"].forEach(function(k){if(!S[k]||typeof S[k]!=="object")S[k]={};});
+  if(!S.gen||!Array.isArray(S.gen.q)||!Array.isArray(S.gen.f))S.gen={q:[],f:[],at:0,tried:0};
+  rebuild();applyTheme();
+  view="welcome";D=[];
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function T(k){return UI[S.lang][k];}
+function applyTheme(){var r=document.documentElement;if(S.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme);}
+function lvPool(arr,key,c){
+  var l=S.level||2,all=arr.filter(function(x){return c==="mix"||x[key]===c;});
+  var own=all.filter(function(x){return(x.l||2)===l;});
+  if(own.length>=5||c==="mix"&&own.length>=8)return own;
+  return all.filter(function(x){return Math.abs((x.l||2)-l)<=1;});
+}
+function fresh(c){var p=lvPool(Q.filter(function(q){return!S.ret[q.id];}),"c",c);return p.length>=3?p:null;}
+function inCat(c){return fresh(c)||lvPool(Q,"c",c);}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pickRound(cat){
+  var pool=inCat(cat).slice(),out=shuffle(pool.filter(function(q){return S.newq[q.id]&&!S.ret[q.id];})).slice(0,10),n=Math.min(10,pool.length);
+  pool=pool.filter(function(q){return out.indexOf(q)<0;});
+  while(out.length<n&&pool.length){
+    var w=pool.map(function(q){return 1+2*(S.miss[q.id]||0)+(S.known[q.id]?0:1);});
+    var tot=w.reduce(function(a,b){return a+b;},0),r=Math.random()*tot,i=0;
+    while(i<w.length-1&&r>=w[i]){r-=w[i];i++;}
+    out.push(pool.splice(i,1)[0]);
+  }
+  if(out.length<10){var lv=S.level||2,rest=shuffle(Q.filter(function(q){return q.c===cat&&out.indexOf(q)<0;})).sort(function(a,b){return(S.ret[a.id]?1:0)-(S.ret[b.id]?1:0)||Math.abs((a.l||2)-lv)-Math.abs((b.l||2)-lv);});out=out.concat(rest.slice(0,10-out.length));}
+  return out;
+}
+function nDone(){return CATS.filter(function(c){return S.done[c];}).length;}
+function startRound(cat){
+  if(S.done[cat]||view==="loading")return;
+  if(avail!=="yes"||!GEN_URL){beginRound(cat);return;}
+  var before=S.gen.q.length,fin=false;
+  function go(){if(fin)return;fin=true;clearTimeout(to);if(view==="loading")beginRound(cat);}
+  var to=setTimeout(go,20000);
+  view="loading";R=null;render();
+  SM.json(cat).then(function(d){
+    if(ingest(d)>0){S.gen.at=Date.now();S.gen.q.slice(before).forEach(function(q){S.newq[q.id]=1;});rebuild();save();}
+  }).catch(function(){}).then(go);
+}
+function beginRound(cat){
+  var qs=pickRound(cat);
+  R={cat:cat,qs:qs,i:0,right:0,streak:0,bestStreak:0,xp:0,gain:0,done:false,pick:-1,fin:false,
+    log:[],opts:qs.map(function(q){var d=q[S.lang];return shuffle(d.o.map(function(t,i){return{t:t,ok:i===0,n:i===0?d.e:d.w[i-1]};}));})};
+  view="quiz";render();
+}
+function answer(i){
+  if(R.done)return;
+  var q=R.qs[R.i],ok=R.opts[R.i][i].ok;
+  clearTimeout(tm);R.done=true;R.pick=i;R.gain=0;
+  if(ok){R.right++;R.streak++;R.bestStreak=Math.max(R.bestStreak,R.streak);var g=10+Math.min(R.streak-1,4)*2;R.gain=g;R.xp+=g;S.xp+=g;S.known[q.id]=true;if(R.bestStreak>S.best)S.best=R.bestStreak;if(S.miss[q.id])S.miss[q.id]=Math.max(0,S.miss[q.id]-1);}
+  else{R.streak=0;S.known[q.id]=false;S.miss[q.id]=(S.miss[q.id]||0)+1;}
+  R.log.push({q:q,o:R.opts[R.i],pick:i});save();next();
+}
+function timeout(){
+  if(view!=="quiz"||!R||R.done)return;
+  var q=R.qs[R.i];R.done=true;R.pick=-1;R.gain=0;R.streak=0;
+  S.known[q.id]=false;S.miss[q.id]=(S.miss[q.id]||0)+1;R.log.push({q:q,o:R.opts[R.i],pick:-1});save();next();
+}
+var nt=null;
+function autoNext(){clearTimeout(nt);var r=R;nt=setTimeout(function(){if(view==="quiz"&&R===r&&r.done)next();},2200);}
+function finishRound(){
+  if(R.fin)return;R.fin=true;
+  S.done[R.cat]=true;R.qs.forEach(function(q){S.used[q.id]=1;});
+  if(nDone()>=CATS.length){
+    var n=Object.keys(S.used).length;
+    for(var k in S.used)S.ret[k]=1;
+    S.used={};S.done={};S.cyc++;
+    var gen=S.gen.q.filter(function(q){return!S.ret[q.id];}).length;
+    S.note=T("renew").replace("{n}",n)+(CATS.some(function(c){return!fresh(c);})?" "+T("reuse"):"");
+    if(avail==="yes"&&gen<24&&!busy)refill();
+  }
+  save();
+}
+function next(){
+  clearTimeout(nt);
+  if(R.i+1>=R.qs.length){finishRound();view="result";render();return;}
+  R.i++;R.done=false;R.pick=-1;render();
+}
+function fkey(f){return f.fr.slice(0,40);}
+function nextFacts(){
+  var FL=F,mine=FL.filter(function(f){return S.domains.indexOf(f.d)>=0;});
+  var pool=mine.length>=3?mine:mine.concat(shuffle(FL.filter(function(f){return S.domains.indexOf(f.d)<0;})));
+  var un=pool.filter(function(f){return!S.seenF[fkey(f)];});
+  if(un.length<3){pool.forEach(function(f){delete S.seenF[fkey(f)];});un=pool.slice();}
+  un=shuffle(un).sort(function(a,b){return(b.g?1:0)-(a.g?1:0);});
+  L.cur=un.slice(0,3);L.cur.forEach(function(f){S.seenF[fkey(f)]=Date.now();});save();
+}
+function srcHtml(f){
+  var has=f.s&&f.s.length,l=has?f.s.map(function(a){return'<a href="'+a.u+'" target="_blank" rel="noopener noreferrer">'+a.t+' ↗</a>';}):['<a href="https://'+S.lang+'.wikipedia.org/w/index.php?search='+encodeURIComponent(f[S.lang].slice(0,60))+'" target="_blank" rel="noopener noreferrer">'+T("chk")+'</a>'];
+  return'<p class="src">'+(has?T("src")+" ":"")+l.join(" · ")+'</p>';
+}
+
+function themeIcon(){return S.theme==="dark"?"☾":S.theme==="light"?"☀":"◐";}
+function head(){
+  var langs=["fr","en","es"].map(function(l){return'<button type="button" data-act="lang" data-v="'+l+'" aria-pressed="'+(S.lang===l)+'">'+l.toUpperCase()+'</button>';}).join("");
+  return'<div class="top"><div><h1 class="brand">Savoirs</h1><div class="tag">'+T("tag")+'</div></div><div class="tools"><button type="button" class="ib" data-act="theme" aria-label="'+T("themeT")+'" title="'+T("themeT")+'">'+themeIcon()+'</button><div class="langs" role="group">'+langs+'</div></div></div>';
+}
+function back(){return'<div class="qhead"><button type="button" class="x" data-act="home" aria-label="'+T("back")+'">←</button></div>';}
+function onb(){
+  var rows=CATS.map(function(c){var on=D.indexOf(c)>=0;return'<button type="button" class="dom" data-act="dom" data-v="'+c+'" aria-pressed="'+on+'"><span><h3>'+ICON[c]+" "+T("cat")[c]+'</h3><span class="h">'+T("hint")[c]+'</span></span><span class="tick">'+(on?"✓":"")+'</span></button>';}).join("");
+  var lv=[1,2,3].map(function(n){return'<button type="button" class="lv" data-act="lvl" data-v="'+n+'" aria-pressed="'+(S.level===n)+'"><span><b>'+T("lv"+n)+'</b><small>'+T("lv"+n+"s")+'</small></span><em>'+TM[n]+'s</em></button>';}).join("");
+  return head()+'<div><span class="label acc">'+T("onbLabel")+'</span><h2 class="title">'+T("onbTitle")+'</h2></div><div class="col"><span class="label">'+T("lvT")+'</span><p class="lead">'+T("lvSub")+'</p><div class="lvls">'+lv+'</div></div><p class="lead">'+T("onbSub")+'</p><div class="doms">'+rows+'</div><button type="button" class="btn" data-act="savedom"'+(D.length&&S.level?"":" disabled")+'>'+(fromHome?T("save"):T("cont"))+'</button>';
+}
+function loading(){return'<div class="wel" role="status" aria-live="polite"><div class="logo">✨</div><h2 class="title">'+T("genQ")+'</h2><p>'+T("genQs")+'</p><button type="button" class="btn ghost" data-act="tests">'+T("back")+'</button></div>';}
+function welcome(){
+  var langs=["fr","en","es"].map(function(l){return'<button type="button" data-act="lang" data-v="'+l+'" aria-pressed="'+(S.lang===l)+'">'+l.toUpperCase()+'</button>';}).join("");
+  return'<div class="top"><span></span><div class="tools"><button type="button" class="ib" data-act="theme" aria-label="'+T("themeT")+'">'+themeIcon()+'</button><div class="langs">'+langs+'</div></div></div><div class="wel"><div class="logo">🧠</div><div><span class="label acc">'+T("wgo")+'</span><h1 class="brand">Savoirs</h1></div><p>'+T("wp")+'</p><div class="pts"><div><b>📚</b><span><b style="font-size:1rem">'+T("w1")+'</b><br><span class="small">'+T("w1s")+'</span></span></div><div><b>🎯</b><span><b style="font-size:1rem">'+T("w2")+'</b><br><span class="small">'+T("w2s")+'</span></span></div><div><b>🏆</b><span><b style="font-size:1rem">'+T("w3")+'</b><br><span class="small">'+T("w3s")+'</span></span></div></div><button type="button" class="btn" data-act="start">'+(S.domains.length?T("go"):T("cont"))+' →</button></div>';
+}
+function home(){
+  var lvl=Math.floor(S.xp/100)+1,pct=S.xp%100;
+  return head()+
+  '<div class="menus"><button type="button" class="menu m1" data-act="learn"><span class="em">📚</span><h2>'+T("dev")+'</h2><span class="s">'+T("devSub")+'</span></button>'+
+  '<button type="button" class="menu m2" data-act="tests"><span class="em">🎯</span><h2>'+T("test")+'</h2><span class="s">'+T("tdone").replace("{n}",nDone()).replace("{t}",CATS.length)+'</span></button></div>'+
+  '<section class="stats"><div class="stats-row"><span>'+T("level")+' <b>'+lvl+'</b></span><span><b>'+S.xp+'</b> '+T("xp")+'</span><span>'+T("best")+' <b>'+S.best+'</b></span></div><div class="bar"><i style="width:'+pct+'%"></i></div></section>'+
+  '<div><span class="label">'+T("mine")+'</span><p>'+S.domains.map(function(d){return T("cat")[d];}).join(" · ")+'</p><button type="button" class="linkbtn" data-act="edit">'+T("edit")+'</button></div>'+autoBlock();
+}
+function tests(){
+  var left=CATS.length-nDone();
+  var rows=CATS.slice().sort(function(a,b){return(S.domains.indexOf(a)<0?9:S.domains.indexOf(a))-(S.domains.indexOf(b)<0?9:S.domains.indexOf(b));}).map(function(c){
+    var d=S.done[c],n=Math.min(10,Q.filter(function(q){return q.c===c;}).length);
+    return'<button type="button" class="cat'+(d?" done":"")+'" data-act="play" data-v="'+c+'"'+(d?" disabled":"")+'><span class="ic">'+(d?"✓":ICON[c])+'</span><h3>'+T("cat")[c]+'</h3><span class="st">'+(d?T("fin"):T("go"))+'</span><span class="n">'+n+' '+T("qs")+'</span></button>';
+  }).join("");
+  return back()+'<div><h2 class="title">'+T("test")+'</h2><p class="lead" style="margin-top:6px">'+T("testSub")+'</p></div>'+
+  (S.note?'<div class="banner" role="status">'+S.note+'</div>':"")+
+  '<div class="stats"><div class="stats-row"><b>'+T("tdone").replace("{n}",nDone()).replace("{t}",CATS.length)+'</b></div><div class="bar"><i style="width:'+nDone()/CATS.length*100+'%"></i></div>'+(nDone()?'<p class="note">'+T("lockN").replace("{r}",left)+'</p>':"")+'</div><div class="cats">'+rows+'</div>';
+}
+function learn(){
+  var items=L.cur.map(function(f,i){return'<article style="animation-delay:'+i*.08+'s"><span class="label acc">'+ICON[f.d]+" "+T("cat")[f.d]+(f.g?' · '+T("ai"):'')+'</span><p>'+f[S.lang]+'</p>'+srcHtml(f)+'</article>';}).join("");
+  return back()+'<div><h2 class="title">'+T("dev")+'</h2><p class="lead" style="margin-top:6px">'+T("devSub")+'</p></div><div class="facts">'+items+'</div><div class="col"><button type="button" class="btn" data-act="more">'+T("more")+'</button><button type="button" class="btn ghost" data-act="home">'+T("home")+'</button></div>';
+}
+function quiz(){
+  var q=R.qs[R.i],d=q[S.lang];
+  var opts=R.opts[R.i].map(function(o,i){
+    var cls="opt";if(R.done)cls+=o.ok?" ok":(i===R.pick?" ko":"");
+    var show=R.done&&(o.ok||i===R.pick)&&o.n;
+    return'<button type="button" class="'+cls+'" style="animation-delay:'+i*.05+'s" data-act="ans" data-v="'+i+'"'+(R.done?" disabled":"")+'><span class="k">'+"ABCD"[i]+'</span><span><span class="t">'+o.t+'</span>'+(show?'<span class="nt">'+o.n+'</span>':"")+'</span></button>';
+  }).join("");
+  var good=R.done&&R.pick>=0&&R.opts[R.i][R.pick].ok;
+  var bn="";
+  var nb="";
+  return'<div class="qhead"><button type="button" class="x" data-act="tests" aria-label="'+T("quit")+'">×</button><div class="bar"><i style="width:'+(R.i+(R.done?1:0))/R.qs.length*100+'%"></i></div><span class="qcount">'+(R.i+1)+'/'+R.qs.length+'</span></div>'+(R.done?'':'<div class="tbar" aria-hidden="true"><i id="tb"></i></div>')+
+  '<span class="label">'+ICON[q.c]+" "+T("cat")[q.c]+(q.g?' · '+T("ai"):'')+'</span><h2 class="qtext">'+d.q+'</h2>'+bn+'<div class="opts">'+opts+'</div>'+nb;
+}
+function review(){
+  return R.log.map(function(e,i){
+    var ok=e.pick>=0&&e.o[e.pick].ok,c=e.o.filter(function(x){return x.ok;})[0],w=e.pick>=0&&!ok?e.o[e.pick]:null;
+    return'<article class="'+(ok?"ok":"ko")+'"><span class="label">'+(i+1)+' · '+(ok?T("ok"):e.pick<0?T("to"):T("ko"))+'</span><p><b>'+e.q[S.lang].q+'</b></p><p class="small">✓ '+c.t+'</p>'+(w?'<p class="small">✕ '+w.t+(w.n?' — '+w.n:'')+'</p>':'')+(c.n?'<p class="small">'+c.n+'</p>':'')+'</article>';
+  }).join("");
+}
+function result(){
+  var n=R.qs.length,r=R.right/n,m=r===1?T("m3"):r>=.6?T("m2"):r>=.3?T("m1"):T("m0");
+  return'<div class="result"><span class="label">'+T("score")+' · '+T("cat")[R.cat]+'</span><div class="big">'+R.right+'<small>/'+n+'</small></div><p>'+m+'</p><div class="chips"><span class="chip">+'+R.xp+' '+T("xp")+'</span><span class="chip">'+T("streak")+' '+R.bestStreak+'</span></div>'+(S.note&&!nDone()?'<div class="banner" role="status">'+S.note+'</div>':"")+
+  '<span class="label">'+T("rev")+'</span><div class="facts" style="width:100%">'+review()+'</div><div class="col"><button type="button" class="btn" data-act="tests">'+T("tests")+'</button><button type="button" class="btn ghost" data-act="home">'+T("home")+'</button></div></div>';
+}
+function render(keep){
+  var el=document.getElementById("app");
+  el.innerHTML=view==="loading"?loading():view==="welcome"?welcome():view==="home"?home():view==="tests"?tests():view==="quiz"?quiz():view==="result"?result():view==="learn"?learn():onb();
+  if(!keep)window.scrollTo(0,0);
+  clearTimeout(tm);
+  if(view==="quiz"&&R&&!R.done){
+    var secs=TM[S.level||2],tb=document.getElementById("tb");
+    if(tb){tb.style.transitionDuration=secs+"s";void tb.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){tb.style.transform="scaleX(0)";});});}
+    tm=setTimeout(timeout,secs*1000);
+  }
+}
+document.getElementById("app").addEventListener("click",function(e){
+  var b=e.target.closest("[data-act]");if(!b||b.disabled)return;
+  var a=b.getAttribute("data-act"),v=b.getAttribute("data-v");
+  if(a==="lang"){S.lang=v;save();if(view==="quiz"||view==="result")view="home";render(true);}
+  else if(a==="theme"){S.theme=S.theme==="auto"?"light":S.theme==="light"?"dark":"auto";save();applyTheme();render(true);}
+  else if(a==="start"){if(S.domains.length)view="home";else{view="onb";D=[];}render();}
+  else if(a==="play")startRound(v);
+  else if(a==="ans")answer(+v);
+  else if(a==="next")next();
+  else if(a==="home"){clearTimeout(nt);view="home";render();}
+  else if(a==="tests"){clearTimeout(nt);clearTimeout(tm);if(view!=="result")S.note="";view="tests";render();}
+  else if(a==="learn"){L.order=[];nextFacts();view="learn";render();}
+  else if(a==="more"){nextFacts();render();}
+  else if(a==="refill"){S.auto=true;save();refill();}
+  else if(a==="edit"){D=S.domains.slice();fromHome=true;view="onb";render();}
+  else if(a==="lvl"){S.level=+v;save();render(true);}
+  else if(a==="dom"){var i=D.indexOf(v);if(i>=0)D.splice(i,1);else D.push(v);render(true);}
+  else if(a==="savedom"){S.domains=D.slice();save();L.order=[];fromHome=false;view="home";render();}
+});
+load();render();initSample();
+var lastAct=Date.now(),lastFacts=Date.now(),fbusy=false;
+["click","keydown","touchstart"].forEach(function(ev){document.addEventListener(ev,function(){lastAct=Date.now();},{passive:true});});
+function factsRefill(){
+  fbusy=true;lastFacts=Date.now();
+  SM.json(null,"facts").then(function(d){if(ingest(d)>0){S.gen.at=Date.now();rebuild();save();}}).catch(function(){}).then(function(){fbusy=false;});
+}
+setInterval(function(){
+  if(avail==="yes"&&SM&&!fbusy&&!busy&&view!=="quiz"&&view!=="loading"&&view!=="welcome"&&S.domains.length&&!document.hidden&&Date.now()-lastFacts>=300000&&Date.now()-lastAct<300000)factsRefill();
+},20000);
+</script></body></html>
